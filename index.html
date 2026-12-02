@@ -20,7 +20,7 @@
 -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DD254 Interactive v2.25.1</title>
+<title>DD254 Interactive v2.26.0</title>
 <style>:root{--navy:#2b3440;--navy2:#3a4552;--steel:#4a5866;--steel2:#566573;--accent:#5a6b7c;--accent2:#e8ecef;--req-red:#c0392b;--req-bg:#fdf0ef;--warn-amber:#d4840a;--warn-bg:#fef8ec;--ok:#27ae60;--ok-bg:#edfaf3;--rule-red:#8b1a0a;--rule-bg:#fde8e6;--rule-amber:#7a4800;--rule-abg:#fef3e0;--info:#46606f;--info-bg:#e8f3fa;--border:#b0bac6;--text:#1a1e26;--label:#384558;--light:#f7f9fb;--white:#fff;--muted:#6a7888;--disabled-bg:#f0f2f4;--disabled:#a0a8b0}*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Georgia',serif;font-size:12.5px;color:var(--text);background:#c8cdd5;line-height:1.4}.layout{display:flex;gap:0;max-width:1280px;margin:16px auto}.form-col{flex:1;min-width:0}.panel-col{width:320px;flex-shrink:0;position:sticky;top:16px;align-self:flex-start;height:calc(100vh - 32px);max-height:calc(100vh - 32px);overflow-y:auto}.fw{background:var(--white);box-shadow:0 4px 20px rgba(0,0,0,.3)}.fh{background:var(--navy);color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.fh h1{font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;line-height:1.4}.fh .omb{font-size:9.5px;color:#7a9fc0;text-align:right;white-space:nowrap}.cls-banner{background:#1a6030;color:#fff;text-align:center;padding:6px;font-size:10.5px;font-weight:bold;letter-spacing:2px;display:block}.top-bar{background:var(--navy2);padding:7px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.top-bar select,.top-bar input{background:var(--steel);color:#fff;border:1px solid #6a7a8a;padding:3px 7px;font-size:11px;border-radius:3px}.top-bar label{font-size:11px;color:#b0bcc4}.print-bar{background:var(--steel2);padding:8px 18px;display:flex;justify-content:space-between;align-items:center}.print-bar span{font-size:10.5px;color:#c0d8f0}.pbtn{background:var(--accent);color:#fff;border:none;padding:7px 18px;border-radius:4px;font-size:11px;font-weight:bold;cursor:pointer;letter-spacing:.4px;text-transform:uppercase}.pbtn:hover{background:#46545f}.ebtn{background:#46606f;color:#fff;border:none;padding:7px 18px;border-radius:4px;font-size:11px;font-weight:bold;cursor:pointer;letter-spacing:.4px;text-transform:uppercase}.ebtn:hover{background:#38505e}.ebtn:disabled{background:#5a7a8a;cursor:wait}.sec{border-bottom:2px solid var(--navy);padding:10px 16px}.sec:last-child{border-bottom:none}.sec-hdr{background:var(--navy);color:#fff;padding:5px 16px;font-size:11px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px}.sec-row{display:flex;gap:10px;flex-wrap:wrap}.sc{flex:1;min-width:180px}.sc2{flex:2}.sc3{flex:3}.ilabel{display:flex;align-items:flex-start;gap:5px;margin-bottom:5px}.inum{background:var(--navy);color:#fff;font-size:10.5px;font-weight:bold;padding:2px 6px;border-radius:3px;min-width:26px;text-align:center;flex-shrink:0}.ititle{font-size:11px;font-weight:bold;color:var(--navy);text-transform:uppercase;letter-spacing:.3px;line-height:1.3}.inst-box{background:var(--info-bg);border-left:3px solid var(--info);border-radius:0 4px 4px 0;padding:7px 10px;margin:4px 0 6px 0;font-size:10.5px;color:#3a4552;font-family:Arial,sans-serif}.inst-box summary{cursor:pointer;font-weight:bold;color:var(--info);list-style:none;display:flex;align-items:center;gap:5px;user-select:none}.inst-box summary::before{content:'▶';font-size:9px;transition:transform .15s}details[open]>summary::before{content:'▼'}.inst-box .rule-r{background:var(--rule-bg);border:1px solid #e8a09a;border-radius:3px;padding:4px 7px;margin:4px 0;font-size:10px}.inst-box .rule-r::before{content:'🔴 REQUIRED:';font-weight:bold;color:var(--rule-red)}.inst-box .rule-w{background:var(--rule-abg);border:1px solid #e8c880;border-radius:3px;padding:4px 7px;margin:4px 0;font-size:10px}.inst-box .rule-w::before{content:'🟡 RECOMMENDED:';font-weight:bold;color:var(--rule-amber)}.inst-box .rule-n{background:#f0f0f4;border:1px solid #c0a0e0;border-radius:3px;padding:4px 7px;margin:4px 0;font-size:10px}.inst-box .rule-n::before{content:'⛔ DO NOT:';font-weight:bold;color:#4a4a5a}.inst-box p{margin:3px 0;line-height:1.5}.inst-box ul{padding-left:14px;margin:3px 0}.inst-box li{margin-bottom:2px}input[type=text],textarea,select{width:100%;border:1px solid var(--border);padding:5px 7px;font-size:11.5px;font-family:Arial,sans-serif;color:var(--text);background:#f9fafc;border-radius:3px;transition:border-color .15s}input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var(--steel);background:#fff;box-shadow:0 0 0 2px rgba(46,80,119,.15)}input.dis,textarea.dis{background:var(--disabled-bg);color:var(--disabled);cursor:not-allowed}textarea{resize:vertical;min-height:55px}input.df{font-family:monospace;width:120px}.hint{font-size:10px;color:var(--muted);margin-top:2px;font-style:italic;font-family:Arial,sans-serif}.req{color:var(--req-red)}.sub-lbl{font-size:11px;font-weight:bold;color:var(--label);margin:6px 0 2px;display:flex;align-items:center;gap:4px}.sub-ltr{background:var(--light);border:1px solid var(--border);padding:1px 4px;border-radius:2px;font-size:10px;color:var(--navy);font-weight:bold}.alert{padding:7px 10px;border-radius:4px;font-size:10.5px;margin-top:6px;display:none;font-family:Arial,sans-serif;line-height:1.5}.alert.show{display:block}.alert-tpl{font-size:9.5px!important;line-height:1.35!important;padding:5px 7px!important;margin-top:4px!important;word-break:normal;overflow-wrap:anywhere}.alert-r{background:var(--req-bg);border-left:3px solid var(--req-red);color:#7a1008}.alert-w{background:var(--warn-bg);border-left:3px solid var(--warn-amber);color:#5a3000}.alert-ok{background:var(--ok-bg);border-left:3px solid var(--ok);color:#0a4020}.alert-i{background:var(--info-bg);border-left:3px solid var(--info);color:#0a2a50}.alert strong{display:block;margin-bottom:1px}.yn{display:flex;gap:16px;align-items:center;margin:4px 0}.yn label{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:bold;cursor:pointer}.yn input[type=radio]{accent-color:var(--navy);width:13px;height:13px}.crev{margin-top:7px;padding:8px 10px;border:1px dashed var(--steel);border-radius:4px;background:#eef3fa;display:none}.crev.show{display:block}.cbgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px;align-items:start}.cbgrid.one{grid-template-columns:1fr}.cbcol{display:flex;flex-direction:column;gap:5px;min-width:0}.dash-daygroup{font-size:12px;font-weight:bold;color:#2b3440;background:#dfe6ee;border-left:4px solid #566573;border-radius:3px;padding:5px 10px;margin:8px 0 8px;letter-spacing:.3px}.cbi{display:flex;align-items:flex-start;gap:6px;padding:6px 8px;border:1px solid var(--border);border-radius:4px;background:var(--light);cursor:pointer;transition:background .1s,border-color .1s,box-shadow .1s}.cbi:hover{background:var(--accent2);border-color:var(--navy)}.cbi:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(43,52,64,.18)}.cbi.on{background:#e4ecf8;border-color:var(--steel)}.cbi.dis{opacity:.4;cursor:not-allowed;pointer-events:none;background:var(--disabled-bg)}.cbi.conflict{background:var(--req-bg);border-color:var(--req-red)}.cbi input[type=checkbox]{accent-color:var(--navy);margin-top:2px;flex-shrink:0;pointer-events:none}.cbl{flex:1;font-size:10.5px;line-height:1.3}.cbl .ck{font-weight:bold;color:var(--navy)}.cbl .cd{color:var(--label)}.cbi-rules{font-size:9.5px;margin-top:3px;display:none}.cbi.on .cbi-rules{display:block}.cbi-rules .rr{color:var(--rule-red);background:var(--rule-bg);border-radius:2px;padding:1px 4px;margin:1px 0;display:block}.cbi-rules .rw{color:var(--rule-amber);background:var(--rule-abg);border-radius:2px;padding:1px 4px;margin:1px 0;display:block}.cbi-rules .rn{color:#4a4a5a;background:#f0f0f4;border-radius:2px;padding:1px 4px;margin:1px 0;display:block}.sigbox{border:1px solid var(--border);min-height:38px;background:#fff;border-radius:3px;display:flex;align-items:center;justify-content:center;color:var(--disabled);font-size:11px;font-style:italic}.distrow{display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:1px dotted var(--border);font-size:11.5px}.distrow:last-child{border:none}.distrow input[type=checkbox]{accent-color:var(--navy);width:13px;height:13px}.bpbtn{background:var(--navy2);color:#fff;border:none;padding:4px 10px;border-radius:3px;font-size:10.5px;cursor:pointer;margin:3px 3px 0 0}.bpbtn:hover{background:var(--steel)}.bparea{margin-top:6px}.rpanel{background:var(--white);box-shadow:-2px 0 12px rgba(0,0,0,.15);border-radius:0 6px 6px 0}.rp-hdr{background:var(--navy);color:#fff;padding:10px 14px;font-size:11.5px;font-weight:bold;text-transform:uppercase;letter-spacing:.4px;border-radius:0 6px 0 0}.rp-section{padding:10px 12px;border-bottom:1px solid #e0e6f0}.rp-section h4{font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--navy);font-weight:bold;margin-bottom:6px}.check-item{display:flex;align-items:flex-start;gap:6px;padding:4px 0;border-bottom:1px dotted #e0e8f0;font-size:10px;font-family:Arial,sans-serif;color:var(--label)}.check-item:last-child{border:none}.ci-icon{width:14px;height:14px;border-radius:50%;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:bold}.ci-pending{background:#e8eaed;color:#888}.ci-warn{background:#ffeaa7;color:#d4840a}.ci-error{background:#fde8e6;color:#c0392b}.ci-ok{background:#edfaf3;color:#27ae60}.ci-text{flex:1;line-height:1.4}.ci-text.error{color:#c0392b;font-weight:bold}.ci-text.warn{color:#d4840a}.ci-text.ok{color:#27ae60}.item13-needed{background:var(--warn-bg);border-radius:4px;padding:8px 10px;font-size:10px;font-family:Arial,sans-serif;margin-top:5px}.item13-needed h5{color:var(--rule-amber);font-size:10px;text-transform:uppercase;letter-spacing:.3px;margin-bottom:4px}.i13tag{display:inline-block;background:#fde8c0;border:1px solid #e8c080;border-radius:3px;padding:2px 5px;font-size:9.5px;color:#7a4000;margin:2px 2px 0 0}.ffoot{background:var(--navy);color:#6090b0;padding:7px 18px;font-size:9.5px;display:flex;justify-content:space-between}@media print{body{background:#fff}.layout{display:block;max-width:100%}.panel-col,.print-bar,.top-bar{display:none!important}.fw{box-shadow:none}.inst-box{display:none!important}.crev,.alert{display:block!important}.cbi.dis{opacity:1}}.tplcard{border:1px solid #d0d8e8;border-radius:5px;margin-bottom:6px;background:#f7f9fb;overflow:hidden}.tplcard-hdr{display:flex;align-items:center;justify-content:space-between;padding:5px 8px;background:#edf1f7;gap:4px}.tplcard-label{font-size:10.5px;font-weight:bold;color:var(--navy);flex:1}
 
 /* ── WIZARD STYLES ── */
@@ -294,6 +294,33 @@ body:not(.dash-mode) #dashView { display:none !important; }
 .dash-badge-btn{cursor:pointer;border:1px solid rgba(0,0,0,.18);}
 .dash-badge-btn:hover{filter:brightness(.94);box-shadow:0 1px 3px rgba(10,35,66,.25);}
 .dash-badge-btn:active{transform:translateY(1px);}
+/* v2.26.0: the template list in the create and copy dialogs (dashTplChooser).
+   Light colours on purpose: the dialogs it sits in are white in both themes. */
+.tplpick{font-family:Arial,sans-serif;}
+.tplpick-btn{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;box-sizing:border-box;text-align:left;font-size:12px;line-height:1.4;padding:5px 7px;border:1px solid #c4ccd4;border-radius:4px;background:#fff;color:#2b3440;cursor:pointer;}
+.tplpick-btn:focus-visible,.tplpick-q:focus-visible{outline:2px solid #17427d;outline-offset:1px;}
+.tplpick-pop{border:1px solid #c4ccd4;border-radius:4px;margin-top:3px;background:#fff;}
+.tplpick-q{display:block;width:100%;box-sizing:border-box;font-size:11.5px;padding:5px 7px;border:none;border-bottom:1px solid #d8dee5;border-radius:4px 4px 0 0;background:#fff;color:#2b3440;}
+.tplpick-list{max-height:340px;overflow-y:auto;}
+.tplpick-head{padding:5px 8px 3px;font-size:10.5px;font-weight:bold;color:#4a5866;background:#eef1f4;border-bottom:1px solid #e0e5ea;}
+.tplpick-num{font-family:Consolas,"Courier New",monospace;font-size:11px;}
+.tplpick-sub{padding:4px 8px 2px 18px;font-size:10px;font-weight:bold;color:#5a6a80;border-bottom:1px solid #e6eaee;}
+.tplpick-opt{padding:4px 8px;font-size:11.5px;line-height:1.45;color:#2b3440;border-bottom:1px solid #e6eaee;cursor:pointer;}
+.tplpick-opt:hover{background:#f3f6fa;}
+.tplpick-prime,.tplpick-own,.tplpick-flat{padding-left:18px;}
+.tplpick-follow{padding-left:36px;color:#4a5866;}
+.tplpick-none{color:#5a6a80;}
+.tplpick-opt.tplpick-act{background:#eef3fa;outline:1px solid #17427d;outline-offset:-1px;}
+.tplpick-opt[aria-selected="true"]{background:#dfeaf8;color:#17427d;font-weight:bold;}
+.tplpick-opt[aria-disabled="true"]{color:#8a94a0;cursor:default;background:#fff;}
+.tplpick-tag{display:inline-block;font-size:9.5px;font-weight:normal;border-radius:8px;padding:0 6px;margin-left:5px;white-space:nowrap;}
+.tplpick-tag-ver{background:#ece8fb;color:#3c3489;}
+.tplpick-tag-match{background:#dfeaf8;color:#17427d;}
+.tplpick-tag-closed{background:#fbe3e0;color:#a03028;}
+.tplpick-tag-warn{background:#fdf3d8;color:#7a4a00;}
+.tplpick-tag-note{background:#e6eaee;color:#4a5866;}
+.tplpick-hint,.tplpick-empty{font-size:9.5px;color:#5a6a80;padding:3px 8px;}
+.tplpick-empty{font-size:11px;padding:8px;}
 .dash-btn{border:none;border-radius:4px;padding:5px 14px;font-size:11px;cursor:pointer;color:#fff;}
 .dash-todo{display:flex;align-items:center;gap:7px;padding:2px 0;font-size:12px;}
 .dash-todo.done span{text-decoration:line-through;color:#8a9ab0;}
@@ -1451,14 +1478,14 @@ function i13PastePlain(e){
 /* The single version of record. Section banners used to carry the release they
    were written in, which read like competing version declarations; they were
    only ever history and have been removed. */
-const TOOL_VERSION='2.177';
+const TOOL_VERSION='2.178';
 /* The release name had a second, hand-typed copy in the header markup and it
    drifted: v1.14.0 shipped announcing itself as v1.12.0 on the one line a
    reviewer compares against the download. The header now renders from this
    constant, and make_build_facts.py refuses a build whose title, filename or any
    literal release string disagrees with it. The OMB expiry belongs to the
    form's information collection, so it sits beside the OMB number instead. */
-const RELEASE_VERSION='2.25.1';
+const RELEASE_VERSION='2.26.0';
 function releaseLabel(){ return 'DD254 Interactive v'+RELEASE_VERSION; }
 document.getElementById('toolVer').textContent='Tool v'+TOOL_VERSION;
 document.getElementById('releaseVer').textContent=releaseLabel();
@@ -7692,13 +7719,163 @@ function dashTplChooserHtml(p,o){
   const btn=function(id,lab){
     return '<button type="button" id="'+p+'_tk_'+id+'" role="radio" aria-checked="false" style="flex:1;font-size:11px;padding:6px 8px;border-radius:5px;cursor:pointer;border:1px solid #c4ccd4;background:#fff;color:#2b3440;">'+dashEsc(lab)+'</button>';
   };
+  /* v2.26.0: the plain select became a list that can show what a select
+     cannot - a heading per prime contract, orders nested under the DD-254 they
+     use, a version tag on every government DD-254. A button that opens a
+     filter box and a listbox, in the flow of the dialog rather than floating
+     over it, so nothing has to be positioned and the dialog scrolls as usual. */
   return '<div id="'+p+'_tplbox" style="border:1px solid #c8d4e4;background:#f7fbff;border-radius:5px;padding:8px 10px;margin-bottom:9px;">'
     +'<div style="font-size:11.5px;font-weight:bold;color:#2b3440;margin-bottom:5px;">'+dashEsc(o.heading||'Which template is this DD-254 built from?')+'</div>'
     +'<div role="radiogroup" aria-label="Template kind" style="display:flex;gap:6px;margin-bottom:6px;">'
     +(o.keep?btn('keep','Keep as copied'):'')+btn('ct','DD-254 template')+btn('b13','Contract Type')+'</div>'
-    +'<select id="'+p+'_tpl" aria-label="Template" style="display:block;width:100%;font-size:12px;padding:5px 7px;border:1px solid #c4ccd4;border-radius:4px;"></select>'
+    +'<div id="'+p+'_tpl" class="tplpick" style="display:block;">'
+    +'<button type="button" id="'+p+'_tplbtn" class="tplpick-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="'+p+'_tpllist"></button>'
+    +'<div id="'+p+'_tplpop" class="tplpick-pop" style="display:none;">'
+    +'<input type="search" id="'+p+'_tplq" class="tplpick-q" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="'+p+'_tpllist" aria-label="Filter the template list" placeholder="Filter by contract, order or template name" autocomplete="off">'
+    +'<div id="'+p+'_tpllist" class="tplpick-list" role="listbox" aria-label="Templates" tabindex="-1"></div>'
+    +'<div class="tplpick-hint">Up and down arrows move · Enter chooses · typing filters · Esc closes</div>'
+    +'</div></div>'
     +'<div id="'+dashEsc(o.noteId||(p+'_tplnote'))+'" role="status" style="font-size:10.5px;color:#8a94a0;margin-top:5px;line-height:1.4;min-height:14px;"></div>'
     +'</div>';
+}
+/* ── THE DD-254 TEMPLATE LIST, RACKED AND STACKED ─────────────────────────────
+   The owner, 1 December 2026: the drop-down read "template name dash contract
+   number", in the order the templates happened to be saved, with nothing to
+   say which task orders sat under which contract or which had a DD-254 of
+   their own. "Is there a better way to organize that so ... it's all just
+   racked and stacked appropriately". Then, of the draft: an order that follows
+   its prime says so - "follows prime contract" - and "I don't think we need to
+   list the original because it's been superseded. All we care about is what's
+   current."
+
+   So, as rows for the list to draw:
+     - one group per prime contract, the contract typed in the dialog first;
+     - the prime's DD-254, with its place in the revision chain;
+     - the orders that FOLLOW the prime nested under that DD-254 - choosing one
+       applies the prime's current template, because that is what covers it;
+     - the orders with a DD-254 of their own under their own sub-heading, each
+       with its own version (an order's DD-254 is a different document from
+       the prime's and is revised on its own);
+     - current revisions only. A superseded revision stays in the repository
+       as the record of what earlier DD-254s were built from; it is not
+       something to build a new one from;
+     - closed contracts after the open ones, and templates filed under no
+       contract last.
+   Orders come from the order repository AND from templates that carry an order
+   number, so an order whose record has not been created yet is still shown.
+   One pass over the library: the chain of every template is worked out once,
+   not once per row. */
+function dashTplVer(t,n){
+  if(!t) return {tag:'',kind:'note',say:''};
+  const v=n?'v'+n+' ':'', s=n?'version '+n+', ':'';
+  if(t.srcType==='final') return {tag:'Final',kind:'ver',say:'Final'};
+  if(t.srcType==='orig') return {tag:v+'Gov Original',kind:'ver',say:s+'Government Original'};
+  if(t.srcType==='rev'){ const r=String(t.srcRev||'').trim(); return {tag:v+'Gov Rev'+(r?' '+r:''),kind:'ver',say:s+'Government Revision'+(r?' '+r:'')}; }
+  return {tag:'no source recorded',kind:'note',say:'no source recorded'};
+}
+function dashTplModel(prime,order){
+  const arr=(typeof ctEnsureIds==='function'?ctEnsureIds():[])||[];
+  let records=[], orders=[];
+  try{ records=ctOrderStore(); orders=ctOrderRows(records); }catch(e){ records=[]; orders=[]; }
+  const cmpNum=function(a,b){ return String(a).localeCompare(String(b),undefined,{numeric:true,sensitivity:'base'}); };
+  const name=function(t){ return String((t&&t.label)||'').trim()||'(unnamed)'; };
+  const chain={};
+  arr.forEach(function(t){ if(!tplChainTyped(t)) return; const k=tplChainKey(t); if(!k) return; (chain[k]=chain[k]||[]).push(t); });
+  Object.keys(chain).forEach(function(k){ chain[k].sort(tplChainCmp); });
+  const chainOf=function(t){ return tplChainTyped(t)?(chain[tplChainKey(t)]||null):null; };
+  const verOf=function(t){ const c=chainOf(t); return dashTplVer(t,c?c.indexOf(t)+1:0); };
+  const isCurrent=function(t){ const c=chainOf(t); return !c||c[c.length-1]===t; };
+  const tagsOf=function(t){ const v=verOf(t), out=[]; if(v.tag) out.push({t:v.tag,k:v.kind}); if(t.closed) out.push({t:'closed',k:'closed'}); return out; };
+
+  const groups={}, keys=[];
+  const G=function(raw){ const k=ctContractKey(raw); if(!groups[k]){ groups[k]={key:k,prime:String(raw||'').trim(),primes:[],own:{},follow:[]}; keys.push(k); } return groups[k]; };
+  const ownOf=function(g,number,type){ const k=ctContractKey(number); if(!g.own[k]) g.own[k]={number:String(number||'').trim(),type:ctOrderType(type),tpls:[]}; return g.own[k]; };
+  arr.forEach(function(t){
+    if(!isCurrent(t)) return;
+    const d=t.data||{}, g=G(d.primeContract), to=String(d.taskOrder||'').trim();
+    if(!g.key||!to) g.primes.push(t); else ownOf(g,to,d.orderType).tpls.push(t);
+  });
+  orders.forEach(function(o){
+    if(!ctContractKey(o.primeContract)||!ctContractKey(o.number)) return;
+    const g=G(o.primeContract);
+    if(ctOrderCoverage(o,records)==='order'){ ownOf(g,o.number,o.orderType).type=ctOrderType(o.orderType); }
+    else g.follow.push(o);
+  });
+  const closedGroup=function(g){
+    const own=Object.keys(g.own).reduce(function(a,k){ return a.concat(g.own[k].tpls); },[]);
+    const basis=g.primes.length?g.primes:own;
+    return basis.length>0&&basis.every(function(t){ return !!t.closed; });
+  };
+
+  const rows=[];
+  /* What the closed button shows for a line: the line itself, with the
+     contract in front when it is not the contract typed in the dialog. */
+  const optT=function(g,matched,t,cls,text,aria,ord){
+    const v=verOf(t);
+    return {type:'opt',key:dashTplKey({t:t,kind:'ct'}),cls:cls,text:text,tags:tagsOf(t),
+      aria:aria+', '+v.say+(t.closed?', closed':''),t:t,kind:'ct',order:ord||null,
+      shown:((g&&g.key&&!matched)?g.prime+' · ':'')+text,shownTags:tagsOf(t)};
+  };
+  const emit=function(g,matched){
+    rows.push({type:'head',text:g.prime,matched:!!matched,closed:closedGroup(g)});
+    const byNewest=function(a,b){ return -tplChainCmp(a,b); };
+    const primes=g.primes.slice().sort(byNewest);
+    const res=ctLatestSource(g.primes);
+    const followers=g.follow.slice().sort(function(a,b){ return cmpNum(a.number,b.number); }).map(function(o){
+      const type=ctOrderType(o.orderType), num=String(o.number||'').trim();
+      const ord={number:num,type:type,follows:true,prime:g.prime};
+      const lead=type+' '+num+' — follows prime contract';
+      if(!res) return {type:'opt',key:'x:'+ctOrderKey(g.prime,num),cls:'follow',text:lead,tags:[{t:'no prime template saved yet',k:'note'}],
+        aria:g.prime+', '+type+' '+num+', follows prime contract, not available: no prime template saved yet',t:null,kind:'ct',order:ord,disabled:true,why:'no prime template saved yet'};
+      return {type:'opt',key:'ord:'+ctOrderKey(g.prime,num),cls:'follow',text:lead+', uses this DD-254',tags:res.closed?[{t:'closed',k:'closed'}]:[],
+        aria:g.prime+', '+type+' '+num+', follows prime contract, uses '+name(res)+', '+verOf(res).say+(res.closed?', closed':''),t:res,kind:'ct',order:ord,
+        shown:(matched?'':g.prime+' · ')+lead+' · '+name(res),shownTags:tagsOf(res)};
+    });
+    let placed=false;
+    primes.forEach(function(t){
+      rows.push(optT(g,matched,t,'prime','Prime contract DD-254 · '+name(t),g.prime+', prime contract DD-254, '+name(t)));
+      if(t===res){ followers.forEach(function(f){ rows.push(f); }); placed=true; }
+    });
+    if(!placed) followers.forEach(function(f){ rows.push(f); });
+    const owns=Object.keys(g.own).map(function(k){ return g.own[k]; }).sort(function(a,b){ return cmpNum(a.number,b.number); });
+    if(!owns.length) return;
+    rows.push({type:'sub',text:'Orders with their own DD-254'});
+    owns.forEach(function(e){
+      const ord={number:e.number,type:e.type,follows:false,prime:g.prime};
+      if(!e.tpls.length){
+        rows.push({type:'opt',key:'x:'+ctOrderKey(g.prime,e.number)+':own',cls:'own',text:e.type+' '+e.number,tags:[{t:'source needs review',k:'note'}],
+          aria:g.prime+', '+e.type+' '+e.number+', own DD-254, not available: source needs review',t:null,kind:'ct',order:ord,disabled:true,why:'source needs review'});
+        return;
+      }
+      e.tpls.slice().sort(byNewest).forEach(function(t){
+        rows.push(optT(g,matched,t,'own',e.type+' '+e.number+' · '+name(t),g.prime+', '+e.type+' '+e.number+', own DD-254, '+name(t),ord));
+      });
+    });
+  };
+
+  rows.push({type:'opt',key:'',cls:'none',text:arr.length?'— no DD-254 template —':'— no DD-254 templates are saved —',tags:[],
+    aria:arr.length?'No DD-254 template':'No DD-254 templates are saved',t:null,kind:'ct',order:null});
+  const pk=ctContractKey(prime);
+  const named=keys.filter(function(k){ return !!k; }).map(function(k){ return groups[k]; }).sort(function(a,b){ return cmpNum(a.prime,b.prime); });
+  const matched=pk?(named.filter(function(g){ return g.key===pk; })[0]||null):null;
+  const open=named.filter(function(g){ return g!==matched&&!closedGroup(g); });
+  const closed=named.filter(function(g){ return g!==matched&&closedGroup(g); });
+  if(matched) emit(matched,true);
+  open.forEach(function(g){ emit(g,false); });
+  if(closed.length){ rows.push({type:'section',text:'Closed contracts'}); closed.forEach(function(g){ emit(g,false); }); }
+  const none=groups[''];
+  if(none&&none.primes.length){
+    rows.push({type:'head',text:'No contract number recorded',none:true});
+    none.primes.slice().sort(function(a,b){ return cmpNum(name(a),name(b)); }).forEach(function(t){
+      const to=String((t.data||{}).taskOrder||'').trim();
+      const r=optT(null,false,t,'flat',name(t)+(to?' · '+to:''),'No contract number, '+name(t)+(to?', order '+to:''),null);
+      if(typeof ctChainGap==='function'&&ctChainGap(t)){
+        r.tags.push({t:'needs 2a',k:'warn'}); r.shownTags=r.tags; r.aria+=', needs the prime contract number in Item 2a';
+      }
+      rows.push(r);
+    });
+  }
+  return {rows:rows};
 }
 /* keep: the dialog is copying something whose Blocks 10 to 16 may simply come
    across, so "leave them alone" is an answer and the default one. The match
@@ -7706,23 +7883,38 @@ function dashTplChooserHtml(p,o){
    filed under the same number must not overwrite the language being copied. */
 function dashTplChooser(g,p,o){
   o=o||{};
-  const sel=g(p+'_tpl'); if(!sel) return null;
-  const pools={
-    ct:(typeof ctEnsureIds==='function'?ctEnsureIds():[]).map(function(t){ return {t:t,kind:'ct'}; }),
-    b13:((typeof tplLoad==='function')?(tplLoad(TPL_B13)||[]):[]).map(function(t,i){ return {t:t,kind:'b13',idx:i}; })
-  };
-  let mode=o.keep?'keep':'ct', manual=false, auto=null;
-  const label=function(e){
+  const host=g(p+'_tpl'); if(!host) return null;
+  const btn=g(p+'_tplbtn'), pop=g(p+'_tplpop'), q=g(p+'_tplq'), list=g(p+'_tpllist');
+  const b13=((typeof tplLoad==='function')?(tplLoad(TPL_B13)||[]):[]).map(function(t,i){ return {t:t,kind:'b13',idx:i}; });
+  let mode=o.keep?'keep':'ct', manual=false, auto=null, selKey='', typed={prime:'',order:''};
+  let rows=[], shown=[], act=-1, isOpen=false;
+  /* Contract Types are not filed under a contract, so their list stays one
+     list, in the order they are saved, as before. */
+  const b13Label=function(e){
     const d=e.t.data||{};
-    let sup='';
-    if(e.kind==='ct'&&e.t.srcType!=='final'){ const L=tplChainLatest(e.t); if(L&&!tplChainSame(L,e.t)) sup=' — superseded'; }
-    return [e.t.label||'(unnamed)',d.primeContract,d.taskOrder].map(function(x){ return String(x||'').trim(); }).filter(Boolean).join(' · ')
-      +sup+((e.kind==='ct'&&e.t.closed)?' — CLOSED':'');
+    return [e.t.label||'(unnamed)',d.primeContract,d.taskOrder].map(function(x){ return String(x||'').trim(); }).filter(Boolean).join(' · ');
   };
-  const indexOf=function(kind,e){
-    const k=dashTplKey(e); let at=-1;
-    pools[kind].forEach(function(x,i){ if(at<0&&dashTplKey(x)===k) at=i; });
-    return at;
+  const build=function(){
+    if(mode==='ct') rows=dashTplModel(typed.prime,typed.order).rows;
+    else if(mode==='b13'){
+      const none=b13.length?'— choose a Contract Type —':'— no Contract Types are saved —';
+      rows=[{type:'opt',key:'',cls:'none',text:none,tags:[],aria:b13.length?'No Contract Type':'No Contract Types are saved',t:null,kind:'b13',order:null}]
+        .concat(b13.map(function(e){ const l=b13Label(e); return {type:'opt',key:dashTplKey(e),cls:'flat',text:l,tags:[],aria:l,t:e.t,kind:'b13',idx:e.idx,order:null}; }));
+    } else rows=[];
+  };
+  const rowOf=function(key){
+    for(let i=0;i<rows.length;i++){ const r=rows[i]; if(r.type==='opt'&&!r.disabled&&r.key===key) return r; }
+    return null;
+  };
+  const tagHtml=function(x){ return '<span class="tplpick-tag tplpick-tag-'+x.k+'">'+dashEsc(x.t)+'</span>'; };
+  const lineHtml=function(r){
+    return (r.cls==='follow'?'<span aria-hidden="true">↳ </span>':'')+dashEsc(r.text)+(r.tags||[]).map(tagHtml).join('');
+  };
+  const paintBtn=function(){
+    const r=rowOf(selKey)||rowOf('')||{text:'',aria:'',tags:[]};
+    btn.innerHTML='<span class="tplpick-cur">'+dashEsc(r.shown||r.text)+(r.shownTags||r.tags||[]).map(tagHtml).join('')+'</span>'
+      +'<span aria-hidden="true">'+(isOpen?'▴':'▾')+'</span>';
+    btn.setAttribute('aria-label','Template: '+(r.aria||r.text));
   };
   const paint=function(){
     ['keep','ct','b13'].forEach(function(k){
@@ -7733,51 +7925,153 @@ function dashTplChooser(g,p,o){
       b.style.background=on?'#eef3fa':'#fff';
       b.style.fontWeight=on?'bold':'normal';
     });
+    host.style.display=(mode==='keep')?'none':'block';
+    list.setAttribute('aria-label',mode==='b13'?'Contract Types':'DD-254 templates');
+    paintBtn();
   };
-  const fill=function(pick){
-    if(mode==='keep'){ sel.innerHTML=''; sel.style.display='none'; }
-    else {
-      const list=pools[mode];
-      sel.style.display='block';
-      sel.innerHTML='<option value="">'
-        +(mode==='ct'?(list.length?'— no DD-254 template —':'— no DD-254 templates are saved —')
-                     :(list.length?'— choose a Contract Type —':'— no Contract Types are saved —'))
-        +'</option>'
-        +list.map(function(e,i){ return '<option value="'+i+'">'+dashEsc(label(e))+'</option>'; }).join('');
-      sel.value=(pick==null||pick<0)?'':String(pick);
-    }
-    paint();
+  /* A heading stays only while something under it is left. Sections outrank
+     contract headings, which outrank the orders' sub-heading. */
+  const level=function(r){ return (r.type==='section'||r.none)?0:(r.type==='head'?1:(r.type==='sub'?2:3)); };
+  const render=function(){
+    const f=String(q.value||'').trim().toLowerCase();
+    const keep=rows.map(function(r){
+      if(r.type!=='opt') return false;
+      if(!f) return true;
+      return r.key!==''&&String(r.aria||r.text).toLowerCase().indexOf(f)>=0;
+    });
+    const vis=rows.map(function(r,i){
+      if(r.type==='opt') return keep[i];
+      for(let j=i+1;j<rows.length&&level(rows[j])>level(r);j++){ if(keep[j]) return true; }
+      return false;
+    });
+    let html='', inGroup=false; shown=[];
+    const close=function(){ if(inGroup){ html+='</div>'; inGroup=false; } };
+    rows.forEach(function(r,i){
+      if(!vis[i]) return;
+      if(r.type==='section'){ close(); html+='<div class="tplpick-head tplpick-section" role="presentation">'+dashEsc(r.text)+'</div>'; return; }
+      if(r.type==='head'){
+        close();
+        const lab=(r.none?r.text:'Contract '+r.text)+(r.matched?', matches this DD-254':'')+(r.closed?', closed':'');
+        html+='<div role="group" aria-label="'+dashEsc(lab)+'"><div class="tplpick-head'+(r.none?' tplpick-section':'')+'" role="presentation">'
+          +(r.none?dashEsc(r.text):'<span class="tplpick-num">'+dashEsc(r.text)+'</span>')
+          +(r.matched?tagHtml({t:'matches this DD-254',k:'match'}):'')+((r.matched&&r.closed)?tagHtml({t:'closed',k:'closed'}):'')+'</div>';
+        inGroup=true; return;
+      }
+      if(r.type==='sub'){ html+='<div class="tplpick-sub" role="presentation">'+dashEsc(r.text)+'</div>'; return; }
+      const n=shown.length, on=(!r.disabled&&r.key===selKey);
+      html+='<div role="option" id="'+p+'_tplo_'+n+'" class="tplpick-opt tplpick-'+r.cls+'" data-n="'+n+'" data-key="'+dashEsc(r.key)+'" aria-selected="'+(on?'true':'false')+'"'
+        +(r.disabled?' aria-disabled="true"':'')+' aria-label="'+dashEsc(r.aria||r.text)+'">'+lineHtml(r)+(on?'<span aria-hidden="true"> ✓</span>':'')+'</div>';
+      shown.push(r);
+    });
+    close();
+    if(!shown.length) html='<div class="tplpick-empty" role="presentation">No template matches “'+dashEsc(q.value)+'”.</div>';
+    list.innerHTML=html;
   };
-  const current=function(){
-    if(mode==='keep'||sel.value==='') return null;
-    return pools[mode][+sel.value]||null;
+  const setAct=function(i){
+    const old=list.querySelector('.tplpick-act'); if(old) old.classList.remove('tplpick-act');
+    const el=(i>=0)?list.querySelector('[data-n="'+i+'"]'):null;
+    act=el?i:-1;
+    if(!el){ q.removeAttribute('aria-activedescendant'); return; }
+    el.classList.add('tplpick-act'); q.setAttribute('aria-activedescendant',el.id);
+    try{ if(el.scrollIntoView) el.scrollIntoView({block:'nearest'}); }catch(e){}
+  };
+  /* Where the keyboard starts: on the line that is selected, else the first
+     line that can be chosen. */
+  const actFromSel=function(){
+    let at=-1, first=-1;
+    shown.forEach(function(r,i){ if(r.disabled) return; if(first<0) first=i; if(at<0&&r.key===selKey) at=i; });
+    setAct(at>=0?at:first);
+  };
+  const step=function(d){
+    for(let i=act+d;i>=0&&i<shown.length;i+=d){ if(!shown[i].disabled){ setAct(i); return; } }
   };
   const changed=function(){ if(typeof o.onchange==='function') o.onchange(); };
+  const openPop=function(){
+    if(isOpen||mode==='keep') return;
+    isOpen=true; q.value=''; pop.style.display='block'; btn.setAttribute('aria-expanded','true');
+    render(); actFromSel(); paintBtn();
+    try{ q.focus(); }catch(e){}
+  };
+  const closePop=function(focus){
+    if(!isOpen) return;
+    isOpen=false; pop.style.display='none'; btn.setAttribute('aria-expanded','false'); q.removeAttribute('aria-activedescendant');
+    paintBtn();
+    if(focus){ try{ btn.focus(); }catch(e){} }
+  };
+  const choose=function(r){
+    if(!r||r.disabled) return;
+    selKey=r.key; manual=true; closePop(true); paintBtn(); changed();
+  };
+  /* The line a match lands on. A typed order that follows its prime lands on
+     the order's own line, which resolves to the same template the match found. */
+  const autoKey=function(){
+    if(!auto||!auto.one) return '';
+    if(auto.one.kind==='ct'&&typed.prime&&typed.order){
+      const f=rowOf('ord:'+ctOrderKey(typed.prime,typed.order));
+      if(f&&f.t&&tplChainSame(f.t,auto.one.t)) return f.key;
+    }
+    const k=dashTplKey(auto.one);
+    return rowOf(k)?k:'';
+  };
+  btn.onclick=function(){ if(isOpen) closePop(true); else openPop(); };
+  btn.onkeydown=function(e){ if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); openPop(); } };
+  q.oninput=function(){ render(); actFromSel(); };
+  /* The dialogs this list sits in submit on Enter in any input and close on
+     Escape. While the list is open those keys belong to the list, so they stop
+     here. */
+  q.onkeydown=function(e){
+    const k=e.key;
+    if(k==='ArrowDown') step(1);
+    else if(k==='ArrowUp') step(-1);
+    else if(k==='Enter'){ if(act>=0) choose(shown[act]); }
+    else if(k==='Escape') closePop(true);
+    else if(k==='Tab'){ closePop(false); return; }
+    else return;
+    e.preventDefault(); e.stopPropagation();
+  };
+  list.onclick=function(e){
+    let el=e.target;
+    while(el&&el!==list&&!(el.getAttribute&&el.getAttribute('role')==='option')) el=el.parentNode;
+    if(!el||el===list) return;
+    choose(shown[+el.getAttribute('data-n')]);
+  };
+  host.addEventListener('focusout',function(e){
+    const to=e.relatedTarget;
+    if(isOpen&&to&&!host.contains(to)) closePop(false);
+  });
   ['keep','ct','b13'].forEach(function(k){
     const b=g(p+'_tk_'+k); if(!b) return;
     b.onclick=function(){
-      manual=true; mode=k;
+      manual=true; closePop(false); mode=k; build();
       /* Switching kind is not a reason to lose the match: if the template
          filed under this number is of the kind just chosen, start on it. */
-      fill((auto&&auto.one&&auto.one.kind===k)?indexOf(k,auto.one):null);
-      changed();
+      selKey=(auto&&auto.one&&auto.one.kind===k)?autoKey():'';
+      paint(); changed();
     };
   });
-  sel.onchange=function(){ manual=true; changed(); };
-  fill(null);
+  build(); paint();
   return {
     mode:function(){ return mode; },
     manual:function(){ return manual; },
     value:function(){
-      const e=current(); if(!e) return null;
-      const same=!!(auto&&auto.one&&dashTplKey(auto.one)===dashTplKey(e));
-      return {t:e.t,kind:e.kind,idx:e.idx,level:same?auto.level:'',chosen:!same};
+      if(mode==='keep') return null;
+      const r=rowOf(selKey); if(!r||!r.t) return null;
+      const same=!!(auto&&auto.one&&dashTplKey(auto.one)===dashTplKey({t:r.t,kind:r.kind,idx:r.idx}));
+      return {t:r.t,kind:r.kind,idx:r.idx,level:same?auto.level:'',chosen:!same,order:r.order||null};
     },
-    match:function(m){
+    /* prime, order: what is typed in the dialog. They decide which contract
+       leads the list and which order's line a match lands on. */
+    match:function(m,prime,order){
       auto=m||null;
-      if(manual||o.keep) return;
-      if(auto&&auto.one){ mode=auto.one.kind; fill(indexOf(mode,auto.one)); }
-      else { mode='ct'; fill(null); }
+      typed={prime:String(prime==null?'':prime).trim(),order:String(order==null?'':order).trim()};
+      if(manual||o.keep){
+        if(mode==='ct'){ build(); if(isOpen){ render(); actFromSel(); } }
+        paint(); return;
+      }
+      mode=(auto&&auto.one)?auto.one.kind:'ct';
+      build(); selKey=autoKey();
+      if(isOpen){ render(); actFromSel(); }
+      paint();
     }
   };
 }
@@ -7785,6 +8079,13 @@ function dashTplChooser(g,p,o){
    contract is allowed - the preparer may know it is the right starting point -
    but it is exactly how another contract's Block 13 gets issued, so it is said
    where the choice is made. */
+/* "Task Order 0005 follows prime contract W91CRB-26-C-0042." when the line
+   chosen is an order that runs under its prime's DD-254, else nothing. */
+function dashTplFollowNote(v){
+  const o=v&&v.order;
+  if(!o||!o.follows) return '';
+  return o.type+' '+o.number+' follows prime contract '+o.prime+'.';
+}
 function dashTplFiledNote(v,prime){
   if(!v||v.kind!=='ct') return '';
   const d=v.t.data||{}, tp=dashIdentNorm(d.primeContract), p=dashIdentNorm(prime);
@@ -7964,7 +8265,8 @@ function dashPartyPrompt(o){
         if(v){
           const filed=dashTplFiledNote(v,val('np_prime'));
           host.style.color=filed?'#8a6a00':'#1a6a2a';
-          host.textContent='\u2713 \u201c'+((v.t.label)||'unnamed')+'\u201d will be applied \u2014 chosen here.'+filed;
+          const fol=dashTplFollowNote(v);
+          host.textContent='\u2713 \u201c'+((v.t.label)||'unnamed')+'\u201d will be applied \u2014 chosen here.'+(fol?' '+fol:'')+filed;
           smFollow(v.t);
         } else {
           host.style.color='#8a94a0';
@@ -7974,8 +8276,15 @@ function dashPartyPrompt(o){
       }
       if(m.one){
         host.style.color='#1a6a2a';
-        host.textContent='\u2713 Template \u201c'+((m.one.t.label)||'unnamed')+'\u201d matches this '+(m.level==='order'?'task order':'contract')+' and will be applied.'
-          +(m.chain>1?' It is the latest of '+m.chain+' revisions saved for it ('+tplChainVersion(m.one.t).label+').':'');
+        /* v2.26.0: a typed order that follows its prime is said as that, with
+           the prime's template named - "matches this contract" would not say
+           why a contract's template is going onto an order. */
+        const fol=chooser?dashTplFollowNote(chooser.value()):'';
+        const ver=tplChainVersion(m.one.t).label;
+        host.textContent=fol
+          ?'\u2713 '+fol+' \u201c'+((m.one.t.label)||'unnamed')+'\u201d'+(ver?' ('+ver+')':'')+' will be applied.'
+          :'\u2713 Template \u201c'+((m.one.t.label)||'unnamed')+'\u201d matches this '+(m.level==='order'?'task order':'contract')+' and will be applied.'
+            +(m.chain>1?' It is the latest of '+m.chain+' revisions saved for it ('+ver+').':'');
         smFollow(m.one.t);
       } else if(m.many){
         host.style.color='#8a6a00';
@@ -7989,7 +8298,7 @@ function dashPartyPrompt(o){
       const host=g('np_match'); if(!host||typeof dashIntakeMatch!=='function') return;
       const m=dashIntakeMatch(val('np_prime'),val('np_order'));
       matched.hit=m.one||null; matched.m=m;
-      if(chooser) chooser.match(m);
+      if(chooser) chooser.match(m,val('np_prime'),val('np_order'));
       tell();
     };
     chooser=stage?dashTplChooser(g,'np',{onchange:tell}):null;
@@ -9582,7 +9891,11 @@ function dashCopyPrompt(src){
       +dashPartyRow('cp_prime','Prime contract or vehicle number (Item 2a)',reset?'':(ident.prime||tx.i2a||''),
                     reset?'Choose from the contracts in the template repository, or type one.':'',false,'text',reset?'cpPrimeList':'')
       +(reset?'<datalist id="cpPrimeList">'+known.map(function(p){ return '<option value="'+dashEsc(p)+'"></option>'; }).join('')+'</datalist>':'')
-      +dashPartyRow('cp_order','Task order, BPA, call or effort number \u2014 optional',reset?'':(ident.order||tx.iEffort||''))
+      /* v2.26.0 (owner, 1 December 2026): the order starts empty on every
+         copy. A copy is made for other work, and the original's order number
+         riding along unread put one order's number on another's DD-254. Same
+         contract, where it is offered, still brings it back in one press. */
+      +dashPartyRow('cp_order','Task order, BPA, call or effort number \u2014 optional','','Not copied from the original. Enter the order this copy is for, if it has one.')
       +'<div id="cpOrigOnly">'+dashPartyRow('cp_sub','Block 2b \u2014 subcontract number, or N/A',ident.sub||tx.i2b||'')+'</div>'
       +'<div id="cpSolOnly">'+dashPartyRow('cp_sol','Block 2c \u2014 solicitation number',ident.solicitation||tx.i2c||'')
       +dashPartyRow('cp_due','Solicitation due date',tx.i2c_due||'','The unnumbered date beside Block 2c.',false,'date')+'</div>'
@@ -9673,7 +9986,8 @@ function dashCopyPrompt(src){
         if(v){
           const filed=dashTplFiledNote(v,val('cp_prime'));
           host.style.color=filed?'#8a6a00':'#1a6a2a';
-          host.textContent='\u2713 Blocks 10 to 16 will be rebuilt from \u201c'+((v.t.label)||'unnamed')+'\u201d.'+filed;
+          const fol=dashTplFollowNote(v);
+          host.textContent='\u2713 Blocks 10 to 16 will be rebuilt from \u201c'+((v.t.label)||'unnamed')+'\u201d.'+(fol?' '+fol:'')+filed;
         } else {
           host.style.color='#8a6a00';
           host.textContent=(mode==='b13')?'Choose a Contract Type above, or Blocks 10 to 16 start blank.':'No DD-254 template chosen. Blocks 10 to 16 start blank.';
@@ -9684,7 +9998,9 @@ function dashCopyPrompt(src){
       if(!p){ host.style.color='#8a94a0'; host.textContent='Enter the contract this copy is for.'; return; }
       if(m.one){
         host.style.color='#1a6a2a';
-        host.textContent='\u2713 Blocks 10 to 16 will be rebuilt from \u201c'+((m.one.t.label)||'unnamed')+'\u201d, the template saved for this '+(m.level==='order'?'task order':'contract')+'.'
+        const fol=chooser?dashTplFollowNote(chooser.value()):'';
+        host.textContent=(fol?'\u2713 '+fol+' Blocks 10 to 16 will be rebuilt from \u201c'+((m.one.t.label)||'unnamed')+'\u201d, the prime contract\u2019s template.'
+            :'\u2713 Blocks 10 to 16 will be rebuilt from \u201c'+((m.one.t.label)||'unnamed')+'\u201d, the template saved for this '+(m.level==='order'?'task order':'contract')+'.')
           +(m.chain>1?' It is the latest of '+m.chain+' revisions ('+tplChainVersion(m.one.t).label+').':'');
       } else if(m.many){
         host.style.color='#8a6a00';
@@ -9696,7 +10012,7 @@ function dashCopyPrompt(src){
     };
     const matchNow=function(){
       matched.m=(typeof dashIntakeMatch==='function')?dashIntakeMatch(val('cp_prime'),val('cp_order')):{};
-      if(chooser) chooser.match(matched.m);
+      if(chooser) chooser.match(matched.m,val('cp_prime'),val('cp_order'));
       tell();
     };
     chooser=dashTplChooser(g,'cp',{keep:!reset,onchange:tell});
@@ -9808,6 +10124,17 @@ async function dashDuplicate(id){
      built from a contract's own template is always rebuilt; one built from a
      Contract Type, or from nobody's template, is rebuilt only if the operator
      picked a template for it. */
+  /* v2.26.0 (owner, 1 December 2026): "18F is also being carried over. If 18F
+     is blank in a template, those shouldn't carry over if I'm copying from an
+     existing 254". Item 18f - send a copy to somebody else - is an instruction
+     about the DD-254 it was written on. It used to stay on a copy, and a
+     template with no 18f of its own never cleared it. It is taken off here,
+     BEFORE any template is applied, so a template that names an 18f addressee
+     still supplies its own. Items 18a to 18e are the standing distribution and
+     stay. A Revision is not a copy and keeps its 18f. */
+  rec.workspace=rec.workspace||{texts:{},checks:{},radios:{},selects:{},perf:[]};
+  rec.workspace.checks=rec.workspace.checks||{}; rec.workspace.texts=rec.workspace.texts||{};
+  rec.workspace.checks.dist18f=false; rec.workspace.texts.dist18fOther='';
   let rebuilt='';
   if(ans.resetBlocks){
     rec.workspace=dashCopyResetBlocks(rec.workspace||{texts:{},checks:{},radios:{},selects:{},perf:[]});
@@ -9829,6 +10156,18 @@ async function dashDuplicate(id){
     const party=Object.assign({},ans.party,{title:copyTitle});
     await dashPartyApply(rec,party,{});
   }
+  /* v2.26.0: the copy's order is what the dialog says, an empty box included.
+     dashPartyApply writes the order only when one was given - right for the
+     pencil, which may not have asked - so a cleared box used to leave the
+     original's number on the copied form while the record said it had none.
+     With it go the two things that state the same fact: the "specific to the
+     order above" box, which follows the order's coverage as it does when a
+     DD-254 is created, and the supported-effort line at the head of Item 13. */
+  rec.workspace=rec.workspace||{}; rec.workspace.texts=rec.workspace.texts||{}; rec.workspace.checks=rec.workspace.checks||{};
+  const cpOrder=String((ans.party||{}).order||'').trim();
+  rec.workspace.texts.iEffort=cpOrder;
+  rec.workspace.checks.iStandalone=cpOrder?dd254OrderStandalone((ans.party||{}).prime,cpOrder):false;
+  if(rec.workspace.texts.item13!=null) rec.workspace.texts.item13=supText(rec.workspace.texts.item13,supWant(cpOrder,rec.workspace.checks.iStandalone));
   /* Item 3 records when THIS DD-254 was issued and revised. None of that has
      happened to the copy, so it starts with those dates empty rather than
      inheriting the original's. */
