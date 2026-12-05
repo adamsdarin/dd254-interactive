@@ -20,7 +20,7 @@
 -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DD254 Interactive v2.26.0</title>
+<title>DD254 Interactive v2.27.0</title>
 <style>:root{--navy:#2b3440;--navy2:#3a4552;--steel:#4a5866;--steel2:#566573;--accent:#5a6b7c;--accent2:#e8ecef;--req-red:#c0392b;--req-bg:#fdf0ef;--warn-amber:#d4840a;--warn-bg:#fef8ec;--ok:#27ae60;--ok-bg:#edfaf3;--rule-red:#8b1a0a;--rule-bg:#fde8e6;--rule-amber:#7a4800;--rule-abg:#fef3e0;--info:#46606f;--info-bg:#e8f3fa;--border:#b0bac6;--text:#1a1e26;--label:#384558;--light:#f7f9fb;--white:#fff;--muted:#6a7888;--disabled-bg:#f0f2f4;--disabled:#a0a8b0}*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Georgia',serif;font-size:12.5px;color:var(--text);background:#c8cdd5;line-height:1.4}.layout{display:flex;gap:0;max-width:1280px;margin:16px auto}.form-col{flex:1;min-width:0}.panel-col{width:320px;flex-shrink:0;position:sticky;top:16px;align-self:flex-start;height:calc(100vh - 32px);max-height:calc(100vh - 32px);overflow-y:auto}.fw{background:var(--white);box-shadow:0 4px 20px rgba(0,0,0,.3)}.fh{background:var(--navy);color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.fh h1{font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;line-height:1.4}.fh .omb{font-size:9.5px;color:#7a9fc0;text-align:right;white-space:nowrap}.cls-banner{background:#1a6030;color:#fff;text-align:center;padding:6px;font-size:10.5px;font-weight:bold;letter-spacing:2px;display:block}.top-bar{background:var(--navy2);padding:7px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.top-bar select,.top-bar input{background:var(--steel);color:#fff;border:1px solid #6a7a8a;padding:3px 7px;font-size:11px;border-radius:3px}.top-bar label{font-size:11px;color:#b0bcc4}.print-bar{background:var(--steel2);padding:8px 18px;display:flex;justify-content:space-between;align-items:center}.print-bar span{font-size:10.5px;color:#c0d8f0}.pbtn{background:var(--accent);color:#fff;border:none;padding:7px 18px;border-radius:4px;font-size:11px;font-weight:bold;cursor:pointer;letter-spacing:.4px;text-transform:uppercase}.pbtn:hover{background:#46545f}.ebtn{background:#46606f;color:#fff;border:none;padding:7px 18px;border-radius:4px;font-size:11px;font-weight:bold;cursor:pointer;letter-spacing:.4px;text-transform:uppercase}.ebtn:hover{background:#38505e}.ebtn:disabled{background:#5a7a8a;cursor:wait}.sec{border-bottom:2px solid var(--navy);padding:10px 16px}.sec:last-child{border-bottom:none}.sec-hdr{background:var(--navy);color:#fff;padding:5px 16px;font-size:11px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px}.sec-row{display:flex;gap:10px;flex-wrap:wrap}.sc{flex:1;min-width:180px}.sc2{flex:2}.sc3{flex:3}.ilabel{display:flex;align-items:flex-start;gap:5px;margin-bottom:5px}.inum{background:var(--navy);color:#fff;font-size:10.5px;font-weight:bold;padding:2px 6px;border-radius:3px;min-width:26px;text-align:center;flex-shrink:0}.ititle{font-size:11px;font-weight:bold;color:var(--navy);text-transform:uppercase;letter-spacing:.3px;line-height:1.3}.inst-box{background:var(--info-bg);border-left:3px solid var(--info);border-radius:0 4px 4px 0;padding:7px 10px;margin:4px 0 6px 0;font-size:10.5px;color:#3a4552;font-family:Arial,sans-serif}.inst-box summary{cursor:pointer;font-weight:bold;color:var(--info);list-style:none;display:flex;align-items:center;gap:5px;user-select:none}.inst-box summary::before{content:'▶';font-size:9px;transition:transform .15s}details[open]>summary::before{content:'▼'}.inst-box .rule-r{background:var(--rule-bg);border:1px solid #e8a09a;border-radius:3px;padding:4px 7px;margin:4px 0;font-size:10px}.inst-box .rule-r::before{content:'🔴 REQUIRED:';font-weight:bold;color:var(--rule-red)}.inst-box .rule-w{background:var(--rule-abg);border:1px solid #e8c880;border-radius:3px;padding:4px 7px;margin:4px 0;font-size:10px}.inst-box .rule-w::before{content:'🟡 RECOMMENDED:';font-weight:bold;color:var(--rule-amber)}.inst-box .rule-n{background:#f0f0f4;border:1px solid #c0a0e0;border-radius:3px;padding:4px 7px;margin:4px 0;font-size:10px}.inst-box .rule-n::before{content:'⛔ DO NOT:';font-weight:bold;color:#4a4a5a}.inst-box p{margin:3px 0;line-height:1.5}.inst-box ul{padding-left:14px;margin:3px 0}.inst-box li{margin-bottom:2px}input[type=text],textarea,select{width:100%;border:1px solid var(--border);padding:5px 7px;font-size:11.5px;font-family:Arial,sans-serif;color:var(--text);background:#f9fafc;border-radius:3px;transition:border-color .15s}input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var(--steel);background:#fff;box-shadow:0 0 0 2px rgba(46,80,119,.15)}input.dis,textarea.dis{background:var(--disabled-bg);color:var(--disabled);cursor:not-allowed}textarea{resize:vertical;min-height:55px}input.df{font-family:monospace;width:120px}.hint{font-size:10px;color:var(--muted);margin-top:2px;font-style:italic;font-family:Arial,sans-serif}.req{color:var(--req-red)}.sub-lbl{font-size:11px;font-weight:bold;color:var(--label);margin:6px 0 2px;display:flex;align-items:center;gap:4px}.sub-ltr{background:var(--light);border:1px solid var(--border);padding:1px 4px;border-radius:2px;font-size:10px;color:var(--navy);font-weight:bold}.alert{padding:7px 10px;border-radius:4px;font-size:10.5px;margin-top:6px;display:none;font-family:Arial,sans-serif;line-height:1.5}.alert.show{display:block}.alert-tpl{font-size:9.5px!important;line-height:1.35!important;padding:5px 7px!important;margin-top:4px!important;word-break:normal;overflow-wrap:anywhere}.alert-r{background:var(--req-bg);border-left:3px solid var(--req-red);color:#7a1008}.alert-w{background:var(--warn-bg);border-left:3px solid var(--warn-amber);color:#5a3000}.alert-ok{background:var(--ok-bg);border-left:3px solid var(--ok);color:#0a4020}.alert-i{background:var(--info-bg);border-left:3px solid var(--info);color:#0a2a50}.alert strong{display:block;margin-bottom:1px}.yn{display:flex;gap:16px;align-items:center;margin:4px 0}.yn label{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:bold;cursor:pointer}.yn input[type=radio]{accent-color:var(--navy);width:13px;height:13px}.crev{margin-top:7px;padding:8px 10px;border:1px dashed var(--steel);border-radius:4px;background:#eef3fa;display:none}.crev.show{display:block}.cbgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px;align-items:start}.cbgrid.one{grid-template-columns:1fr}.cbcol{display:flex;flex-direction:column;gap:5px;min-width:0}.dash-daygroup{font-size:12px;font-weight:bold;color:#2b3440;background:#dfe6ee;border-left:4px solid #566573;border-radius:3px;padding:5px 10px;margin:8px 0 8px;letter-spacing:.3px}.cbi{display:flex;align-items:flex-start;gap:6px;padding:6px 8px;border:1px solid var(--border);border-radius:4px;background:var(--light);cursor:pointer;transition:background .1s,border-color .1s,box-shadow .1s}.cbi:hover{background:var(--accent2);border-color:var(--navy)}.cbi:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(43,52,64,.18)}.cbi.on{background:#e4ecf8;border-color:var(--steel)}.cbi.dis{opacity:.4;cursor:not-allowed;pointer-events:none;background:var(--disabled-bg)}.cbi.conflict{background:var(--req-bg);border-color:var(--req-red)}.cbi input[type=checkbox]{accent-color:var(--navy);margin-top:2px;flex-shrink:0;pointer-events:none}.cbl{flex:1;font-size:10.5px;line-height:1.3}.cbl .ck{font-weight:bold;color:var(--navy)}.cbl .cd{color:var(--label)}.cbi-rules{font-size:9.5px;margin-top:3px;display:none}.cbi.on .cbi-rules{display:block}.cbi-rules .rr{color:var(--rule-red);background:var(--rule-bg);border-radius:2px;padding:1px 4px;margin:1px 0;display:block}.cbi-rules .rw{color:var(--rule-amber);background:var(--rule-abg);border-radius:2px;padding:1px 4px;margin:1px 0;display:block}.cbi-rules .rn{color:#4a4a5a;background:#f0f0f4;border-radius:2px;padding:1px 4px;margin:1px 0;display:block}.sigbox{border:1px solid var(--border);min-height:38px;background:#fff;border-radius:3px;display:flex;align-items:center;justify-content:center;color:var(--disabled);font-size:11px;font-style:italic}.distrow{display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:1px dotted var(--border);font-size:11.5px}.distrow:last-child{border:none}.distrow input[type=checkbox]{accent-color:var(--navy);width:13px;height:13px}.bpbtn{background:var(--navy2);color:#fff;border:none;padding:4px 10px;border-radius:3px;font-size:10.5px;cursor:pointer;margin:3px 3px 0 0}.bpbtn:hover{background:var(--steel)}.bparea{margin-top:6px}.rpanel{background:var(--white);box-shadow:-2px 0 12px rgba(0,0,0,.15);border-radius:0 6px 6px 0}.rp-hdr{background:var(--navy);color:#fff;padding:10px 14px;font-size:11.5px;font-weight:bold;text-transform:uppercase;letter-spacing:.4px;border-radius:0 6px 0 0}.rp-section{padding:10px 12px;border-bottom:1px solid #e0e6f0}.rp-section h4{font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--navy);font-weight:bold;margin-bottom:6px}.check-item{display:flex;align-items:flex-start;gap:6px;padding:4px 0;border-bottom:1px dotted #e0e8f0;font-size:10px;font-family:Arial,sans-serif;color:var(--label)}.check-item:last-child{border:none}.ci-icon{width:14px;height:14px;border-radius:50%;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:bold}.ci-pending{background:#e8eaed;color:#888}.ci-warn{background:#ffeaa7;color:#d4840a}.ci-error{background:#fde8e6;color:#c0392b}.ci-ok{background:#edfaf3;color:#27ae60}.ci-text{flex:1;line-height:1.4}.ci-text.error{color:#c0392b;font-weight:bold}.ci-text.warn{color:#d4840a}.ci-text.ok{color:#27ae60}.item13-needed{background:var(--warn-bg);border-radius:4px;padding:8px 10px;font-size:10px;font-family:Arial,sans-serif;margin-top:5px}.item13-needed h5{color:var(--rule-amber);font-size:10px;text-transform:uppercase;letter-spacing:.3px;margin-bottom:4px}.i13tag{display:inline-block;background:#fde8c0;border:1px solid #e8c080;border-radius:3px;padding:2px 5px;font-size:9.5px;color:#7a4000;margin:2px 2px 0 0}.ffoot{background:var(--navy);color:#6090b0;padding:7px 18px;font-size:9.5px;display:flex;justify-content:space-between}@media print{body{background:#fff}.layout{display:block;max-width:100%}.panel-col,.print-bar,.top-bar{display:none!important}.fw{box-shadow:none}.inst-box{display:none!important}.crev,.alert{display:block!important}.cbi.dis{opacity:1}}.tplcard{border:1px solid #d0d8e8;border-radius:5px;margin-bottom:6px;background:#f7f9fb;overflow:hidden}.tplcard-hdr{display:flex;align-items:center;justify-content:space-between;padding:5px 8px;background:#edf1f7;gap:4px}.tplcard-label{font-size:10.5px;font-weight:bold;color:var(--navy);flex:1}
 
 /* ── WIZARD STYLES ── */
@@ -1478,14 +1478,14 @@ function i13PastePlain(e){
 /* The single version of record. Section banners used to carry the release they
    were written in, which read like competing version declarations; they were
    only ever history and have been removed. */
-const TOOL_VERSION='2.178';
+const TOOL_VERSION='2.179';
 /* The release name had a second, hand-typed copy in the header markup and it
    drifted: v1.14.0 shipped announcing itself as v1.12.0 on the one line a
    reviewer compares against the download. The header now renders from this
    constant, and make_build_facts.py refuses a build whose title, filename or any
    literal release string disagrees with it. The OMB expiry belongs to the
    form's information collection, so it sits beside the OMB number instead. */
-const RELEASE_VERSION='2.26.0';
+const RELEASE_VERSION='2.27.0';
 function releaseLabel(){ return 'DD254 Interactive v'+RELEASE_VERSION; }
 document.getElementById('toolVer').textContent='Tool v'+TOOL_VERSION;
 document.getElementById('releaseVer').textContent=releaseLabel();
@@ -3109,6 +3109,14 @@ function dd254TodayYmd(){
    like any other finding, rather than needing the policy switched off. */
 if(typeof slRequiredError==='function'){ const _slErr=slRequiredError(); if(_slErr) errors.push(_slErr); }
 if(typeof ctRequiredError==='function'){ const _ctErr=ctRequiredError(); if(_ctErr) errors.push(_ctErr); }
+/* The office's own Item 13 rules (Settings). A blocking rule joins the errors
+   before the dismissal filter, so it can be set aside with a reason like any
+   other finding; a warning rule is advisory and holds nothing. */
+if(typeof i13RuleFindings==='function'){
+  const _i13r=i13RuleFindings();
+  _i13r.block.forEach(function(m){ errors.push(m); });
+  _i13r.warn.forEach(function(m){ warns.push(m); });
+}
 /* Dismissed findings are removed from the blocking set here, once, so the
    status gate, the step dots and the recount all read the same number. */
 const _dismissed=errors.filter(function(e){ return typeof dismissIsSet==='function'&&dismissIsSet(e); });
@@ -5127,6 +5135,10 @@ function resetFormFields(){
      about ISSUING rather than about the document - they have nothing to say
      on one that has already been issued, skipped or cancelled. */
   window.DD254_STATUS='';
+  /* And which stage it is, for the Item 13 rules in Settings: the record knows
+     whether it is a Solicitation, Original, Revision or Final, and the form's
+     own fields can only guess. */
+  window.DD254_STAGE='';
   if(typeof b13SelectionReset==='function') b13SelectionReset();
   CMA_LAST='';
   RSUM_LAST=''; if(typeof rsumClearState==='function') rsumClearState();
@@ -7514,6 +7526,7 @@ async function dashOpen(id){
   if(typeof rsumLoadBase==='function') await rsumLoadBase(rec);
   applyWorkspace(rec.workspace);
   window.DD254_STATUS=String(rec.status||'');
+  window.DD254_STAGE=dashStageOf(rec);
   showFormView();
   /* After the workspace is on the page, so it reads the draft's own Item 6b. */
   if(typeof facCertSync==='function') facCertSync();
@@ -9225,6 +9238,7 @@ async function dashRecountDrafts(drafts){
         if(typeof rsumLoadBase==='function') await rsumLoadBase(rec);
         applyWorkspace(rec.workspace||{});
         window.DD254_STATUS=String(rec.status||'');
+        window.DD254_STAGE=dashStageOf(rec);
         if(typeof run==='function') run();
         const e=(window.DD254_ERRORS||[]).length, wn=(window.DD254_WARNS||[]).length;
         const fresh=(await draftGet(rec.id))||rec;
@@ -16875,6 +16889,11 @@ function exportPrep254() {
      make it a reminder, which the library already was. */
   if(typeof slRequiredError==='function'){ const _slErr=slRequiredError(); if(_slErr) must.push(_slErr); }
   if(typeof ctRequiredError==='function'){ const _ctErr=ctRequiredError(); if(_ctErr) must.push(_ctErr); }
+  if(typeof i13RuleFindings==='function'){
+    const _i13r=i13RuleFindings();
+    _i13r.block.forEach(function(m){ must.push(m); });
+    _i13r.warn.forEach(function(m){ warn.push(m); });
+  }
   if(foYes  && !gv('i4prev'))  warn.push('Item 4: Follow-on contract marked YES — enter prior contract number.');
   if(finYes)                    warn.push('Item 5: Final DD Form 254 marked — verify disposition requirements and retention period are documented.');
   if(gc('c11f') && !document.getElementById('dist18d')?.checked)
@@ -17989,6 +18008,193 @@ function reasonsModeSet(v){
   return reasonsModeGet();
 }
 function reasonAudit(r){ return r===REASON_NONE?REASON_NONE+' (reasons optional in Settings)':r; }
+
+/* ── ITEM 13 RULES ─────────────────────────────────────────────
+   The office's own checks on Item 13 wording, by stage (owner, 4 December
+   2026). A rule names a phrase and says whether Item 13 must contain it or
+   must not, on which stages, and whether a miss is a warning or a blocking
+   finding. "A Solicitation must contain 'proposal'" and "an Original must not
+   contain 'solicitation'" are the two shapes it was asked for.
+
+   Matching is a plain phrase search, case-insensitive, with runs of spaces,
+   curly quotes and long dashes folded, so retyping or pasting the same words
+   from Word still counts. It is deliberately not a pattern language: a rule
+   anybody in the office can read is worth more than one that can say more.
+
+   A rule with no phrase or no stage is kept but checks nothing, so a half-
+   written rule never raises a finding nobody can explain. */
+const I13_RULES_KEY='dd254_i13_rules';
+const I13_RULE_MAX=100;
+const I13_RULE_STAGES=[['sol','Solicitation','a Solicitation'],['orig','Original','an Original'],
+                       ['rev','Revision','a Revision'],['final','Final','a Final']];
+function i13RuleUid(){ return 'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+/* One cleaner, used by the reader, the writer and a restored backup alike, so a
+   hand-edited or older value can only ever come back as a rule this version can
+   describe. */
+function i13RuleClean(r){
+  r=(r&&typeof r==='object')?r:{};
+  const want=Array.isArray(r.stages)?r.stages.map(String):[];
+  return {
+    id:String(r.id||i13RuleUid()).slice(0,40),
+    label:String(r.label==null?'':r.label).slice(0,120),
+    kind:(r.kind==='mustnot')?'mustnot':'must',
+    text:String(r.text==null?'':r.text).slice(0,500),
+    stages:I13_RULE_STAGES.map(function(p){ return p[0]; }).filter(function(k){ return want.indexOf(k)>=0; }),
+    severity:(r.severity==='block')?'block':'warn'
+  };
+}
+function i13RulesGet(){
+  try{
+    const a=JSON.parse(lsGet(I13_RULES_KEY,'[]'));
+    return Array.isArray(a)?a.slice(0,I13_RULE_MAX).map(i13RuleClean):[];
+  }catch(e){ return []; }
+}
+function i13RulesSet(v){
+  const a=(Array.isArray(v)?v:[]).slice(0,I13_RULE_MAX).map(i13RuleClean);
+  lsPut(I13_RULES_KEY,JSON.stringify(a));
+  return a;
+}
+function i13RuleNorm(s){
+  return String(s==null?'':s)
+    .replace(/[‘’‚′]/g,"'").replace(/[“”„″]/g,'"')
+    .replace(/[‐-―−]/g,'-').replace(/\s+/g,' ').trim().toLowerCase();
+}
+function i13RuleActive(r){ return !!(i13RuleNorm(r&&r.text) && r.stages && r.stages.length); }
+/* The record says which stage it is; DD254_STAGE carries that from dashOpen.
+   With no record (a form not opened from the dashboard) the form is read the
+   way the standard-language library reads it: solicitation marking first, then
+   which Item 3 box is in use. */
+function i13RuleStageForForm(){
+  const s=String(window.DD254_STAGE||'');
+  if(s==='sol'||s==='orig'||s==='rev'||s==='final') return s;
+  try{ if(typeof slScenarioForForm==='function'&&slScenarioForForm()==='bids') return 'sol'; }catch(e){}
+  const sp=(typeof S!=='undefined'&&S)?S.spec:'';
+  return sp==='3b'?'rev':(sp==='3c'?'final':'orig');
+}
+function i13RuleStageInfo(k){ return I13_RULE_STAGES.filter(function(p){ return p[0]===k; })[0]||I13_RULE_STAGES[1]; }
+/* The message depends only on the rule and the stage, never on what else is
+   in Item 13, so a set-aside reason stays attached to it while the wording
+   around it is edited. */
+function i13RuleMessage(r,stage){
+  const who=i13RuleStageInfo(stage)[2];
+  const phrase=String(r.text||'').trim();
+  const name=String(r.label||'').trim();
+  return 'Item 13'+(name?' ('+name+')':'')+': '+who+' must '
+    +(r.kind==='mustnot'?'not contain':'contain')+' “'+phrase+'”'
+    +(r.kind==='mustnot'?', and this Item 13 does.':', and this Item 13 does not.')
+    +(r.severity==='block'?' Correct the wording, or set this finding aside with a reason.':'')
+    +' (Item 13 rule in Settings.)';
+}
+function i13RuleFindings(text,stage){
+  const out={block:[],warn:[]};
+  const rules=i13RulesGet(); if(!rules.length) return out;
+  if(text==null){ const el=document.getElementById('item13'); text=el?el.value:''; }
+  const body=i13RuleNorm(text);
+  const st=stage||i13RuleStageForForm();
+  rules.forEach(function(r){
+    if(!i13RuleActive(r)||r.stages.indexOf(st)<0) return;
+    const has=body.indexOf(i13RuleNorm(r.text))>=0;
+    if((r.kind==='must')===has) return;
+    const m=i13RuleMessage(r,st);
+    if(out[r.severity].indexOf(m)<0) out[r.severity].push(m);
+  });
+  return out;
+}
+/* Editing. Every change is logged: a rule decides what holds a DD-254 at Draft,
+   which makes it a custody decision rather than a cosmetic preference. */
+function i13RuleDescribe(r){ return '“'+(String(r.label||'').trim()||String(r.text||'').trim()||'untitled')+'”'; }
+function i13RuleAdd(){
+  const a=i13RulesGet();
+  if(a.length>=I13_RULE_MAX){ (typeof uiAlert==='function'?uiAlert:alert)('There are already '+I13_RULE_MAX+' Item 13 rules, which is the most this version keeps.'); return; }
+  a.push(i13RuleClean({stages:['sol'],kind:'must',severity:'warn'}));
+  i13RulesSet(a);
+  if(typeof audLog==='function') audLog('','','setting-changed','Item 13 rule added');
+  if(typeof settingsRender==='function') settingsRender();
+}
+async function i13RuleDrop(i){
+  const a=i13RulesGet(); const r=a[i]; if(!r) return;
+  const ask=(typeof uiConfirm==='function')?uiConfirm:function(m){ return Promise.resolve(confirm(m)); };
+  if(i13RuleActive(r)&&!(await ask('Remove the Item 13 rule '+i13RuleDescribe(r)+'?\n\nDD-254s stop being checked against it straight away.'))) return;
+  a.splice(i,1); i13RulesSet(a);
+  if(typeof audLog==='function') audLog('','','setting-changed','Item 13 rule removed: '+i13RuleDescribe(r));
+  if(typeof settingsRender==='function') settingsRender();
+}
+/* Text fields save on change without redrawing the panel: redrawing would
+   throw away the box the operator just clicked into. Only the rule's status
+   line is refreshed. */
+function i13RuleEdit(i,field,val){
+  const a=i13RulesGet(); const r=a[i]; if(!r) return;
+  if(field==='stage'){
+    const k=String(val);
+    r.stages=(r.stages.indexOf(k)>=0)?r.stages.filter(function(x){ return x!==k; }):r.stages.concat([k]);
+  } else if(field==='label'||field==='text'||field==='kind'||field==='severity'){
+    r[field]=val;
+  } else return;
+  const out=i13RulesSet(a)[i];
+  if(typeof audLog==='function'){
+    const what=field==='stage'?('stages '+(out.stages.map(function(k){ return i13RuleStageInfo(k)[1]; }).join(', ')||'none'))
+      :field==='kind'?(out.kind==='mustnot'?'must not contain':'must contain')
+      :field==='severity'?(out.severity==='block'?'blocking':'warning')
+      :(field+' → “'+String(out[field]).trim()+'”');
+    audLog('','','setting-changed','Item 13 rule '+i13RuleDescribe(out)+': '+what);
+  }
+  if(field==='label'||field==='text'){
+    const st=document.getElementById('i13rSt_'+i); if(st) st.innerHTML=i13RuleStatusHtml(out);
+  } else if(typeof settingsRender==='function') settingsRender();
+}
+function i13RuleStatusHtml(r){
+  if(!i13RuleActive(r)){
+    return '<span style="color:#8a6a00;">Not checked yet: '
+      +(i13RuleNorm(r.text)?'tick at least one stage.':'enter the wording to look for.')+'</span>';
+  }
+  const stages=r.stages.map(function(k){ return i13RuleStageInfo(k)[1]; }).join(', ');
+  return '<span style="color:#3a4552;">On '+htmlEsc(stages)+': Item 13 must '
+    +(r.kind==='mustnot'?'<b>not</b> contain':'contain')+' “'+htmlEsc(String(r.text).trim())+'”. '
+    +(r.severity==='block'?'<b style="color:#a32d2d;">Blocking</b>: holds the DD-254 at Draft until it is fixed or set aside with a reason.'
+                          :'<b style="color:#8a6a00;">Warning</b>: shown as a recommendation; it does not hold the DD-254.')+'</span>';
+}
+function i13RulesHtml(){
+  const a=i13RulesGet();
+  /* Explicit widths: the page styles stretch every select and text box to the
+     full row, which would put each part of a one-line rule on its own line. */
+  const sel='width:auto;display:inline-block;flex:0 0 auto;font-size:11.5px;padding:4px 6px;border:1px solid #c4ccd4;border-radius:4px;background:#fff;color:#2b3440;';
+  let h='';
+  if(!a.length) h+='<div style="font-size:11px;color:#5a6a80;margin-bottom:8px;">No rules yet. Item 13 is checked only by the tool’s own findings.</div>';
+  a.forEach(function(r,i){
+    h+='<div class="i13rule" style="border:1px solid #d8dee6;border-radius:5px;padding:8px 10px;margin-bottom:8px;">'
+      +'<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px;">'
+      +'<input type="text" id="i13rLabel_'+i+'" value="'+settingsEsc(r.label)+'" placeholder="Rule name, e.g. Bid wording"'
+      +' aria-label="Rule '+(i+1)+' name" onchange="i13RuleEdit('+i+',\'label\',this.value)"'
+      +' style="width:auto;flex:1;min-width:160px;font-size:12px;padding:5px 8px;border:1px solid #c4ccd4;border-radius:4px;">'
+      +'<button type="button" onclick="i13RuleDrop('+i+')" aria-label="Remove rule '+(i+1)+'" style="font-size:11px;padding:3px 9px;">Remove</button>'
+      +'</div>'
+      +'<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px;">'
+      +'<span style="font-size:11.5px;color:#2b3440;">Item 13</span>'
+      +'<select id="i13rKind_'+i+'" aria-label="Rule '+(i+1)+' check" onchange="i13RuleEdit('+i+',\'kind\',this.value)" style="'+sel+'">'
+      +'<option value="must"'+(r.kind==='must'?' selected':'')+'>must contain</option>'
+      +'<option value="mustnot"'+(r.kind==='mustnot'?' selected':'')+'>must not contain</option></select>'
+      +'<input type="text" id="i13rText_'+i+'" value="'+settingsEsc(r.text)+'" placeholder="wording, e.g. for solicitation purposes only"'
+      +' aria-label="Rule '+(i+1)+' wording" onchange="i13RuleEdit('+i+',\'text\',this.value)"'
+      +' style="width:auto;flex:2;min-width:200px;font-size:12px;padding:5px 8px;border:1px solid #c4ccd4;border-radius:4px;">'
+      +'</div>'
+      +'<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:6px;">'
+      +'<span style="font-size:11px;color:#5a6a80;">On:</span>';
+    I13_RULE_STAGES.forEach(function(p){
+      h+='<label style="font-size:11.5px;color:#2b3440;display:inline-flex;align-items:center;gap:4px;cursor:pointer;">'
+        +'<input type="checkbox" id="i13rSt'+p[0]+'_'+i+'"'+(r.stages.indexOf(p[0])>=0?' checked':'')
+        +' onchange="i13RuleEdit('+i+',\'stage\',\''+p[0]+'\')" style="width:13px;height:13px;">'+settingsEsc(p[1])+'</label>';
+    });
+    h+='<span style="flex:1;"></span>'
+      +'<select id="i13rSev_'+i+'" aria-label="Rule '+(i+1)+' severity" onchange="i13RuleEdit('+i+',\'severity\',this.value)" style="'+sel+'">'
+      +'<option value="warn"'+(r.severity==='warn'?' selected':'')+'>Warning</option>'
+      +'<option value="block"'+(r.severity==='block'?' selected':'')+'>Blocking</option></select>'
+      +'</div>'
+      +'<div id="i13rSt_'+i+'" style="font-size:10.5px;line-height:1.45;">'+i13RuleStatusHtml(r)+'</div>'
+      +'</div>';
+  });
+  h+='<button type="button" onclick="i13RuleAdd()" style="font-size:11.5px;padding:5px 12px;">+ Add rule</button>';
+  return h;
+}
 const SETTINGS_DEFS=[
   { key:'theme', label:'Appearance', type:'choice',
     help:'Dark theme covers the dashboard, menus and panels. The DD-254 form itself stays on white so what you see matches what prints.',
@@ -18011,6 +18217,9 @@ const SETTINGS_DEFS=[
     help:'Optional leaves the template repositories as repositories: apply one when you want it. Mandatory means a DD-254 built from no template at all cannot leave Draft — the template selected above Item 13, the Contract Type recorded on the record, or the one whose wording the form is carrying all count. A form that genuinely has no template can still be set aside with a written reason, like any other finding. Changing this setting is written to the audit log.',
     choices:[['off','Optional'],['on','Mandatory']],
     read:ctRequiredModeGet, write:ctRequiredModeSet },
+  { key:'i13Rules', label:'Item 13 rules', type:'i13rules',
+    help:'Your own checks on Item 13 wording, by stage. Each rule names some wording and says whether Item 13 must contain it or must not, on Solicitations, Originals, Revisions or Finals. A Warning shows with the recommendations and holds nothing. Blocking holds the DD-254 at Draft until the wording is fixed or the finding is set aside with a reason. Capital letters, extra spaces and curly quotes don’t matter. Every change is written to the audit log, and the rules travel in a Full Backup.',
+    read:i13RulesGet, write:i13RulesSet },
   { key:'distCc', label:'Who is copied on an issuance', type:'roles',
     help:'The requestor, the receiving facility\u2019s FSO, every performance-location FSO, the cognizant security office and anyone listed in Block 18f always receive the DD-254, so they are not listed here. Nor are FSOs you type in by hand, or managers you add with Add to CC: you already chose those on the form itself, and they are always copied. Below are the two the tool works out on its own. Applies to every DD-254.',
     read:distRolesGet, write:distRolesSet },
@@ -18174,6 +18383,8 @@ function settingsRender(){
       });
       if(!on.length) h+='<div style="font-size:10.5px;color:#8a6a00;background:#fdf3d8;border-radius:4px;'
         +'padding:6px 9px;margin-top:6px;">Nobody is copied. Issuance e-mails will carry a To line and no CC.</div>';
+    } else if(d.type==='i13rules'){
+      h+=i13RulesHtml();
     } else if(d.type==='number'){
       h+='<input type="number" min="'+d.min+'" max="'+d.max+'" value="'+settingsEsc(cur)+'"'
         +' onchange="settingsSet(\''+d.key+'\',this.value)"'
