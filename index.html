@@ -20,7 +20,7 @@
 -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DD254 Interactive v2.27.0</title>
+<title>DD254 Interactive v2.28.0</title>
 <style>:root{--navy:#2b3440;--navy2:#3a4552;--steel:#4a5866;--steel2:#566573;--accent:#5a6b7c;--accent2:#e8ecef;--req-red:#c0392b;--req-bg:#fdf0ef;--warn-amber:#d4840a;--warn-bg:#fef8ec;--ok:#27ae60;--ok-bg:#edfaf3;--rule-red:#8b1a0a;--rule-bg:#fde8e6;--rule-amber:#7a4800;--rule-abg:#fef3e0;--info:#46606f;--info-bg:#e8f3fa;--border:#b0bac6;--text:#1a1e26;--label:#384558;--light:#f7f9fb;--white:#fff;--muted:#6a7888;--disabled-bg:#f0f2f4;--disabled:#a0a8b0}*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Georgia',serif;font-size:12.5px;color:var(--text);background:#c8cdd5;line-height:1.4}.layout{display:flex;gap:0;max-width:1280px;margin:16px auto}.form-col{flex:1;min-width:0}.panel-col{width:320px;flex-shrink:0;position:sticky;top:16px;align-self:flex-start;height:calc(100vh - 32px);max-height:calc(100vh - 32px);overflow-y:auto}.fw{background:var(--white);box-shadow:0 4px 20px rgba(0,0,0,.3)}.fh{background:var(--navy);color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.fh h1{font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;line-height:1.4}.fh .omb{font-size:9.5px;color:#7a9fc0;text-align:right;white-space:nowrap}.cls-banner{background:#1a6030;color:#fff;text-align:center;padding:6px;font-size:10.5px;font-weight:bold;letter-spacing:2px;display:block}.top-bar{background:var(--navy2);padding:7px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.top-bar select,.top-bar input{background:var(--steel);color:#fff;border:1px solid #6a7a8a;padding:3px 7px;font-size:11px;border-radius:3px}.top-bar label{font-size:11px;color:#b0bcc4}.print-bar{background:var(--steel2);padding:8px 18px;display:flex;justify-content:space-between;align-items:center}.print-bar span{font-size:10.5px;color:#c0d8f0}.pbtn{background:var(--accent);color:#fff;border:none;padding:7px 18px;border-radius:4px;font-size:11px;font-weight:bold;cursor:pointer;letter-spacing:.4px;text-transform:uppercase}.pbtn:hover{background:#46545f}.ebtn{background:#46606f;color:#fff;border:none;padding:7px 18px;border-radius:4px;font-size:11px;font-weight:bold;cursor:pointer;letter-spacing:.4px;text-transform:uppercase}.ebtn:hover{background:#38505e}.ebtn:disabled{background:#5a7a8a;cursor:wait}.sec{border-bottom:2px solid var(--navy);padding:10px 16px}.sec:last-child{border-bottom:none}.sec-hdr{background:var(--navy);color:#fff;padding:5px 16px;font-size:11px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px}.sec-row{display:flex;gap:10px;flex-wrap:wrap}.sc{flex:1;min-width:180px}.sc2{flex:2}.sc3{flex:3}.ilabel{display:flex;align-items:flex-start;gap:5px;margin-bottom:5px}.inum{background:var(--navy);color:#fff;font-size:10.5px;font-weight:bold;padding:2px 6px;border-radius:3px;min-width:26px;text-align:center;flex-shrink:0}.ititle{font-size:11px;font-weight:bold;color:var(--navy);text-transform:uppercase;letter-spacing:.3px;line-height:1.3}.inst-box{background:var(--info-bg);border-left:3px solid var(--info);border-radius:0 4px 4px 0;padding:7px 10px;margin:4px 0 6px 0;font-size:10.5px;color:#3a4552;font-family:Arial,sans-serif}.inst-box summary{cursor:pointer;font-weight:bold;color:var(--info);list-style:none;display:flex;align-items:center;gap:5px;user-select:none}.inst-box summary::before{content:'▶';font-size:9px;transition:transform .15s}details[open]>summary::before{content:'▼'}.inst-box .rule-r{background:var(--rule-bg);border:1px solid #e8a09a;border-radius:3px;padding:4px 7px;margin:4px 0;font-size:10px}.inst-box .rule-r::before{content:'🔴 REQUIRED:';font-weight:bold;color:var(--rule-red)}.inst-box .rule-w{background:var(--rule-abg);border:1px solid #e8c880;border-radius:3px;padding:4px 7px;margin:4px 0;font-size:10px}.inst-box .rule-w::before{content:'🟡 RECOMMENDED:';font-weight:bold;color:var(--rule-amber)}.inst-box .rule-n{background:#f0f0f4;border:1px solid #c0a0e0;border-radius:3px;padding:4px 7px;margin:4px 0;font-size:10px}.inst-box .rule-n::before{content:'⛔ DO NOT:';font-weight:bold;color:#4a4a5a}.inst-box p{margin:3px 0;line-height:1.5}.inst-box ul{padding-left:14px;margin:3px 0}.inst-box li{margin-bottom:2px}input[type=text],textarea,select{width:100%;border:1px solid var(--border);padding:5px 7px;font-size:11.5px;font-family:Arial,sans-serif;color:var(--text);background:#f9fafc;border-radius:3px;transition:border-color .15s}input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var(--steel);background:#fff;box-shadow:0 0 0 2px rgba(46,80,119,.15)}input.dis,textarea.dis{background:var(--disabled-bg);color:var(--disabled);cursor:not-allowed}textarea{resize:vertical;min-height:55px}input.df{font-family:monospace;width:120px}.hint{font-size:10px;color:var(--muted);margin-top:2px;font-style:italic;font-family:Arial,sans-serif}.req{color:var(--req-red)}.sub-lbl{font-size:11px;font-weight:bold;color:var(--label);margin:6px 0 2px;display:flex;align-items:center;gap:4px}.sub-ltr{background:var(--light);border:1px solid var(--border);padding:1px 4px;border-radius:2px;font-size:10px;color:var(--navy);font-weight:bold}.alert{padding:7px 10px;border-radius:4px;font-size:10.5px;margin-top:6px;display:none;font-family:Arial,sans-serif;line-height:1.5}.alert.show{display:block}.alert-tpl{font-size:9.5px!important;line-height:1.35!important;padding:5px 7px!important;margin-top:4px!important;word-break:normal;overflow-wrap:anywhere}.alert-r{background:var(--req-bg);border-left:3px solid var(--req-red);color:#7a1008}.alert-w{background:var(--warn-bg);border-left:3px solid var(--warn-amber);color:#5a3000}.alert-ok{background:var(--ok-bg);border-left:3px solid var(--ok);color:#0a4020}.alert-i{background:var(--info-bg);border-left:3px solid var(--info);color:#0a2a50}.alert strong{display:block;margin-bottom:1px}.yn{display:flex;gap:16px;align-items:center;margin:4px 0}.yn label{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:bold;cursor:pointer}.yn input[type=radio]{accent-color:var(--navy);width:13px;height:13px}.crev{margin-top:7px;padding:8px 10px;border:1px dashed var(--steel);border-radius:4px;background:#eef3fa;display:none}.crev.show{display:block}.cbgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px;align-items:start}.cbgrid.one{grid-template-columns:1fr}.cbcol{display:flex;flex-direction:column;gap:5px;min-width:0}.dash-daygroup{font-size:12px;font-weight:bold;color:#2b3440;background:#dfe6ee;border-left:4px solid #566573;border-radius:3px;padding:5px 10px;margin:8px 0 8px;letter-spacing:.3px}.cbi{display:flex;align-items:flex-start;gap:6px;padding:6px 8px;border:1px solid var(--border);border-radius:4px;background:var(--light);cursor:pointer;transition:background .1s,border-color .1s,box-shadow .1s}.cbi:hover{background:var(--accent2);border-color:var(--navy)}.cbi:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(43,52,64,.18)}.cbi.on{background:#e4ecf8;border-color:var(--steel)}.cbi.dis{opacity:.4;cursor:not-allowed;pointer-events:none;background:var(--disabled-bg)}.cbi.conflict{background:var(--req-bg);border-color:var(--req-red)}.cbi input[type=checkbox]{accent-color:var(--navy);margin-top:2px;flex-shrink:0;pointer-events:none}.cbl{flex:1;font-size:10.5px;line-height:1.3}.cbl .ck{font-weight:bold;color:var(--navy)}.cbl .cd{color:var(--label)}.cbi-rules{font-size:9.5px;margin-top:3px;display:none}.cbi.on .cbi-rules{display:block}.cbi-rules .rr{color:var(--rule-red);background:var(--rule-bg);border-radius:2px;padding:1px 4px;margin:1px 0;display:block}.cbi-rules .rw{color:var(--rule-amber);background:var(--rule-abg);border-radius:2px;padding:1px 4px;margin:1px 0;display:block}.cbi-rules .rn{color:#4a4a5a;background:#f0f0f4;border-radius:2px;padding:1px 4px;margin:1px 0;display:block}.sigbox{border:1px solid var(--border);min-height:38px;background:#fff;border-radius:3px;display:flex;align-items:center;justify-content:center;color:var(--disabled);font-size:11px;font-style:italic}.distrow{display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:1px dotted var(--border);font-size:11.5px}.distrow:last-child{border:none}.distrow input[type=checkbox]{accent-color:var(--navy);width:13px;height:13px}.bpbtn{background:var(--navy2);color:#fff;border:none;padding:4px 10px;border-radius:3px;font-size:10.5px;cursor:pointer;margin:3px 3px 0 0}.bpbtn:hover{background:var(--steel)}.bparea{margin-top:6px}.rpanel{background:var(--white);box-shadow:-2px 0 12px rgba(0,0,0,.15);border-radius:0 6px 6px 0}.rp-hdr{background:var(--navy);color:#fff;padding:10px 14px;font-size:11.5px;font-weight:bold;text-transform:uppercase;letter-spacing:.4px;border-radius:0 6px 0 0}.rp-section{padding:10px 12px;border-bottom:1px solid #e0e6f0}.rp-section h4{font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--navy);font-weight:bold;margin-bottom:6px}.check-item{display:flex;align-items:flex-start;gap:6px;padding:4px 0;border-bottom:1px dotted #e0e8f0;font-size:10px;font-family:Arial,sans-serif;color:var(--label)}.check-item:last-child{border:none}.ci-icon{width:14px;height:14px;border-radius:50%;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:bold}.ci-pending{background:#e8eaed;color:#888}.ci-warn{background:#ffeaa7;color:#d4840a}.ci-error{background:#fde8e6;color:#c0392b}.ci-ok{background:#edfaf3;color:#27ae60}.ci-text{flex:1;line-height:1.4}.ci-text.error{color:#c0392b;font-weight:bold}.ci-text.warn{color:#d4840a}.ci-text.ok{color:#27ae60}.item13-needed{background:var(--warn-bg);border-radius:4px;padding:8px 10px;font-size:10px;font-family:Arial,sans-serif;margin-top:5px}.item13-needed h5{color:var(--rule-amber);font-size:10px;text-transform:uppercase;letter-spacing:.3px;margin-bottom:4px}.i13tag{display:inline-block;background:#fde8c0;border:1px solid #e8c080;border-radius:3px;padding:2px 5px;font-size:9.5px;color:#7a4000;margin:2px 2px 0 0}.ffoot{background:var(--navy);color:#6090b0;padding:7px 18px;font-size:9.5px;display:flex;justify-content:space-between}@media print{body{background:#fff}.layout{display:block;max-width:100%}.panel-col,.print-bar,.top-bar{display:none!important}.fw{box-shadow:none}.inst-box{display:none!important}.crev,.alert{display:block!important}.cbi.dis{opacity:1}}.tplcard{border:1px solid #d0d8e8;border-radius:5px;margin-bottom:6px;background:#f7f9fb;overflow:hidden}.tplcard-hdr{display:flex;align-items:center;justify-content:space-between;padding:5px 8px;background:#edf1f7;gap:4px}.tplcard-label{font-size:10.5px;font-weight:bold;color:var(--navy);flex:1}
 
 /* ── WIZARD STYLES ── */
@@ -321,7 +321,7 @@ body:not(.dash-mode) #dashView { display:none !important; }
 .tplpick-tag-note{background:#e6eaee;color:#4a5866;}
 .tplpick-hint,.tplpick-empty{font-size:9.5px;color:#5a6a80;padding:3px 8px;}
 .tplpick-empty{font-size:11px;padding:8px;}
-.dash-btn{border:none;border-radius:4px;padding:5px 14px;font-size:11px;cursor:pointer;color:#fff;}
+.dash-btn{border:none;border-radius:4px;padding:5px 14px;font-size:11px;cursor:pointer;color:#fff;background:var(--dcsa-slate,#3a4552);}.dash-sel-bar .dash-btn{background:var(--dcsa-slate,#3a4552)!important;color:#fff!important;font-weight:bold;}.dash-sel-bar .dash-btn:hover{background:var(--dcsa-blue,#17427d)!important;}.dash-btn.dash-btn-danger{background:var(--dcsa-crimson,#9e1b32);}
 .dash-todo{display:flex;align-items:center;gap:7px;padding:2px 0;font-size:12px;}
 .dash-todo.done span{text-decoration:line-through;color:#8a9ab0;}
 </style>
@@ -620,6 +620,7 @@ body.ws-dragging{user-select:none;}
     </label>
     <span id="dashSelCount" style="font-weight:bold;"></span>
     <button class="dash-btn" onclick="dashBulkIssueSelected()">📤 Issue selected</button>
+    <button class="dash-btn" onclick="dashBatchSelected()" title="Group the selected requests from one requester into a batch, move them into another of that person's batches, or take them out of their batch">🗂 Batch…</button>
     <button class="dash-btn" onclick="portfolioCsvSelected()">📊 Export selected (.csv)</button>
     <button class="dash-btn" onclick="dashSelClear()">Clear selection</button>
   </div>
@@ -1478,14 +1479,14 @@ function i13PastePlain(e){
 /* The single version of record. Section banners used to carry the release they
    were written in, which read like competing version declarations; they were
    only ever history and have been removed. */
-const TOOL_VERSION='2.179';
+const TOOL_VERSION='2.180';
 /* The release name had a second, hand-typed copy in the header markup and it
    drifted: v1.14.0 shipped announcing itself as v1.12.0 on the one line a
    reviewer compares against the download. The header now renders from this
    constant, and make_build_facts.py refuses a build whose title, filename or any
    literal release string disagrees with it. The OMB expiry belongs to the
    form's information collection, so it sits beside the OMB number instead. */
-const RELEASE_VERSION='2.27.0';
+const RELEASE_VERSION='2.28.0';
 function releaseLabel(){ return 'DD254 Interactive v'+RELEASE_VERSION; }
 document.getElementById('toolVer').textContent='Tool v'+TOOL_VERSION;
 document.getElementById('releaseVer').textContent=releaseLabel();
@@ -5787,7 +5788,8 @@ function dashSearchText(r){
   let x=[r.title,m.contract,m.contractor,r.status,dashStageOf(r),r.requestedBy,r.requestedByName,
          who.firstName,who.lastName,who.email,
          ident.prime,ident.order,ident.sub,ident.solicitation,
-         (r.securityManager||{}).name,r.notes].filter(Boolean).join(' ');
+         (r.securityManager||{}).name,r.notes,
+         (r.batch&&typeof dashBatchLabel==='function')?dashBatchLabel(r.batch,r):''].filter(Boolean).join(' ');
   if(ws.texts)   x+=' '+Object.keys(ws.texts).map(function(k){return ws.texts[k];}).filter(Boolean).join(' ');
   if(ws.selects) x+=' '+Object.keys(ws.selects).map(function(k){return ws.selects[k];}).filter(Boolean).join(' ');
   if(ws.checks)  x+=' '+Object.keys(ws.checks).filter(function(k){return ws.checks[k];})
@@ -9107,6 +9109,292 @@ function dashSelBarUpdate(){
   const all=document.getElementById('dashSelAll');
   if(all) all.checked=visibleIds.length>0 && visibleIds.every(function(id){return DASH.selected.has(id);});
 }
+/* ── BATCHES ─────────────────────────────────────────────────────
+   One person sends a set of requests, they wait, then a second set arrives
+   (owner, 5 December 2026: "I need a way to organize those rather than
+   renaming the request B1 and B2"). A batch is that set.
+
+   Stored on each member record as rec.batch = {id, n, name, at}: n numbers the
+   requester's batches 1, 2, 3; at is the date received (YYYY-MM-DD); a blank
+   name means the label is worked out ("Rae Quinn · Batch 2 · received 5 Dec
+   2026"). Kept on the records rather than in a store of its own, so a batch
+   travels with its requests through every backup, restore and rollup and
+   cannot outlive them or point at requests that are gone.
+
+   A request is the root of its chain. Selecting a Revision batches the chain
+   it belongs to, and the dashboard shows the whole chain inside the batch.
+   One requester per batch: the point is to see what one person is waiting on. */
+function dashBatchId(b){ return String((b&&b.id)||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,40); }
+function dashBatchReqKey(r){ return String((r&&r.requestedBy)||'').trim().toLowerCase(); }
+function dashBatchWho(r){
+  return String((r&&r.requestedByName)||'').trim()||String((r&&r.requestedBy)||'').trim()||'Unknown requester';
+}
+const DASH_BATCH_MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function dashBatchDate(ymd){
+  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ymd||''));
+  if(!m) return '';
+  const mo=DASH_BATCH_MON[parseInt(m[2],10)-1]; if(!mo) return '';
+  return parseInt(m[3],10)+' '+mo+' '+m[1];
+}
+function dashBatchLabel(b,r){
+  if(!b) return '';
+  const own=String(b.name||'').trim(); if(own) return own;
+  const d=dashBatchDate(b.at);
+  return dashBatchWho(r)+' · Batch '+(parseInt(b.n,10)||1)+(d?' · received '+d:'');
+}
+function dashBatchRootOf(byId,r){
+  let cur=r, guard=0;
+  while(cur&&cur.parentId&&byId[cur.parentId]&&guard++<200) cur=byId[cur.parentId];
+  return cur;
+}
+/* Every batch in the store, keyed by id, with its member records. */
+function dashBatchIndex(drafts){
+  const out={};
+  (drafts||[]).forEach(function(r){
+    if(!r||!r.batch||r.parentId) return;
+    const id=dashBatchId(r.batch); if(!id) return;
+    const b=out[id]||(out[id]={id:id,n:parseInt(r.batch.n,10)||1,name:String(r.batch.name||''),at:String(r.batch.at||''),
+                               key:dashBatchReqKey(r),lead:r,members:[]});
+    b.members.push(r);
+  });
+  return out;
+}
+function dashBatchChain(r,kids,fn){ fn(r); ((kids&&kids[r.id])||[]).forEach(function(k){ dashBatchChain(k,kids,fn); }); }
+/* The status a request is at: the newest record in its chain, which is the
+   card that carries the live colour. */
+function dashBatchLive(r,kids){
+  let best=r;
+  dashBatchChain(r,kids,function(x){ if((x.createdAt||'')>(best.createdAt||'')) best=x; });
+  return best;
+}
+function dashBatchCounts(members,kids){
+  const c={};
+  members.forEach(function(r){ const s=dashBatchLive(r,kids).status||'Draft'; c[s]=(c[s]||0)+1; });
+  const order=['Blocked','Draft','Ready to sign','Issued','Skipped','Cancelled'];
+  return order.filter(function(k){ return c[k]; }).map(function(k){ return c[k]+' '+k; }).join(' · ');
+}
+function dashBatchHasHold(members){
+  return members.some(function(r){ return (r.holds||[]).some(function(h){ return !h.done&&h.batch; }); });
+}
+async function dashBatchAll(id){
+  const drafts=await draftAll();
+  const b=dashBatchIndex(drafts)[dashBatchId({id:id})];
+  return b?{batch:b,drafts:drafts}:null;
+}
+/* The dialog the Batch button opens. Resolves {mode:'new',at}, {mode:'move',to}
+   or {mode:'out'}, or null on cancel. */
+function dashBatchDialog(info){
+  return new Promise(function(resolve){
+    const triggerEl=document.activeElement;
+    const ov=document.createElement('div');
+    ov.id='dashBatchDlg'; ov.className='ui-modal-ov';
+    ov.style.cssText='position:fixed;inset:0;background:rgba(20,26,34,.55);z-index:5000;display:flex;align-items:center;justify-content:center;font-family:Arial,sans-serif;';
+    const opt=function(id,val,checked,label,sub){
+      return '<label style="display:flex;gap:8px;align-items:flex-start;padding:6px 4px;border-bottom:1px dotted #d8dee6;cursor:pointer;">'
+        +'<input type="radio" name="btMode" id="'+id+'" value="'+val+'"'+(checked?' checked':'')+' style="margin-top:3px;">'
+        +'<span style="flex:1;font-size:12.5px;color:#2b3440;">'+label+(sub?'<span style="display:block;font-size:11px;color:#5a6a80;">'+sub+'</span>':'')+'</span></label>';
+    };
+    let h='<div class="ui-modal-box" role="dialog" aria-modal="true" aria-labelledby="btTitle" style="background:#fff;border-radius:8px;max-width:520px;width:92%;padding:18px 20px;box-shadow:0 8px 30px rgba(0,0,0,.35);">'
+      +'<div id="btTitle" style="font-size:14px;font-weight:bold;color:#2b3440;margin-bottom:2px;">🗂 Batch '+info.count+' request'+(info.count===1?'':'s')+' from '+dashEsc(info.who)+'</div>'
+      +'<div style="font-size:11.5px;color:#5a6a80;margin-bottom:10px;">A batch keeps one person’s requests together on the dashboard, so they can be held and released as a set.</div>'
+      +opt('btNew','new',true,'New batch — <b>Batch '+info.nextN+'</b>',
+           'Received <input type="date" id="btAt" value="'+dashEsc(info.at)+'" style="font-size:11.5px;width:auto;padding:2px 4px;" aria-label="Date the batch was received">');
+    info.batches.forEach(function(b){
+      h+=opt('btInto_'+b.id,'move:'+b.id,false,'Move into <b>'+dashEsc(b.label)+'</b>',b.members.length+' request'+(b.members.length===1?'':'s')+' already in it');
+    });
+    if(info.anyBatched) h+=opt('btOut','out',false,'Take out of their batch','They go back to the dashboard on their own. Their holds stay on them.');
+    h+='<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">'
+      +'<button id="btCancel" class="pbtn pbtn-tertiary" style="text-transform:none;">Cancel</button>'
+      +'<button id="btOk" class="pbtn pbtn-primary" style="text-transform:none;">Batch</button></div></div>';
+    ov.innerHTML=h;
+    document.body.appendChild(ov);
+    const close=function(v){ if(ov.parentNode) ov.parentNode.removeChild(ov); if(triggerEl&&triggerEl.focus) triggerEl.focus(); resolve(v); };
+    ov.querySelector('#btCancel').onclick=function(){ close(null); };
+    ov.querySelector('#btOk').onclick=function(){
+      const sel=ov.querySelector('input[name="btMode"]:checked'); if(!sel) return close(null);
+      const v=sel.value;
+      if(v==='new'){
+        const at=String((ov.querySelector('#btAt')||{}).value||'').trim();
+        return close({mode:'new',at:/^\d{4}-\d{2}-\d{2}$/.test(at)?at:info.at});
+      }
+      if(v==='out') return close({mode:'out'});
+      return close({mode:'move',to:v.slice(5)});
+    };
+    ov.addEventListener('keydown',function(e){ if(e.key==='Escape') close(null); });
+    const ok=ov.querySelector('#btOk'); if(ok&&ok.focus) ok.focus();
+  });
+}
+async function dashBatchSelected(){
+  const say=(typeof uiAlert==='function')?uiAlert:function(m){ alert(m); return Promise.resolve(); };
+  const ids=Array.from(DASH.selected||[]);
+  if(!ids.length){ await say('Nothing is selected. Tick the requests to batch first.'); return; }
+  const drafts=await draftAll();
+  const byId={}; drafts.forEach(function(r){ byId[r.id]=r; });
+  const roots=[], seen={};
+  ids.forEach(function(id){
+    const r=byId[id]; if(!r) return;
+    const root=dashBatchRootOf(byId,r);
+    if(root&&!seen[root.id]){ seen[root.id]=1; roots.push(root); }
+  });
+  if(!roots.length){ await say('Nothing that is selected is still on the dashboard.'); return; }
+  const none=roots.filter(function(r){ return !dashBatchReqKey(r); });
+  if(none.length){
+    await say(none.length+' of the selected request'+(roots.length===1?' has':'s have')+' no requestor e-mail:\n\n• '
+      +none.map(function(r){ return r.title||'Untitled draft'; }).join('\n• ')
+      +'\n\nA batch is one person’s requests. Enter the requestor on the card, then batch them.');
+    return;
+  }
+  const keys={}; roots.forEach(function(r){ keys[dashBatchReqKey(r)]=dashBatchWho(r); });
+  const kk=Object.keys(keys);
+  if(kk.length>1){
+    await say('A batch holds one person’s requests, and the selection has requests from '+kk.length+' people:\n\n• '
+      +kk.map(function(k){ return keys[k]; }).join('\n• ')+'\n\nSelect one person’s requests and press Batch again.');
+    return;
+  }
+  const key=kk[0];
+  const idx=dashBatchIndex(drafts);
+  const mine=Object.keys(idx).map(function(k){ return idx[k]; }).filter(function(b){ return b.key===key; })
+    .sort(function(a,b){ return a.n-b.n; });
+  const nextN=mine.reduce(function(m,b){ return Math.max(m,b.n); },0)+1;
+  const firstDay=roots.map(function(r){ return String(r.createdAt||'').slice(0,10); })
+    .filter(function(d){ return /^\d{4}-\d{2}-\d{2}$/.test(d); }).sort()[0]
+    ||new Date().toISOString().slice(0,10);
+  const rootIds=roots.map(function(r){ return r.id; });
+  const ans=await dashBatchDialog({count:roots.length,who:dashBatchWho(roots[0]),nextN:nextN,at:firstDay,
+    anyBatched:roots.some(function(r){ return !!dashBatchId(r.batch); }),
+    batches:mine.filter(function(b){
+      /* Moving into the batch everything selected is already in does nothing. */
+      return !roots.every(function(r){ return dashBatchId(r.batch)===b.id; });
+    }).map(function(b){ return {id:b.id,label:dashBatchLabel(b,b.lead),members:b.members}; })});
+  if(!ans) return;
+  let target=null;
+  if(ans.mode==='new'){
+    target={id:'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),n:nextN,name:'',at:ans.at};
+  } else if(ans.mode==='move'){
+    const b=idx[dashBatchId({id:ans.to})]; if(!b) return;
+    target={id:b.id,n:b.n,name:b.name,at:b.at};
+  }
+  for(const id of rootIds){
+    let was='', now='';
+    await draftPatch(id,function(x){
+      was=x.batch?dashBatchLabel(x.batch,x):'';
+      if(target){ x.batch=Object.assign({},target); now=dashBatchLabel(x.batch,x); }
+      else { if(!x.batch) return false; delete x.batch; }
+    });
+    const rec=byId[id]||{};
+    if(target) audLog(id,rec.title||'','batch',(was?'moved from '+was+' to ':'added to ')+now);
+    else if(was) audLog(id,rec.title||'','batch','taken out of '+was);
+  }
+  DASH.selected.clear();
+  if(target&&DASH.batchClosed) DASH.batchClosed.delete(target.id);
+  await dashRenderCards();
+}
+async function dashBatchRename(id){
+  const got=await dashBatchAll(id); if(!got) return;
+  const b=got.batch;
+  const v=await uiPrompt('Name for this batch. Leave it blank to use the automatic name:\n'
+    +dashBatchLabel({n:b.n,at:b.at},b.lead),dashBatchLabel(b,b.lead));
+  if(v==null) return;
+  let name=String(v).trim().slice(0,120);
+  if(name===dashBatchLabel({n:b.n,at:b.at},b.lead)) name='';
+  if(name===b.name) return;
+  for(const r of b.members){
+    await draftPatch(r.id,function(x){ if(!x.batch||dashBatchId(x.batch)!==b.id) return false; x.batch.name=name; });
+  }
+  audLog('','','batch-renamed',dashBatchLabel(b,b.lead)+' → '+dashBatchLabel({n:b.n,at:b.at,name:name},b.lead));
+  await dashRenderCards();
+}
+/* The holding pattern. One reason, written as an ordinary hold on every
+   request in the batch that can still change, and marked with the batch so
+   Release finds exactly those holds and no others. An approval hold or a hold
+   added by hand is left alone by Release, and keeps its request Blocked. */
+async function dashBatchHold(id){
+  const got=await dashBatchAll(id); if(!got) return;
+  const b=got.batch, label=dashBatchLabel(b,b.lead);
+  const live=b.members.filter(function(r){ return !DASH_LOCKED[r.status||'Draft']; });
+  const say=(typeof uiAlert==='function')?uiAlert:function(m){ alert(m); return Promise.resolve(); };
+  if(!live.length){ await say('Every request in '+label+' is already Issued, Skipped or Cancelled. There is nothing to hold.'); return; }
+  const reason=await dashHoldPrompt('Blocked');
+  if(reason==null) return;
+  const today=new Date().toISOString().split('T')[0], ts=new Date().toISOString();
+  for(const r of live){
+    let prev='';
+    await draftPatch(r.id,function(x){
+      if(DASH_LOCKED[x.status||'Draft']) return false;
+      prev=x.status||'Draft';
+      (x.holds=x.holds||[]).push({t:reason,s:'Blocked',d:today,ts:ts,done:false,batch:b.id});
+      x.status='Blocked';
+    });
+    audLog(r.id,r.title||'','hold-added','Blocked: '+reasonAudit(reason)+' (batch hold, '+label+')');
+    if(prev&&prev!=='Blocked') audLog(r.id,r.title||'','status',prev+' → Blocked (batch hold)');
+  }
+  audLog('','','batch-held',label+': '+live.length+' request'+(live.length===1?'':'s')+' — '+reasonAudit(reason));
+  await dashRenderCards();
+}
+async function dashBatchRelease(id){
+  const got=await dashBatchAll(id); if(!got) return;
+  const b=got.batch, label=dashBatchLabel(b,b.lead);
+  const now=new Date().toISOString();
+  const still=[];
+  let n=0;
+  for(const r of b.members){
+    let cleared=0, back=false, open=0;
+    await draftPatch(r.id,function(x){
+      (x.holds||[]).forEach(function(h){
+        if(!h.done&&h.batch===b.id){ h.done=true; h.doneAt=now; h.how='batch released'; cleared++; }
+      });
+      if(!cleared) return false;
+      open=dashHoldsOpen(x).length;
+      if(x.status==='Blocked'&&!open){ x.status='Draft'; back=true; }
+    });
+    if(!cleared) continue;
+    n++;
+    audLog(r.id,r.title||'','hold-resolved','batch released ('+label+')');
+    if(back) audLog(r.id,r.title||'','status','Blocked → Draft (batch released)');
+    else if(open) still.push((r.title||'Untitled draft')+' — '+open+' other hold'+(open===1?'':'s')+' open');
+  }
+  if(!n) return;
+  audLog('','','batch-released',label+': '+n+' request'+(n===1?'':'s'));
+  await dashRenderCards();
+  if(still.length){
+    const say=(typeof uiAlert==='function')?uiAlert:function(m){ alert(m); return Promise.resolve(); };
+    await say('The batch hold is released. '+still.length+' request'+(still.length===1?' stays':'s stay')
+      +' Blocked because of holds of their own:\n\n• '+still.join('\n• '));
+  }
+}
+function dashBatchToggle(id){
+  DASH.batchClosed=DASH.batchClosed||new Set();
+  if(DASH.batchClosed.has(id)) DASH.batchClosed.delete(id); else DASH.batchClosed.add(id);
+  dashRenderCards();
+}
+async function dashBatchSelect(id){
+  const got=await dashBatchAll(id); if(!got) return;
+  got.batch.members.forEach(function(r){ DASH.selected.add(r.id); });
+  if(DASH.batchClosed) DASH.batchClosed.delete(got.batch.id);
+  await dashRenderCards();
+}
+/* The header and its cards. members are the batch's requests that pass the
+   dashboard's filters, in dashboard order; all is every request in it. */
+function dashBatchHtml(b,members,all,kids,walkHtml){
+  const id=b.id, closed=!!(DASH.batchClosed&&DASH.batchClosed.has(id));
+  const label=dashBatchLabel(b,all[0]||b.lead);
+  const held=dashBatchHasHold(all);
+  const shown=(members.length<all.length)?' · '+members.length+' shown':'';
+  let h='<div class="dash-batch" data-batch="'+id+'" style="border:1px solid #c8d4e4;border-left:5px solid '+(held?'#9e1b32':'#46606f')+';border-radius:0;background:#f4f7fb;padding:8px 10px 2px;margin-bottom:12px;">'
+    +'<div class="dash-batch-head" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">'
+    +'<button type="button" class="dash-batch-tog" aria-expanded="'+(closed?'false':'true')+'" aria-label="'+(closed?'Show':'Hide')+' the requests in '+dashEsc(label)+'" onclick="dashBatchToggle(\''+id+'\')" style="background:none;border:none;cursor:pointer;font-size:13px;color:#2b3440;padding:0 4px;">'+(closed?'▸':'▾')+'</button>'
+    +'<span style="font-size:13px;font-weight:bold;color:#2b3440;">🗂 '+dashEsc(label)+'</span>'
+    +'<span style="font-size:11px;color:#5a6a80;">'+all.length+' request'+(all.length===1?'':'s')+' · '+dashEsc(dashBatchCounts(all,kids))+shown+'</span>'
+    +(held?'<span class="dash-badge" style="background:#fbe3e0;color:#9e1b32;">✋ batch on hold</span>':'')
+    +'<span style="flex:1;"></span>'
+    +'<button class="dash-btn" onclick="dashBatchSelect(\''+id+'\')" title="Select every request in this batch, to move, issue or export them">Select</button>'
+    +'<button class="dash-btn" onclick="dashBatchRename(\''+id+'\')">Rename</button>'
+    +(held?'<button class="dash-btn dash-btn-primary" onclick="dashBatchRelease(\''+id+'\')" title="Clear the batch hold on every request and return each one with no other hold to Draft">Release batch</button>'
+          :'<button class="dash-btn dash-btn-danger" onclick="dashBatchHold(\''+id+'\')" title="Mark every request in this batch Blocked, with one reason">✋ Hold batch</button>')
+    +'</div>';
+  if(!closed) members.forEach(function(r){ h+=walkHtml(r)+'<div style="height:10px;"></div>'; });
+  return h+'</div>';
+}
 async function portfolioCsvSelected(){
   if(!DASH.selected.size){ if(typeof uiAlert==='function') uiAlert('Nothing is selected.'); return; }
   await portfolioCsv(Array.from(DASH.selected));
@@ -9690,22 +9978,40 @@ async function dashRenderCards(openId){
   const sortMode=DASH.sort||'edited';
   const STORDER={'Blocked':0,'Draft':1,'Ready to sign':2,'Issued':3,'Skipped':4,'Cancelled':5};
   function cmpTitle(a,b){ return (a.title||(a.meta||{}).contract||'').toLowerCase().localeCompare((b.title||(b.meta||{}).contract||'').toLowerCase()); }
+  /* Batches. A batch is drawn once, as a block, at the place its first request
+     would have appeared; its other requests are drawn inside it rather than
+     where they would otherwise fall. */
+  const _bIdx=dashBatchIndex(drafts), _bDone={};
+  const _bOf=function(r){ const id=dashBatchId(r.batch); return (id&&_bIdx[id])?_bIdx[id]:null; };
+  const walkHtml=function(r){ const save=html; html=''; walk(r,0); const out=html; html=save; return out; };
+  const emit=function(r,list){
+    const b=_bOf(r);
+    if(!b){ walk(r,0); html+='<div style="height:12px;"></div>'; return; }
+    if(_bDone[b.id]) return;
+    _bDone[b.id]=1;
+    const members=list.filter(function(x){ const xb=_bOf(x); return xb&&xb.id===b.id; });
+    html+=dashBatchHtml(b,members,b.members,kids,walkHtml);
+  };
   if(!shown.length){ html='<div style="text-align:center;color:#7a8aa0;padding:40px 0;font-size:14px;">No drafts match these filters.<br><button class="dash-btn" style="margin-top:12px;" onclick="dashClearFilters()">Clear filters</button></div>'; }
   else if(sortMode==='edited'){
+    /* A batch sits under the day it was received, so its requests stay
+       together even when they were entered over several days. */
     const groups={};
-    shown.forEach(function(r){ const k=(r.createdAt||'').substring(0,10)||'unknown'; (groups[k]=groups[k]||[]).push(r); });
+    shown.forEach(function(r){ const b=_bOf(r);
+      const k=((b&&/^\d{4}-\d{2}-\d{2}$/.test(b.at))?b.at:(r.createdAt||'').substring(0,10))||'unknown';
+      (groups[k]=groups[k]||[]).push(r); });
     const dayKeys=Object.keys(groups).sort(function(a,b){return b.localeCompare(a);});
     dayKeys.forEach(function(k){ groups[k].sort(function(a,b){return latest(b).localeCompare(latest(a));}); });
     dayKeys.forEach(function(k){
       html+='<div class="dash-daygroup">'+dashDayLabel(k)+' <span style="color:#8a94a0;font-weight:normal;">('+groups[k].length+')</span></div>';
-      groups[k].forEach(function(r){ walk(r,0); html+='<div style="height:12px;"></div>'; });
+      groups[k].forEach(function(r){ emit(r,groups[k]); });
     });
   } else {
     const flat=shown.slice();
     if(sortMode==='created') flat.sort(function(a,b){return (b.createdAt||'').localeCompare(a.createdAt||'');});
     else if(sortMode==='title') flat.sort(cmpTitle);
     else if(sortMode==='status') flat.sort(function(a,b){var d=STORDER[a.status||'Draft']-STORDER[b.status||'Draft']; return d||latest(b).localeCompare(latest(a));});
-    flat.forEach(function(r){ walk(r,0); html+='<div style="height:12px;"></div>'; });
+    flat.forEach(function(r){ emit(r,flat); });
   }
   /* The two datalists the card type-aheads read, written once per render
      rather than once per card. */
@@ -10099,6 +10405,8 @@ async function dashDuplicate(id){
   delete rec.parentId; delete rec.rootId; delete rec.revN;
   rec.copiedFrom=fresh.id;
   rec.copiedOn=new Date().toISOString().split('T')[0];
+  /* A copy is a new request, not another member of the original's batch. */
+  delete rec.batch;
   /* A copy carries the form, not the parent's workflow. Full copy used to bring
      the holds, the distribution record, the countersignature and the Blocked
      status across, so copying a blocked DD-254 produced a second blocked
@@ -10352,6 +10660,9 @@ async function dashSpawn(id,kind){
   const rec=JSON.parse(JSON.stringify(src));
   rec.id=dashId(); rec.parentId=src.id; rec.rootId=root; rec.stage=kind;
   dashResetWorkflow(rec);
+  /* Batches hold requests, and a request is the root of its chain: the child
+     is shown under its root, inside the root's batch, and carries none itself. */
+  delete rec.batch;
   /* A NISS verification is a check made for one issuance. An Original spawned
      from a solicitation, a Revision or a Final is a new issuance, possibly
      months later, and the contractor's FCL or safeguarding may have changed in
