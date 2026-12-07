@@ -20,7 +20,7 @@
 -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DD254 Interactive v3.0.2</title>
+<title>DD254 Interactive v3.1.0</title>
 <style id="sf328Design">
 /* ── THE STYLESHEET ── v3.0.0
    Every rule the page uses, in one place: SF-328's tokens, the base and form
@@ -33,16 +33,32 @@
    exported documents, not to this page. */
 
 /* ── DESIGN TOKENS ─────────────────────────────────────────────────────────
-   SF328 Interactive's palette, value for value, so the two tools read as one
-   product family. It is the only palette: every colour in the chrome is one of
-   these, and the dark theme (themeSheet, below) redefines the same names
-   instead of patching components one at a time.
+   SF328 Interactive's navy and slate family, so the two tools read as one
+   product family (owner, December 2026: stay in it). On top of its values: a
+   lighter canvas, a crisper action blue, a field border that meets 3:1 against
+   its ground, and three levels of shadow, so cards, menus and dialogs read as
+   layers and not as outlines. It is the only palette: every colour in the
+   chrome is one of these, and the dark theme (themeSheet, below) redefines the
+   same names instead of patching components one at a time.
    The form sheet (.fw) is listed beside :root so it re-declares the light
-   values inside itself. v3.0.0 keeps the DD-254 form on white in the dark
-   theme, because what is on screen has to match what prints; taking .fw out of
-   this selector is the whole change if that decision is reversed. */
-:root,.fw{--navy:#2b3440;--navy2:#3a4552;--steel:#4a5866;--accent:#5a6b7c;--line:#d5dbe1;--bg:#f3f5f7;--card:#fff;--ink:#1d232a;--muted:#5d6a77;
-  --err:#b03a2e;--err-bg:#fdf0ef;--warn:#99600a;--warn-bg:#fef6e7;--ok:#1e7d47;--ok-bg:#eaf7ef;--info:#2d5f8b;--info-bg:#edf3f9;--blue:#2f5d8a;--focus:#2f6fb0;--cancelled:#7a4038;
+   values inside itself. The DD-254 form stays on a light sheet in the dark
+   theme (owner, December 2026), because what is on screen has to match what
+   prints; taking .fw out of this selector is the whole change if that decision
+   is reversed. The sheet's three surfaces come from --paper*, which the dark
+   theme sets to a softer paper so the sheet does not glare beside dark chrome;
+   every other value on the sheet stays the light one.
+   --c-* are the page's own values under names .fw does not re-declare. A
+   heading or control that sits inside .fw but on the page's ground, not on a
+   card, takes these, so it follows the theme the page is in. --blue is a fill
+   (white text reads on it in both themes); --link is the same blue as text,
+   which the dark theme has to lighten. */
+:root{color-scheme:light;--paper:#fff;--paper-bg:#f6f8fa;--paper-line:#d9dee4;--paper-muted:#5d6a77;
+  --sh-1:0 1px 2px rgba(15,23,42,.05);--sh-2:0 2px 4px rgba(15,23,42,.06),0 10px 28px rgba(15,23,42,.14);--sh-3:0 6px 16px rgba(15,23,42,.12),0 28px 56px rgba(15,23,42,.24);
+  --c-ink:var(--ink);--c-muted:var(--muted);--c-line:var(--line);--c-card:var(--card);--c-bg:var(--bg);--c-link:var(--link);--c-field:var(--field);--c-info:var(--info);--c-info-bg:var(--info-bg)}
+:root,.fw{--navy:#2b3440;--navy2:#3a4552;--steel:#4a5866;--accent:#5a6b7c;--line:var(--paper-line);--bg:var(--paper-bg);--card:var(--paper);--ink:#1d232a;--muted:var(--paper-muted);--field:#8a96a3;
+  --err:#b03a2e;--err-bg:#fdf0ef;--warn:#99600a;--warn-bg:#fef6e7;--ok:#1e7d47;--ok-bg:#eaf7ef;--info:#2d5f8b;--info-bg:#edf3f9;--blue:#2a62a0;--blue-h:#22548c;--link:#2a62a0;--focus:#2f6fb0;--cancelled:#7a4038;
+  --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%235d6a77' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  --srch:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%235d6a77' stroke-width='1.75' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='4.25'/%3E%3Cpath d='M10.2 10.2l3.3 3.3'/%3E%3C/svg%3E");
   --mark-u:#1a6030;--mark-u-bg:#e7f3ea;--mark-cui:#5c1a8a;--mark-cui-bg:#f3e8fb;
 /* DD-254's earlier names, kept as aliases so every rule that still uses one
    moves with the palette. Declared here, not only on :root, because a custom
@@ -53,8 +69,12 @@
   --disabled-bg:var(--bg);--disabled:var(--muted);
   --dcsa-blue:var(--blue);--dcsa-blue-dk:var(--blue);--dcsa-crimson:var(--err);--dcsa-slate:var(--navy2)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font:14px/1.45 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-.sec-row{display:flex;gap:10px;flex-wrap:wrap}.sc{flex:1;min-width:180px}.sc2{flex:2}.sc3{flex:3}.inst-box summary{cursor:pointer;font-weight:bold;color:var(--info);list-style:none;display:flex;align-items:center;gap:5px;user-select:none}.inst-box summary::before{content:'▶';font-size:9px;transition:transform .15s}details[open]>summary::before{content:'▼'}.inst-box p{margin:3px 0;line-height:1.5}.inst-box ul{padding-left:14px;margin:3px 0}.inst-box li{margin-bottom:2px}input[type=text],textarea,select{width:100%;border:1px solid var(--border);padding:5px 7px;font-size:11.5px;font-family:Arial,sans-serif;color:var(--text);background:var(--card);border-radius:3px;transition:border-color .15s}input[type=text]:focus,textarea:focus,select:focus{border-color:var(--steel);background:var(--card);box-shadow:0 0 0 2px rgba(46,80,119,.15)}input.dis,textarea.dis{background:var(--disabled-bg);color:var(--disabled);cursor:not-allowed}textarea{resize:vertical;min-height:55px}input.df{font-family:monospace;width:120px}.hint{font-size:12px;color:var(--muted);margin-top:2px}.req{color:var(--req-red)}.sub-lbl{font-size:11px;font-weight:bold;color:var(--label);margin:6px 0 2px;display:flex;align-items:center;gap:4px}.sub-ltr{background:var(--light);border:1px solid var(--border);padding:1px 4px;border-radius:2px;font-size:10px;color:var(--navy);font-weight:bold}.alert.show{display:block}.alert strong{display:block;margin-bottom:1px}.yn input[type=radio]{accent-color:var(--navy);width:13px;height:13px}.crev{margin-top:7px;padding:8px 10px;border:1px dashed var(--steel);border-radius:4px;background:var(--info-bg);display:none}.crev.show{display:block}.cbgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px;align-items:start}.cbgrid.one{grid-template-columns:1fr}.cbcol{display:flex;flex-direction:column;gap:5px;min-width:0}.cbi:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(43,52,64,.18)}.cbi.dis{opacity:.4;cursor:not-allowed;pointer-events:none;background:var(--disabled-bg)}.cbi.conflict{background:var(--req-bg);border-color:var(--req-red)}.cbi input[type=checkbox]{accent-color:var(--navy);margin-top:2px;flex-shrink:0;pointer-events:none}.cbl .cd{color:var(--label)}.cbi-rules{font-size:9.5px;margin-top:3px;display:none}.cbi.on .cbi-rules{display:block}.cbi-rules .rr{color:var(--rule-red);background:var(--rule-bg);border-radius:2px;padding:1px 4px;margin:1px 0;display:block}.cbi-rules .rw{color:var(--rule-amber);background:var(--rule-abg);border-radius:2px;padding:1px 4px;margin:1px 0;display:block}.cbi-rules .rn{color:var(--muted);background:var(--bg);border-radius:2px;padding:1px 4px;margin:1px 0;display:block}.distrow{display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:1px dotted var(--border);font-size:11.5px}.distrow:last-child{border:none}.distrow input[type=checkbox]{accent-color:var(--navy);width:13px;height:13px}.bparea{margin-top:6px}
+body{font:14px/1.5 "Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* The form sheet is light in both themes, so its native controls (date
+   pickers, select pop-ups, scrollbars) have to be told so; without this they
+   follow the page's dark scheme and draw dark widgets on the light sheet. */
+.fw{color-scheme:light}
+.sec-row{display:flex;gap:10px;flex-wrap:wrap}.sc{flex:1;min-width:180px}.sc2{flex:2}.sc3{flex:3}.inst-box summary{cursor:pointer;font-weight:bold;color:var(--info);list-style:none;display:flex;align-items:center;gap:5px;user-select:none}.inst-box summary::before{content:'';flex:none;width:6px;height:6px;margin:0 3px 1px 1px;border-right:1.75px solid currentColor;border-bottom:1.75px solid currentColor;transform:rotate(-45deg);transition:transform .15s}.inst-box[open]>summary::before{transform:rotate(45deg);margin-bottom:3px}.inst-box p{margin:3px 0;line-height:1.5}.inst-box ul{padding-left:14px;margin:3px 0}.inst-box li{margin-bottom:2px}input.dis,textarea.dis{background:var(--disabled-bg);color:var(--disabled);cursor:not-allowed}textarea{resize:vertical;min-height:55px}input.df{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-variant-numeric:tabular-nums;width:124px}.hint{font-size:12px;color:var(--muted);margin-top:2px}.req{color:var(--req-red)}.sub-lbl{font-size:11px;font-weight:bold;color:var(--label);margin:6px 0 2px;display:flex;align-items:center;gap:4px}.sub-ltr{background:var(--light);border:1px solid var(--border);padding:1px 4px;border-radius:2px;font-size:10px;color:var(--navy);font-weight:bold}.alert.show{display:block}.alert strong{display:block;margin-bottom:1px}.yn input[type=radio]{accent-color:var(--blue);width:15px;height:15px;flex:none}.crev{margin-top:7px;padding:8px 10px;border:1px dashed var(--steel);border-radius:4px;background:var(--info-bg);display:none}.crev.show{display:block}.cbgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px;align-items:start}.cbgrid.one{grid-template-columns:1fr}.cbcol{display:flex;flex-direction:column;gap:5px;min-width:0}.cbi:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(43,52,64,.18)}.cbi.dis{opacity:.4;cursor:not-allowed;pointer-events:none;background:var(--disabled-bg)}.cbi.conflict{background:var(--req-bg);border-color:var(--req-red)}.cbi input[type=checkbox]{accent-color:var(--navy);margin-top:2px;flex-shrink:0;pointer-events:none}.cbl .cd{color:var(--label)}.cbi-rules{font-size:9.5px;margin-top:3px;display:none}.cbi.on .cbi-rules{display:block}.cbi-rules .rr,.cbi-rules .rw,.cbi-rules .rn{color:var(--muted);background:var(--bg);border-radius:4px;padding:2px 6px;margin:2px 0;display:block}.cbi-rules .rr{color:var(--ink)}.distrow{display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:1px dotted var(--border);font-size:11.5px}.distrow:last-child{border:none}.distrow input[type=checkbox]{accent-color:var(--navy);width:13px;height:13px}.bparea{margin-top:6px}
 /* Print is the form alone. !important where scripts write display inline
    (the panel column, the review notes, the alerts) or a screen rule could
    otherwise show what paper must not carry (the instructions). */
@@ -92,14 +112,14 @@ body.wiz-scroll .wizard-step { display: block !important; animation: none; borde
 
 .dash-card-more{position:relative;display:inline-block;}
 
-.dash-card-menu{display:none;position:absolute;top:calc(100% + 4px);right:0;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(20,30,45,.18);padding:6px 0;z-index:40;min-width:210px;}
+.dash-card-menu{display:none;position:absolute;top:calc(100% + 4px);right:0;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:var(--sh-2);padding:6px 0;z-index:40;min-width:210px;}
 .dash-card-menu .dash-menu-item{white-space:nowrap;}
 
-.guide-search-results{display:none;position:absolute;top:calc(100% + 4px);right:0;left:0;background:var(--card);border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 24px rgba(20,30,45,.18);z-index:60;max-height:340px;overflow:auto;}
-.guide-result{display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--line);padding:8px 12px;cursor:pointer;font-family:Arial,sans-serif;}
+.guide-search-results{display:none;position:absolute;top:calc(100% + 4px);right:0;left:0;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:var(--sh-2);z-index:60;max-height:340px;overflow:auto;}
+.guide-result{display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--line);padding:8px 12px;cursor:pointer;font:inherit;color:var(--ink);}
 .guide-result:last-child{border-bottom:none;}
 .guide-result:hover,.guide-result:focus{background:var(--info-bg);}
-.guide-result .gr-item{font-weight:bold;font-size:11.5px;color:var(--dcsa-blue);}
+.guide-result .gr-item{font-weight:600;font-size:12px;color:var(--link);}
 .guide-result .gr-title{font-size:11.5px;color:var(--ink);margin-left:4px;}
 .guide-result .gr-snip{display:block;font-size:10.5px;color:var(--muted);margin-top:2px;}
 .guide-result .gr-snip mark{background:var(--warn-bg);color:var(--ink);padding:0 1px;}
@@ -110,11 +130,10 @@ body.wiz-scroll .wizard-step { display: block !important; animation: none; borde
 /* ── DCSA palette alignment + design pass 3 ── */
 /* Primary actions → DCSA Security Blue with a gold hairline */
 
-a{color:var(--dcsa-blue)}a:hover{color:var(--dcsa-blue-dk)}
 /* One focus ring for every control, SF-328's. Not !important: the :focus rules
    that used to set outline:none (inputs, Item 10/11 tiles, the menu filter) no
    longer do, so nothing outranks it. */
-:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 
 /* A rule without its basis is difficult to review and easy to misread as
    local preference. Keep the authority visibly attached to every conditional
@@ -139,7 +158,6 @@ body:not(.dash-mode) #dashView { display:none !important; }
 
 /* v2.26.0: the template list in the create and copy dialogs (dashTplChooser).
    v3.0.0: on the tokens, like the dialogs it sits in, so it follows the theme. */
-.tplpick{font-family:Arial,sans-serif;}
 .tplpick-btn{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;box-sizing:border-box;text-align:left;font-size:12px;line-height:1.4;padding:5px 7px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);cursor:pointer;}
 .tplpick-pop{border:1px solid var(--line);border-radius:4px;margin-top:3px;background:var(--card);}
 .tplpick-q{display:block;width:100%;box-sizing:border-box;font-size:11.5px;padding:5px 7px;border:none;border-bottom:1px solid var(--line);border-radius:4px 4px 0 0;background:var(--card);color:var(--ink);}
@@ -216,16 +234,22 @@ body.ws-auto.tpl-wide #dashWrap{max-width:none!important;}
 #dashWrap,.panel-col{zoom:var(--ui-zoom,1);}
 @media print{#dashWrap,.panel-col{zoom:1!important;}}
 
-/* The handle. Deliberately unobtrusive until reached for. */
-#wsDrag{position:absolute;top:0;right:0;width:14px;height:100%;cursor:col-resize;
-  display:flex;align-items:flex-start;justify-content:center;padding-top:26px;opacity:.35;}
+/* The handle. It lives in the workspace's right-hand gutter and shows nothing
+   until the pointer is over the workspace, then a slim grip; the width it is
+   setting appears beside it only while it is being dragged. It was a grey bar
+   with the word "auto" turned on its side next to Manage, which read as a
+   rendering fault. Workspace width in Settings is the keyboard route. */
+#wsDrag{position:absolute;top:0;right:2px;width:14px;height:100%;cursor:col-resize;
+  display:flex;align-items:flex-start;justify-content:center;padding-top:10px;opacity:0;transition:opacity .15s;}
+#dashWrap:hover #wsDrag{opacity:.45;}
 #wsDrag:hover,body.ws-dragging #wsDrag{opacity:1;}
-#wsDrag::before{content:'';width:4px;height:44px;border-radius:2px;background:var(--muted);}
-#wsDragLabel{position:absolute;top:74px;left:50%;transform:translateX(-50%) rotate(90deg);
-  transform-origin:center;font-size:9px;color:var(--muted);font-family:Arial,sans-serif;white-space:nowrap;}
+#wsDrag::before{content:'';width:4px;height:40px;border-radius:2px;background:var(--muted);}
+#wsDragLabel{display:none;position:absolute;top:8px;right:18px;padding:1px 8px;border-radius:9px;background:var(--navy2);color:#fff;
+  font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;}
+body.ws-dragging #wsDragLabel{display:block;}
 body.ws-dragging{user-select:none;}
 @media print{#wsDrag{display:none!important;}}
-.completion-tools{padding:9px;margin:8px 0;border-left:3px solid var(--info);background:var(--info-bg);font:12px/1.5 Arial;color:var(--ink)}.completion-tools button{margin:4px}.completion-inline{font:11px/1.5 Arial;color:var(--err);white-space:pre-line;margin:3px 0 8px}.completion-jump{margin-left:6px}
+.completion-tools{padding:9px 10px;margin:8px 0;border-left:3px solid var(--info);border-radius:0 6px 6px 0;background:var(--info-bg);font-size:12.5px;line-height:1.5;color:var(--ink)}.completion-tools button{margin:4px}.completion-inline{font-size:12px;line-height:1.5;color:var(--err);white-space:pre-line;margin:3px 0 8px}.completion-jump{margin-left:6px}
 /* The field the completion helper jumps to. !important: it can be Item 13,
    whose #item13:focus outline outranks a class. The helper is on-screen
    help, so print hides it with the same force. */
@@ -240,14 +264,33 @@ body.ws-dragging{user-select:none;}
    Rules that keep a DD-254 class name (.dash-btn, .pbtn, .dash-badge ...) do so
    because scripts and the regression suite find elements by those names. */
 h2{font-size:17px;line-height:1.25} h3{font-size:15px;line-height:1.25}
-a{color:var(--blue)} a:hover{color:var(--blue)}
+a{color:var(--link);text-underline-offset:2px} a:hover{color:var(--link);text-decoration-thickness:2px}
 .sp{flex:1}
 .muted{color:var(--muted)} .small{font-size:12px}
-input[type=text],input[type=date],input[type=search],input[type=email],input[type=number],select,textarea{font:inherit;font-size:13.5px;padding:6px 8px;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink);width:100%}
+/* One rule for every field: a comfortable 36px, the same radius and type,
+   and a border dark enough to find (3:1 against its ground, WCAG 1.4.11). The
+   focus ring above is the keyboard cue; the border and soft halo here are the
+   same cue for a field reached by pointer. */
+input[type=text],input[type=date],input[type=search],input[type=email],input[type=number],select,textarea{font:inherit;font-size:13.5px;line-height:1.4;min-height:36px;padding:7px 10px;border:1px solid var(--field);border-radius:6px;background:var(--card);color:var(--ink);width:100%;transition:border-color .15s,box-shadow .15s,background-color .15s}
+input[type=text]:hover,input[type=date]:hover,input[type=search]:hover,input[type=email]:hover,input[type=number]:hover,select:hover,textarea:hover{border-color:var(--steel)}
+input[type=text]:focus,input[type=date]:focus,input[type=search]:focus,input[type=email]:focus,input[type=number]:focus,select:focus,textarea:focus{border-color:var(--focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 22%,transparent)}
 input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+/* The native arrow differs by browser and ignores the theme; this one is
+   drawn from --chev, which each theme sets in its own ink. A list box
+   (multiple, or a size) has no arrow to replace. */
+select{appearance:none;-webkit-appearance:none;background-image:var(--chev);background-repeat:no-repeat;background-position:right 10px center;background-size:12px 12px;padding-right:30px;text-overflow:ellipsis}
+select[multiple],select[size]:not([size="1"]){background-image:none;padding-right:10px}
+input[type=checkbox],input[type=radio]{accent-color:var(--blue)}
+/* Figures that are compared down a column or change in place keep one width
+   per digit, so a count ticking over does not shift what is beside it. */
+.dash-tile .n,.dash-card-ids,.dash-card-when,.dash-daygroup,.wp-mark,.chip,.dash-badge,.tplpick-num,.tpl-cage,.dash-log-row .when,#draftBarSaved,.rp-count,table.sum td,.cage-8b{font-variant-numeric:tabular-nums}
 
 /* top bar, notice, banners */
-.topbar{background:var(--navy);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:9px 18px;position:sticky;top:0;z-index:30}
+.topbar{background:var(--navy);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:8px 18px;position:sticky;top:0;z-index:30;box-shadow:0 1px 0 var(--c-line)}
+/* Which view the bar's two buttons lead to is shown on the button, so the bar
+   answers "where am I" as well as "where can I go" (dashChromeSync sets
+   aria-current from what is on screen). */
+.topbar .btn.ghost[aria-current=page]{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.75);font-weight:600;box-shadow:inset 0 -2px 0 #fff}
 .brand{font-weight:700;font-size:16px;letter-spacing:.2px}
 .brand small{font-weight:400;opacity:.78;margin-left:8px;font-size:12px}
 .topbar .sub{font-size:12px;opacity:.8}
@@ -260,19 +303,20 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
 #demoBanner{position:static!important;background:#7a3e00!important;font:700 12.5px/1.45 "Segoe UI",system-ui,-apple-system,Arial,sans-serif!important;letter-spacing:0!important;padding:4px 10px!important}
 
 /* buttons. .dash-btn and .pbtn are DD-254's names for the same control. */
-.btn,.dash-btn,.pbtn,.dash-card-more-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:6px 12px;font:inherit;font-size:13px;font-weight:400;line-height:1.3;cursor:pointer;text-decoration:none;text-transform:none;letter-spacing:0;box-shadow:none;white-space:nowrap}
-.btn:hover,.dash-btn:hover,.pbtn:hover,.dash-card-more-btn:hover{border-color:var(--accent);background:var(--card);color:var(--ink)}
-.btn.primary,.dash-btn-primary,.pbtn-primary{background:var(--blue);border-color:var(--blue);color:#fff}
-.btn.primary:hover,.dash-btn-primary:hover,.pbtn-primary:hover{background:var(--blue);border-color:var(--accent);color:#fff}
+.btn,.dash-btn,.pbtn,.dash-card-more-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--field);background:var(--card);color:var(--ink);border-radius:6px;padding:6px 12px;min-height:34px;font:inherit;font-size:13px;font-weight:400;line-height:1.3;cursor:pointer;text-decoration:none;text-transform:none;letter-spacing:0;box-shadow:var(--sh-1);white-space:nowrap;transition:background-color .15s,border-color .15s,box-shadow .15s,color .15s}
+.btn:hover,.dash-btn:hover,.pbtn:hover,.dash-card-more-btn:hover{border-color:var(--steel);background:var(--bg);color:var(--ink)}
+.btn.primary,.dash-btn-primary,.pbtn-primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.btn.primary:hover,.dash-btn-primary:hover,.pbtn-primary:hover{background:var(--blue-h);border-color:var(--blue-h);color:#fff}
 .btn.danger,.dash-btn-danger{color:var(--err)}
-.btn.small,.dash-btn{padding:3px 9px;font-size:12px}
-.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.btn.danger:hover,.dash-btn-danger:hover{border-color:var(--err);background:var(--err-bg);color:var(--err)}
+.btn.small,.dash-btn{padding:3px 10px;min-height:28px;font-size:12.5px}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35);box-shadow:none}
 .btn.ghost:hover{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.6)}
 .btn:disabled,.dash-btn:disabled,.pbtn:disabled{opacity:.5;cursor:not-allowed}
-.dash-link-btn{background:none;border:none;color:var(--blue);font:inherit;font-size:12.5px;cursor:pointer;text-decoration:underline;padding:4px}
+.dash-link-btn{background:none;border:none;color:var(--link);font:inherit;font-size:12.5px;cursor:pointer;text-decoration:underline;padding:4px}
 
 /* cards and chips */
-.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:12px;box-shadow:var(--sh-1)}
 .chip,.dash-badge{display:inline-block;border-radius:10px;padding:1px 8px;font-size:11.5px;font-weight:600;line-height:1.5;border:1px solid var(--line);background:var(--bg);color:var(--ink);white-space:nowrap;letter-spacing:0;vertical-align:1px}
 .dash-badge{margin:0 4px 4px 0}
 .chip.err,.dash-badge.err{color:var(--err);background:var(--err-bg);border-color:transparent}
@@ -287,14 +331,18 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
 .dash-badge-btn:hover{border-color:var(--accent)}
 
 /* menus: a floating card, the one place besides a dialog with a shadow */
-.dash-manage-menu,.dash-card-menu{background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:6px 0;color:var(--ink)}
-.dash-manage-menu{position:absolute;top:calc(100% + 6px);right:0;left:auto;transform:none;z-index:50;min-width:250px}
+.dash-manage-menu,.dash-card-menu{background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:var(--sh-2);padding:6px 0;color:var(--ink)}
+/* The Manage menu has 21 actions. On a 768px or 900px laptop screen the last
+   of them fell below the window with no way to reach them, so the menu is
+   capped to the window and scrolls, and its filter box stays at the top. */
+.dash-manage-menu{position:absolute;top:calc(100% + 6px);right:0;left:auto;transform:none;z-index:50;min-width:270px;max-height:min(76vh,640px);overflow-y:auto;overscroll-behavior:contain;padding-top:0}
 .dash-menu-hdr{font-size:11.5px;font-weight:600;color:var(--muted);padding:6px 14px 3px;text-transform:none;letter-spacing:0;font-family:inherit}
-.dash-menu-item{display:block;width:100%;text-align:left;background:none;border:none;padding:6px 14px;font:inherit;font-size:13px;color:var(--ink);cursor:pointer}
+.dash-menu-item{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:none;padding:7px 14px;font:inherit;font-size:13px;color:var(--ink);cursor:pointer}
 .dash-menu-item:hover,.dash-menu-item:focus-visible{background:var(--bg)}
-.dash-menu-section{padding:2px 0 6px;border-bottom:1px solid var(--line)}
+.dash-menu-section{padding:4px 0 6px;border-bottom:1px solid var(--line)}
 .dash-menu-section:last-child{border-bottom:none}
-.dash-menu-search-wrap{padding:4px 10px 8px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.dash-menu-section:first-child{padding-top:6px}
+.dash-menu-search-wrap{position:sticky;top:0;z-index:1;background:var(--card);padding:8px 10px;border-bottom:1px solid var(--line);margin-bottom:2px;border-radius:8px 8px 0 0}
 .dash-menu-search{font-size:12.5px}
 .dash-menu-empty{padding:14px;text-align:center;font-size:12.5px;color:var(--muted)}
 .dash-card-more-btn{padding:3px 9px;font-size:14px;line-height:1.2}
@@ -312,6 +360,16 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
 .dash-filters select{width:auto;max-width:200px;font-size:13px;padding:4px 8px}
 .flabel{font-size:12px;font-weight:600;color:var(--muted)}
 #backupStatus{cursor:pointer}
+/* Settings, a template library and the manager rollup are pages of their own.
+   The dashboard's toolbar, status filters and storage line belong to the list
+   of DD-254s and used to stay on screen above them; #dashWrap[data-sub] is set
+   from what is displayed (dashChromeSync), so no open or close path can leave
+   them behind. !important: #dashSelBar and #dashRevNeeded are shown by scripts
+   writing style.display. */
+#dashWrap[data-sub] .dashbar,#dashWrap[data-sub] .dash-filters,#dashWrap[data-sub] .dash-foot,#dashWrap[data-sub] #dashSelBar,#dashWrap[data-sub] #dashRevNeeded{display:none!important}
+/* Nothing to filter, sort or search before the first DD-254 exists, and the
+   welcome card already holds the two ways to start one. */
+#dashWrap.dash-zero .dash-filters,#dashWrap.dash-zero .dashbar .dash-new,#dashWrap.dash-zero #dashSearchBox{display:none}
 .dash-filters{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:0 0 12px}
 /* Status tiles. Owner feedback on v3.0.0 (December 2026): "I did like the
    status's being larger and color coded." v2.28.0's tiles, rebuilt from SF-328's
@@ -320,20 +378,31 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
    tone is one custom property per status, so the dark theme stays a token swap.
    Cancelled has its own --cancelled, a darker red than --err: cancelled work is
    closed, and must not read as Blocked, which asks for action. */
-.dash-tile{--tone:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:82px;padding:10px 12px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--tone);border-radius:8px;font:inherit;text-align:center}
+/* The status edge. A 4px left border on a rounded box pinches at the corners,
+   where the wide border has to meet the 1px ones. The edge is drawn instead as
+   the first 3px of a layer that has the box's own outline: straight on the
+   inside, the box's curve on the outside. The layer is a pseudo-element laid
+   over the border, not overflow:hidden on the box, because a dashboard card's
+   menu has to be able to hang outside its card. */
+.dash-tile::before,.dash-card::before,.dash-batch::before{content:'';position:absolute;inset:-1px;border-radius:inherit;background:linear-gradient(90deg,var(--tone) 3px,transparent 3px);pointer-events:none}
+.dash-tile{--tone:var(--muted);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:82px;padding:10px 12px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:var(--sh-1);font:inherit;text-align:center;transition:border-color .15s,box-shadow .15s,transform .15s}
 .dash-tile .n{font-size:24px;font-weight:700;line-height:1.15;color:var(--tone)}
 .dash-tile .n small{font-size:12px;font-weight:400}
 .dash-tile .l{margin-top:3px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 button.dash-tile{cursor:pointer}
-button.dash-tile:hover{border-color:var(--tone)}
+button.dash-tile:hover{border-color:var(--tone);box-shadow:var(--sh-2)}
 button.dash-tile.active{box-shadow:inset 0 0 0 2px var(--tone)}
 .dash-tile.t-blocked{--tone:var(--err)}
 .dash-tile.t-ready{--tone:var(--ok)}
 .dash-tile.t-issued{--tone:var(--info)}
 .dash-tile.t-cancelled{--tone:var(--cancelled)}
-.dash-tile.t-total{--tone:#fff;background:var(--navy);border-color:var(--navy);color:#fff}
-.dash-tile.t-total .l{color:#fff;opacity:.78}
-.dash-tile.t-avg{--tone:var(--ink);border-left:1px solid var(--line)}
+/* --navy2, not --navy: in the dark theme --navy is the page's own darkest
+   tone and the Total tile sank into the canvas. */
+.dash-tile.t-total{--tone:#fff;background:var(--navy2);border-color:var(--navy2);color:#fff}
+.dash-tile.t-total::before{display:none}
+.dash-tile.t-total .l{color:#fff;opacity:.82}
+.dash-tile.t-avg{--tone:var(--ink)}
+.dash-tile.t-avg::before{display:none}
 .dash-filters .dash-filter-note{font-size:12px;color:var(--muted);margin-left:6px}
 /* One card per row, as before v3.0.0. v3.0.0 put the cards side by side; the
    owner asked for them stacked again in v3.0.1. */
@@ -341,14 +410,15 @@ button.dash-tile.active{box-shadow:inset 0 0 0 2px var(--tone)}
 .dash-daygroup{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--muted);margin:6px 0 0}
 .dash-daygroup::after{content:'';flex:1;border-top:1px solid var(--line)}
 .dash-chain{display:flex;flex-direction:column;gap:8px;min-width:0}
-.dash-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0;color:var(--ink)}
+.dash-card{--tone:var(--line);position:relative;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:var(--sh-1);padding:12px 14px 12px 16px;display:flex;flex-direction:column;gap:8px;min-width:0;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.dash-card:hover{box-shadow:var(--sh-1),0 4px 14px rgba(15,23,42,.06)}
 /* status as the card's left edge */
-.dash-card.st-draft{border-left-color:var(--info)}
-.dash-card.st-blocked{border-left-color:var(--err)}
-.dash-card.st-ready{border-left-color:var(--ok)}
-.dash-card.st-issued{border-left-color:var(--navy2)}
-.dash-card.st-skipped,.dash-card.st-cancelled{border-left-color:var(--muted)}
-.dash-card.superseded{background:var(--bg);border-left-color:var(--line)}
+.dash-card.st-draft{--tone:var(--info)}
+.dash-card.st-blocked{--tone:var(--err)}
+.dash-card.st-ready{--tone:var(--ok)}
+.dash-card.st-issued{--tone:var(--steel)}
+.dash-card.st-skipped,.dash-card.st-cancelled{--tone:var(--muted)}
+.dash-card.superseded{--tone:var(--line);background:var(--bg);box-shadow:none}
 /* a revision sits under the card it was spawned from, a step in */
 .dash-card[data-depth="1"]{margin-left:14px}
 .dash-card[data-depth="2"]{margin-left:28px}
@@ -415,8 +485,8 @@ button.dash-tile.active{box-shadow:inset 0 0 0 2px var(--tone)}
 .dash-note .row input{flex:1}
 .dash-note.warn{border-left-color:var(--warn);background:var(--warn-bg);margin:0 0 12px}
 .dash-note.warn .dash-btn{margin-left:6px}
-.dash-batch{border:1px solid var(--line);border-left:4px solid var(--info);border-radius:8px;padding:10px 12px;background:transparent}
-.dash-batch.held{border-left-color:var(--err)}
+.dash-batch{--tone:var(--info);position:relative;border:1px solid var(--line);border-radius:8px;padding:10px 12px 10px 14px;background:transparent}
+.dash-batch.held{--tone:var(--err)}
 .dash-batch-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .dash-batch-head .title{font-size:13.5px;font-weight:600}
 .dash-batch-head .meta{font-size:12px;color:var(--muted)}
@@ -471,7 +541,9 @@ body.wiz-scroll .panel-col{grid-column:2;grid-row:1 / span 2}
 .stepnav #completionNext{width:100%;margin:8px 0 0}
 
 /* the form column */
-.fw{background:var(--bg);color:var(--ink);border-radius:8px}
+/* No ground of its own: the item cards sit straight on the page. The sheet's
+   light tokens gave it a light-grey frame around the cards in the dark theme. */
+.fw{background:transparent;color:var(--ink);border-radius:8px}
 /* The marking bars run the full width, like the demo banner: they are
    markings, not decoration. updateBanner sets the colour for CUI. */
 .cls-banner{display:block;text-align:center;background:var(--mark-u);color:#fff;padding:3px 8px;font-size:12px;font-weight:700;letter-spacing:.8px}
@@ -492,35 +564,47 @@ body.wiz-scroll .panel-col{grid-column:2;grid-row:1 / span 2}
 .dd-card .dd-card-note{border-left:3px solid var(--warn);border-radius:0 5px 5px 0;background:var(--warn-bg);padding:6px 8px;margin:8px 0 6px}
 
 /* item cards */
-.fw .sec{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:12px}
-.fw .sec-hdr{font-size:17px;font-weight:600;line-height:1.25;color:var(--ink);margin:4px 4px 10px}
+.fw .sec{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin-bottom:12px;box-shadow:var(--sh-1)}
+/* On the page's ground, not on a card: the page's ink. */
+.fw .sec-hdr{font-size:18px;font-weight:600;line-height:1.25;letter-spacing:-.005em;color:var(--c-ink);margin:2px 2px 10px}
 .sec-row{gap:14px}
 .ilabel{display:flex;align-items:flex-start;gap:10px;margin-bottom:6px}
 .inum{flex:none;min-width:30px;height:30px;border-radius:15px;padding:0 6px;display:grid;place-items:center;background:var(--navy2);color:#fff;font-size:13px;font-weight:700}
 .ititle{padding-top:5px;font-size:14px;font-weight:600;line-height:1.35;color:var(--ink)}
-/* Instructions read as SF-328's help text: muted, no box. The rules inside
-   them are its .find notes, red for what is required or forbidden, amber
-   for what is recommended. */
+/* Instructions read as help text: muted, no box. The rules inside them are
+   the form's standing rules, true whatever has been typed, so they are calm
+   slate notes with a small label saying which kind each is. Red and amber are
+   kept for what the checks have actually found (.alert, .check-item): when
+   every standing rule was red, a real error had nothing left to stand out
+   with. */
 .inst-box{margin:4px 0 8px;font-size:12.5px;color:var(--muted)}
-.inst-box summary{color:var(--info);font-weight:600}
-.inst-box .rule-r,.inst-box .rule-w,.inst-box .rule-n{border-left:3px solid var(--err);border-radius:0 5px 5px 0;background:var(--err-bg);color:var(--ink);padding:6px 8px;margin:6px 0;font-size:12.5px}
-.inst-box .rule-w{border-left-color:var(--warn);background:var(--warn-bg)}
-.inst-box .rule-r::before,.inst-box .rule-w::before,.inst-box .rule-n::before{font-weight:600}
-.inst-box .rule-r::before{content:'Required: ';color:var(--err)}
-.inst-box .rule-w::before{content:'Recommended: ';color:var(--warn)}
-.inst-box .rule-n::before{content:'Do not: ';color:var(--err)}
+.inst-box summary{color:var(--info);font-weight:600;width:fit-content;border-radius:4px;padding:1px 4px 1px 0}
+.inst-box summary:hover{text-decoration:underline;text-underline-offset:2px}
+.inst-box .rule-r,.inst-box .rule-w,.inst-box .rule-n{border-left:3px solid var(--field);border-radius:0 6px 6px 0;background:var(--bg);color:var(--ink);padding:6px 10px;margin:6px 0;font-size:12.5px;line-height:1.5}
+.inst-box .rule-r::before,.inst-box .rule-w::before,.inst-box .rule-n::before{display:inline-block;margin-right:7px;padding:0 7px;border-radius:9px;font-size:11px;font-weight:600;line-height:17px;letter-spacing:.01em;vertical-align:1px;white-space:nowrap}
+.inst-box .rule-r::before{content:'Required';color:var(--info);background:var(--info-bg);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--info) 35%,transparent)}
+.inst-box .rule-w::before{content:'Recommended';color:var(--muted);background:var(--card);box-shadow:inset 0 0 0 1px var(--field)}
+.inst-box .rule-n::before{content:'Do not';color:#fff;background:var(--steel)}
 .yn{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
-.yn label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:6px;padding:4px 12px;background:var(--card);font-size:13px;cursor:pointer;user-select:none}
-.yn label:has(input:checked){border-color:var(--blue);background:var(--info-bg);font-weight:600}
-.cbi{display:flex;align-items:flex-start;gap:8px;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);cursor:pointer}
-.cbi:hover{border-color:var(--accent)}
-.cbi.on,.cbi:has(input:checked){border-color:var(--blue);background:var(--info-bg)}
+.yn label{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--field);border-radius:6px;padding:6px 12px;min-height:34px;background:var(--card);font-size:13px;cursor:pointer;user-select:none;transition:border-color .15s,background-color .15s}
+.yn label:hover{border-color:var(--steel)}
+.yn label:has(input:checked){border-color:var(--blue);background:var(--info-bg);font-weight:600;box-shadow:inset 0 0 0 1px var(--blue)}
+.yn label:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
+/* A choice whose wording is a sentence (Item 12's DIRECT and THROUGH): one
+   option per row, each the full width, so a label never breaks mid-line
+   beside its neighbour. */
+.yn.yn-stack{flex-direction:column;align-items:stretch}
+.yn.yn-stack label{align-items:flex-start}
+.yn.yn-stack label input{margin-top:2px}
+.cbi{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border:1px solid var(--field);border-radius:6px;background:var(--card);cursor:pointer;transition:border-color .15s,background-color .15s}
+.cbi:hover{border-color:var(--steel)}
+.cbi.on,.cbi:has(input:checked){border-color:var(--blue);background:var(--info-bg);box-shadow:inset 0 0 0 1px var(--blue)}
 .cbl{flex:1;font-size:12.5px;line-height:1.4}
 .cbl .ck{font-weight:600;color:var(--ink)}
 
 /* the panel: search, then Cross-checks, Language and Guides & checklist as
    tabs. Each pane keeps its heading for screen readers; the tab shows it. */
-.panel-col{position:sticky;top:62px;align-self:start;height:calc(100vh - 74px);max-height:calc(100vh - 74px);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
+.panel-col{position:sticky;top:62px;align-self:start;height:calc(100vh - 74px);max-height:calc(100vh - 74px);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;box-shadow:var(--sh-1)}
 .panel-col .rpanel{background:none;box-shadow:none;border-radius:0}
 .panel-col .left-col{flex:1 1 0;min-height:120px;overflow-y:auto}
 .panel-col .rp-hdr,.panel-col .lb-hdr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
@@ -609,7 +693,7 @@ body.wiz-scroll .panel-col{grid-column:2;grid-row:1 / span 2}
 .scg-row b{flex:1;font-weight:600}
 .scg-sub,.scg-note{font-size:11.5px;color:var(--muted);margin-top:2px}
 .scg-note{margin-top:4px}
-.scg-linked{font-size:11.5px;font-weight:600;color:var(--blue);margin-top:2px}
+.scg-linked{font-size:11.5px;font-weight:600;color:var(--link);margin-top:2px}
 .scg-cited{font-size:11.5px;font-weight:600;color:var(--ok)}
 .ct-src{border-radius:6px;padding:6px 10px;margin-bottom:6px;font-size:12px;font-weight:600;text-align:center}
 .ct-src.ok{color:var(--info);background:var(--info-bg)}
@@ -677,7 +761,7 @@ table.sum td:first-child{width:30%;color:var(--muted)}
 /* Dialogs: SF-328's .modal. The layout the tests pin (height cap, column,
    message scrolling) is the earlier .ui-modal-box block; this is the look. */
 .ui-modal-ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:5000;display:flex;align-items:center;justify-content:center}
-.ui-modal-box{background:var(--card);color:var(--ink);border-radius:8px;padding:18px;max-width:580px;width:calc(100% - 32px);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.ui-modal-box{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:20px;max-width:580px;width:calc(100% - 32px);box-shadow:var(--sh-3)}
 .ui-modal-msg{font-size:13px;line-height:1.5;white-space:pre-wrap;margin-bottom:12px}
 .ui-modal-box input[type=text]{width:100%;margin-bottom:12px}
 .ui-modal-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px}
@@ -698,7 +782,7 @@ table.sum td:first-child{width:30%;color:var(--muted)}
 /* The lock screen and the few dialogs that open over another dialog. */
 .dlg-ov-hi{z-index:99999}
 .dlg-ov-lock{z-index:100000;background:rgba(20,26,34,.72)}
-.dlg-box{background:var(--card);color:var(--ink);border-radius:8px;padding:18px 20px;box-shadow:0 10px 40px rgba(0,0,0,.35);font-size:13px;line-height:1.5}
+.dlg-box{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:18px 20px;box-shadow:var(--sh-3);font-size:13px;line-height:1.5}
 .u-flex.u-flex{display:flex}
 .u-grid.u-grid{display:grid}
 .u-ib.u-ib{display:inline-block}
@@ -869,7 +953,7 @@ table.sum td:first-child{width:30%;color:var(--muted)}
 .u-ovauto.u-ovauto{overflow:auto}
 .u-ovhid.u-ovhid{overflow:hidden}
 .u-ptr.u-ptr{cursor:pointer}
-.u-shadow.u-shadow{box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.u-shadow.u-shadow{box-shadow:var(--sh-3)}
 /* States scripts switch: the chosen option card in a dialog, and a CAGE code
    entered twice in the template editor. */
 .u-sel.u-sel{border-color:var(--blue);background:var(--info-bg);font-weight:600}
@@ -890,7 +974,179 @@ table.sum td:first-child{width:30%;color:var(--muted)}
    restore) was silently lost. Item 13 became one run-on line and the
    cross-reference scanner, which anchors headings to start-of-line, only
    ever saw the first reference. */
-#item13:empty:before{content:attr(data-ph);color:#9aa6b2;white-space:pre-wrap;pointer-events:none;}#item13:focus{outline:2px solid var(--steel);}
+#item13:empty:before{content:attr(data-ph);color:var(--muted);white-space:pre-wrap;pointer-events:none;}#item13:focus{outline:2px solid var(--focus);}
+/* Hover and focus changes ease over 150ms. Someone who has asked their system
+   for less motion gets none: !important, because the transitions and the two
+   keyframe animations are declared on many separate rules. */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* ── v3.1.0: icons, the form's shell ───────────────────────────── */
+.ico{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;pointer-events:none}
+.dash-menu-item .ico{color:var(--muted)}
+.dash-menu-item:hover .ico,.dash-menu-item:focus-visible .ico{color:inherit}
+/* !important: several search boxes carry a background of their own (utility
+   classes, the menu's filter), and the shorthand would drop the glyph while
+   the padding that makes room for it stayed. */
+input[type=search]{background-image:var(--srch)!important;background-repeat:no-repeat!important;background-position:10px 50%!important;background-size:16px 16px!important;padding-left:32px!important}
+
+/* One line where there is room: the disclaimer and the marking limit are
+   always shown whole; the autosave reminder between them gives way first and
+   keeps its full text in the title. Below the one-column width all three wrap. */
+.notice{display:flex;align-items:baseline;gap:14px;padding:5px 18px;color:var(--ink)}
+.notice .nt-lead,.notice .nt-cui{flex:none;white-space:nowrap}
+.notice .nt-mid{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+@media (max-width:1180px){.notice{display:block}.notice .nt-lead,.notice .nt-cui,.notice .nt-mid{white-space:normal}}
+
+/* The form bar stays in reach: title, save state, step buttons and export
+   stick under the top bar. Both bars can wrap, so what sticks beneath them
+   uses their measured heights (shellMeasure) and not a guessed number. */
+#draftBar{position:sticky;top:var(--topbar-h,49px);z-index:20;max-width:none;margin:0;padding:0;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:var(--sh-1)}
+.formbar{max-width:1520px;margin:0 auto;padding:8px 18px}
+.formbar h1{font-size:16px;max-width:52ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tplChangedBanner{max-width:1484px;margin:0 auto 8px}
+.layout{padding-top:14px}
+@media (min-width:1181px){
+  .stepnav,.panel-col{top:calc(var(--topbar-h,49px) + var(--formbar-h,51px) + 14px)}
+  .panel-col{height:calc(100vh - var(--topbar-h,49px) - var(--formbar-h,51px) - 28px);max-height:calc(100vh - var(--topbar-h,49px) - var(--formbar-h,51px) - 28px)}
+}
+
+/* segmented control: two or three exclusive choices as one control */
+.seg{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:7px;background:var(--bg)}
+.seg-b{flex:1 1 auto;border:0;background:transparent;color:var(--muted);border-radius:5px;padding:4px 10px;min-height:26px;font:inherit;font-size:12.5px;line-height:1.3;white-space:nowrap;cursor:pointer;transition:background-color .15s,color .15s,box-shadow .15s}
+.seg-b:hover{color:var(--ink)}
+.seg-b[aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:600;box-shadow:var(--sh-1),inset 0 0 0 1px var(--line)}
+
+/* The section list is a rail, not a stack of boxes: where you are, what is
+   outstanding and how much of the form is clear, with the layout switch and
+   the instructions switch that used to sit over the form. */
+.stepnav{display:flex;flex-direction:column;gap:10px}
+.wizard-progress{flex-direction:column;align-items:stretch;gap:8px;margin:0;padding:0}
+#wizViewBtn{display:flex}
+.wp-meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
+.wp-meta b{color:var(--ink);font-weight:600}
+.wp-bar{display:block;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.wp-fill{height:100%;width:0;border-radius:2px;background:var(--ok);transition:width .15s ease}
+body.wiz-scroll .wp-meta{display:none}
+#wpDots{gap:2px}
+.wp-dot{position:relative;border:0;background:transparent;box-shadow:none;padding:7px 8px 7px 13px;transition:background-color .15s}
+.wp-dot:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.wp-dot.wp-current{background:var(--card);box-shadow:var(--sh-1)}
+.wp-dot.wp-current::before{content:'';position:absolute;left:4px;top:8px;bottom:8px;width:3px;border-radius:2px;background:var(--blue)}
+.wp-mark .ico{width:14px;height:14px}
+.rail-tools{display:flex;flex-direction:column;gap:6px}
+.rail-tools .btn{width:100%}
+.stepnav #completionNext{margin:0}
+@media (max-width:1180px){
+  .wizard-progress{flex-direction:row;flex-wrap:wrap;align-items:center}
+  .wp-bar{flex:1 1 140px}
+  .rail-tools{flex-direction:row}
+  .rail-tools .btn{width:auto}
+  .stepnav{flex-direction:row;flex-wrap:wrap;align-items:center}
+  .wizard-progress,#wpDots{flex:1 1 100%}
+  .stepnav #completionNext{width:auto}
+}
+
+/* previous / next again where a section ends, so finishing one does not mean
+   scrolling back to the bar */
+.stepbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line)}
+.stepbar-mid{font-size:12px;color:var(--muted)}
+body.wiz-scroll .stepbar{display:none}
+@media print{.stepbar{display:none!important}}
+/* The sheet has no ground now, so what sits on it outside a card is on the
+   page and takes the page's colours. */
+.fw .ffoot{color:var(--c-muted)}
+.fw .ffoot a{color:var(--c-link)}
+
+/* "This DD-254", tighter: identity, the two settings, the limit. */
+.dd-card h2{font-size:15px;margin-bottom:2px}
+.dd-card .top-bar{margin:10px 0 6px}
+.dd-card .dd-card-note{border-left:0;border-radius:6px;padding:6px 10px;margin:8px 0 4px}
+
+/* panel tabs as one segmented control; the chosen tab is marked by weight
+   and an underline as well as its surface, which alone is faint in the dark
+   theme. data-count is written by rpCountsSync after each validation run. */
+.rp-tabs{flex-wrap:nowrap;gap:2px;padding:2px;border:1px solid var(--line);border-radius:7px;background:var(--bg)}
+.rp-tabs [role=tab]{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:transparent;color:var(--muted);border-radius:5px;padding:5px 8px;min-height:28px;white-space:nowrap;transition:background-color .15s,color .15s}
+.rp-tabs [role=tab]:hover{color:var(--ink)}
+.rp-tabs [aria-selected=true]{background:var(--card);color:var(--ink);font-weight:600;box-shadow:var(--sh-1),inset 0 -2px 0 var(--blue)}
+.rp-tabs [role=tab][data-count]::after{content:attr(data-count);min-width:18px;height:18px;padding:0 5px;border-radius:9px;display:inline-grid;place-items:center;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;background:var(--err-bg);color:var(--err);box-shadow:inset 0 0 0 1px currentColor}
+.rp-tabs [role=tab][data-tone=warn]::after{background:var(--warn-bg);color:var(--warn)}
+
+/* Item 3's standing rules are reference, not findings: a neutral mark, and
+   folded away once the preparer has moved past the first section. */
+.ci-rule{background:var(--muted);color:var(--card)}
+.i3-notes>summary{cursor:pointer;font-size:12.5px;color:var(--muted);padding:4px 0}
+.i3-notes>summary:hover{color:var(--ink)}
+
+/* ── v3.1.0: dashboard, template editor, narrow-width drawer ───── */
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+.dashbar input[type=search]{flex:1 1 200px;max-width:440px}
+.dash-filters select{padding-right:30px}
+
+/* The five status tiles filter the list; Total and the average only report.
+   They are set apart and drawn plain, so nothing that is not a button looks
+   like one. */
+.dash-filters #dashStatusCounts{display:flex;align-items:stretch;gap:18px}
+.dash-tiles{flex:1 1 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+button.dash-tile{cursor:pointer}
+.dash-kpis{flex:none;display:flex;align-items:center;gap:22px;padding:0 6px 0 18px;border-left:1px solid var(--line)}
+.dash-kpis .dash-tile,.dash-kpis .dash-tile.t-total{--tone:var(--ink);min-height:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;align-items:flex-start;text-align:left;color:var(--ink)}
+.dash-kpis .dash-tile .n{font-size:20px}
+.dash-kpis .dash-tile.t-total .l{color:var(--muted);opacity:1}
+@media (max-width:900px){
+  .dash-filters #dashStatusCounts{flex-wrap:wrap}
+  .dash-tiles{flex-basis:100%;grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}
+  .dash-kpis{border-left:0;padding-left:0}
+}
+
+/* cards: the status is a pill in the card's own tone; the pickers beside it
+   are quiet until pointed at; what can be clicked looks like it. */
+.dash-card{padding:14px 16px 12px 18px;gap:10px}
+.dash-card .dash-status{flex:0 0 auto;width:auto;min-height:30px;padding:3px 30px 3px 12px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--ink);border-color:var(--tone);background-color:color-mix(in srgb,var(--tone) 12%,var(--card))}
+.dash-card.superseded .dash-status{border-color:var(--field)}
+.dash-card-fields input{min-height:30px;border-color:var(--line);background-color:var(--bg);box-shadow:none}
+.dash-card-fields input:hover{border-color:var(--field)}
+.dash-card-fields input:focus{background-color:var(--card)}
+.dash-rename{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:5px;vertical-align:-4px}
+.dash-rename:hover{background:var(--bg);color:var(--ink)}
+.dash-rename .ico{width:14px;height:14px;vertical-align:0}
+.dash-card-more-btn{padding:3px 8px}
+.dash-card-badges .dash-badge:not([onclick]):not(.dash-badge-btn){border-color:transparent}
+.dash-card-badges .dash-badge[onclick],.dash-card-badges .dash-badge-btn{border-color:color-mix(in srgb,currentColor 45%,transparent);box-shadow:var(--sh-1)}
+.dash-card-badges .dash-badge[onclick]::after,.dash-card-badges .dash-badge-btn::after{content:'\203A';margin-left:5px;opacity:.75}
+.dash-card-badges .dash-badge[onclick]:hover,.dash-card-badges .dash-badge-btn:hover{border-color:currentColor}
+/* Delete is the last thing in the card's menu, apart from the rest. */
+.dash-card-menu .dash-menu-danger{color:var(--err);border-top:1px solid var(--line);margin-top:4px;padding-top:9px}
+.dash-card-menu .dash-menu-danger .ico{color:inherit}
+
+/* template editor: where you are, the library's tools, then its name */
+.tpl-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
+.tpl-crumb{flex:1 1 100%;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.tpl-crumb select{width:auto;min-height:30px;padding-top:3px;padding-bottom:3px;font-weight:600}
+.tpl-title{order:5;flex:1 1 100%;margin:6px 0 0;font-size:15px;color:var(--ink)}
+.tpl-head #tplFilter{width:240px!important}
+.tpl-row>div{position:relative}
+.tpl-cols{position:relative;height:17px;margin:0 0 2px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.tpl-cols span{position:absolute;top:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* !important: each row sets its own minimum height inline. */
+#tplView textarea{min-height:64px!important;line-height:1.45}
+
+/* Below the one-column width the panel is a drawer over the form, opened
+   from the form bar, so the form is not pushed a screen down by it. Screen
+   only: paper is narrower than the breakpoint and must not take these. */
+#rpDrawerBtn,.rp-drawer-head,.rp-scrim{display:none}
+#rpDrawerBtn[data-count]::after{content:attr(data-count);min-width:18px;height:18px;padding:0 5px;border-radius:9px;display:inline-grid;place-items:center;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;background:var(--err-bg);color:var(--err);box-shadow:inset 0 0 0 1px currentColor}
+#rpDrawerBtn[data-tone=warn]::after{background:var(--warn-bg);color:var(--warn)}
+@media screen and (max-width:1180px){
+  #rpDrawerBtn{display:inline-flex}
+  .rpanel-toggle{display:none}
+  /* align-self: the wide layout's "start" would size a fixed box to its
+     content and not from top to bottom. */
+  .panel-col{position:fixed;top:0;right:0;bottom:0;z-index:60;width:min(420px,94vw);height:auto;max-height:none;align-self:stretch;border-radius:0;border-width:0 0 0 1px;box-shadow:var(--sh-3);transform:translateX(104%);visibility:hidden;transition:transform .18s ease,visibility 0s linear .18s}
+  body.rp-open .panel-col{transform:none;visibility:visible;transition:transform .18s ease}
+  body.rp-open .rp-scrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(15,23,42,.4)}
+  .rp-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:600}
+}
 </style>
 <style id="themeSheet">
 /* ------------------------------------------------------------------ *
@@ -921,9 +1177,17 @@ table.sum td:first-child{width:30%;color:var(--muted)}
 /* The dark theme is SF328 Interactive's dark values for the same tokens: a
    token swap, not a patch per component. Severity stays severe: red, amber and
    green are lightened for contrast on a dark surface, never neutralised. */
-[data-theme="dark"]{--navy:#0f151b;--navy2:#26313c;--steel:#8fa1b3;--accent:#9fb0c2;--line:#34414d;--bg:#141a20;--card:#1c242d;--ink:#e3e8ed;--muted:#9aa7b4;
-  --err:#f08a7e;--err-bg:#3a2321;--warn:#f0b35a;--warn-bg:#382c1b;--ok:#73d39d;--ok-bg:#1b3226;--info:#8cc0ef;--info-bg:#1b2938;--blue:#4b82b8;--focus:#8cc0ef;--cancelled:#cf9d96;
-  --mark-u:#73d39d;--mark-u-bg:#1b3226;--mark-cui:#d3a6f0;--mark-cui-bg:#2e2238}
+[data-theme="dark"]{--navy:#141b23;--navy2:#2a3642;--steel:#8fa1b3;--accent:#9fb0c2;--line:#2c3743;--bg:#0f141a;--card:#18202a;--ink:#e3e8ed;--muted:#9aa7b4;--field:#6b7a89;
+  --err:#f08a7e;--err-bg:#3a2321;--warn:#f0b35a;--warn-bg:#382c1b;--ok:#73d39d;--ok-bg:#1b3226;--info:#8cc0ef;--info-bg:#1b2938;--blue:#3f76ad;--blue-h:#4a84bd;--link:#8cc0ef;--focus:#8cc0ef;--cancelled:#cf9d96;
+  --mark-u:#73d39d;--mark-u-bg:#1b3226;--mark-cui:#d3a6f0;--mark-cui-bg:#2e2238;
+  /* Native controls (scrollbars, checkboxes, select pop-ups, date pickers) take
+     the dark scheme with the page; they were drawn bright white on it. */
+  color-scheme:dark;
+  /* The form sheet: a softer paper than white, so it does not glare. */
+  --paper:#eef1f4;--paper-bg:#dfe4e9;--paper-line:#c5ccd4;--paper-muted:#515d69;
+  --sh-1:0 1px 2px rgba(0,0,0,.45);--sh-2:0 2px 4px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.55);--sh-3:0 8px 20px rgba(0,0,0,.5),0 32px 64px rgba(0,0,0,.6);
+  --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%239aa7b4' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  --srch:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%239aa7b4' stroke-width='1.75' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='4.25'/%3E%3Cpath d='M10.2 10.2l3.3 3.3'/%3E%3C/svg%3E")}
 
 /* The dashboard, the template editors and the rollup. */
 [data-theme="dark"] #dashView,
@@ -935,6 +1199,9 @@ table.sum td:first-child{width:30%;color:var(--muted)}
 </head>
 <body>
 <a href="#mainFormContent" class="btn primary" style="position:absolute;left:-9999px;top:0;z-index:9999;" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'">Skip to form content</a>
+<!-- One icon set for the tool's own chrome: 16px, drawn with the text colour
+     (ic(name) in script, .ico in the sheet). Not used on the DD-254 itself. -->
+<svg id="icoSprite" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></symbol><symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.25"/><path d="M10.2 10.2l3.3 3.3"/></symbol><symbol id="i-save" viewBox="0 0 16 16"><path d="M3 2.8h7.8L13 5v8.2H3zM5.5 2.8v3.4h4.5V2.8M5.5 13.2V9.6h5v3.6"/></symbol><symbol id="i-folder" viewBox="0 0 16 16"><path d="M2 4.5a1 1 0 0 1 1-1h3l1.5 1.7H13a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></symbol><symbol id="i-refresh" viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.6-3.7M13 2.6v2.7h-2.7"/></symbol><symbol id="i-upload" viewBox="0 0 16 16"><path d="M8 10.5V3M5 5.8l3-3 3 3M2.8 10.5v2.2a.8.8 0 0 0 .8.8h8.8a.8.8 0 0 0 .8-.8v-2.2"/></symbol><symbol id="i-download" viewBox="0 0 16 16"><path d="M8 2.8v7.5M5 7.5l3 3 3-3M2.8 10.5v2.2a.8.8 0 0 0 .8.8h8.8a.8.8 0 0 0 .8-.8v-2.2"/></symbol><symbol id="i-book" viewBox="0 0 16 16"><path d="M3 2.8h7.5a2 2 0 0 1 2 2v8.4H5a2 2 0 0 1-2-2zM3 11.2a2 2 0 0 1 2-2h7.5"/></symbol><symbol id="i-lock" viewBox="0 0 16 16"><rect x="3.2" y="7" width="9.6" height="6.4" rx="1.2"/><path d="M5.3 7V5.2a2.7 2.7 0 0 1 5.4 0V7"/></symbol><symbol id="i-building" viewBox="0 0 16 16"><path d="M3.5 13.5v-10a.7.7 0 0 1 .7-.7h7.6a.7.7 0 0 1 .7.7v10M2 13.5h12M6.2 5.6h.1M9.7 5.6h.1M6.2 8.2h.1M9.7 8.2h.1M7 13.5v-2.6h2v2.6"/></symbol><symbol id="i-bank" viewBox="0 0 16 16"><path d="M2.5 6.2L8 2.8l5.5 3.4M3.5 6.5h9M4.5 6.8v4.6M8 6.8v4.6M11.5 6.8v4.6M2.8 13.2h10.4"/></symbol><symbol id="i-pin" viewBox="0 0 16 16"><path d="M8 14s4.3-3.9 4.3-7.4a4.3 4.3 0 0 0-8.6 0C3.7 10.1 8 14 8 14z"/><circle cx="8" cy="6.5" r="1.5"/></symbol><symbol id="i-pen" viewBox="0 0 16 16"><path d="M10.6 2.9l2.5 2.5-7.4 7.4-3.1.6.6-3.1zM9.2 4.3l2.5 2.5"/></symbol><symbol id="i-file" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4zM9 2.5v3h3"/></symbol><symbol id="i-file-text" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4zM9 2.5v3h3M6 8.6h4M6 10.9h4"/></symbol><symbol id="i-layers" viewBox="0 0 16 16"><path d="M8 2.8L2.5 5.7 8 8.6l5.5-2.9zM2.5 9.2L8 12.1l5.5-2.9"/></symbol><symbol id="i-guide" viewBox="0 0 16 16"><path d="M8 4.2C6.8 3.2 5 2.9 2.5 3v9.2c2.5-.1 4.3.2 5.5 1.2 1.2-1 3-1.3 5.5-1.2V3C11 2.9 9.2 3.2 8 4.2zM8 4.2v9.2"/></symbol><symbol id="i-shield" viewBox="0 0 16 16"><path d="M8 2.4l5 1.8v3.6c0 3-2 5-5 6-3-1-5-3-5-6V4.2z"/></symbol><symbol id="i-user" viewBox="0 0 16 16"><circle cx="8" cy="5.4" r="2.6"/><path d="M2.8 13.6c.5-2.6 2.5-4 5.2-4s4.7 1.4 5.2 4"/></symbol><symbol id="i-list" viewBox="0 0 16 16"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.6 4h.1M2.6 8h.1M2.6 12h.1"/></symbol><symbol id="i-trash" viewBox="0 0 16 16"><path d="M2.8 4.3h10.4M6.2 4.3V2.8h3.6v1.5M4.2 4.3l.6 8.4a.8.8 0 0 0 .8.8h4.8a.8.8 0 0 0 .8-.8l.6-8.4M6.7 7v3.8M9.3 7v3.8"/></symbol><symbol id="i-chart" viewBox="0 0 16 16"><path d="M2.8 13.2h10.4M4.8 13.2V8.5M8 13.2V3.5M11.2 13.2V6.5"/></symbol><symbol id="i-clipboard" viewBox="0 0 16 16"><rect x="3.5" y="3.2" width="9" height="10.3" rx="1.2"/><path d="M6 3.2v-.7h4v.7M6 7.2h4M6 10h4"/></symbol><symbol id="i-eye" viewBox="0 0 16 16"><path d="M1.8 8S4 3.8 8 3.8 14.2 8 14.2 8 12 12.2 8 12.2 1.8 8 1.8 8z"/><circle cx="8" cy="8" r="1.9"/></symbol><symbol id="i-sliders" viewBox="0 0 16 16"><path d="M2.5 4.5H9M12 4.5h1.5M2.5 11.5H4M7 11.5h6.5"/><circle cx="10.5" cy="4.5" r="1.5"/><circle cx="5.5" cy="11.5" r="1.5"/></symbol><symbol id="i-print" viewBox="0 0 16 16"><path d="M4.5 6V2.8h7V6M4.5 11.5H3.3a.8.8 0 0 1-.8-.8V6.8a.8.8 0 0 1 .8-.8h9.4a.8.8 0 0 1 .8.8v3.9a.8.8 0 0 1-.8.8h-1.2M4.5 9.5h7v4h-7z"/></symbol><symbol id="i-chev-left" viewBox="0 0 16 16"><path d="M10 3.5L5.5 8l4.5 4.5"/></symbol><symbol id="i-chev-right" viewBox="0 0 16 16"><path d="M6 3.5L10.5 8 6 12.5"/></symbol><symbol id="i-chev-down" viewBox="0 0 16 16"><path d="M3.5 6L8 10.5 12.5 6"/></symbol><symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5L6.5 12 13 4.5"/></symbol><symbol id="i-x" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></symbol><symbol id="i-panel" viewBox="0 0 16 16"><rect x="2.3" y="3" width="11.4" height="10" rx="1.2"/><path d="M9.8 3v10"/></symbol><symbol id="i-more" viewBox="0 0 16 16"><circle cx="3.5" cy="8" r=".6"/><circle cx="8" cy="8" r=".6"/><circle cx="12.5" cy="8" r=".6"/></symbol><symbol id="i-alert" viewBox="0 0 16 16"><path d="M8 2.6L14 13H2zM8 6.5v3.2M8 11.4h.1"/></symbol><symbol id="i-clip" viewBox="0 0 16 16"><path d="M12.6 7.4l-4.9 4.9a2.8 2.8 0 0 1-4-4l5.2-5.2a1.9 1.9 0 0 1 2.7 2.7L6.5 10.9a1 1 0 0 1-1.4-1.4l4.5-4.5"/></symbol><symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.2"/><path d="M10.5 5.5V3.7a1.2 1.2 0 0 0-1.2-1.2H3.7a1.2 1.2 0 0 0-1.2 1.2v5.6a1.2 1.2 0 0 0 1.2 1.2h1.8"/></symbol><symbol id="i-group" viewBox="0 0 16 16"><rect x="2.5" y="2.8" width="11" height="3.6" rx="1"/><rect x="2.5" y="9.6" width="11" height="3.6" rx="1"/></symbol><symbol id="i-send" viewBox="0 0 16 16"><path d="M13.5 2.5L2.5 7l4.2 1.8L8.5 13zM6.7 8.8l3-3"/></symbol><symbol id="i-compare" viewBox="0 0 16 16"><path d="M5 13.2V2.8M2.8 5L5 2.8 7.2 5M11 2.8v10.4M8.8 11l2.2 2.2 2.2-2.2"/></symbol><symbol id="i-undo" viewBox="0 0 16 16"><path d="M3 6.5h6.2a3.3 3.3 0 0 1 0 6.6H6M5.6 3.9L3 6.5l2.6 2.6"/></symbol><symbol id="i-calendar" viewBox="0 0 16 16"><rect x="2.6" y="3.4" width="10.8" height="10" rx="1.2"/><path d="M2.6 6.6h10.8M5.4 2.2v2.4M10.6 2.2v2.4"/></symbol><symbol id="i-mail" viewBox="0 0 16 16"><rect x="2.3" y="3.5" width="11.4" height="9" rx="1.2"/><path d="M2.6 4.5L8 8.6l5.4-4.1"/></symbol></svg>
 <header class="topbar" id="topBar">
   <div class="brand">DD254 Interactive <small id="topRelease"></small></div>
   <div class="sub">Contract Security Classification Specification · DD Form 254 (Apr 2018)</div>
@@ -942,63 +1209,63 @@ table.sum td:first-child{width:30%;color:var(--muted)}
   <button type="button" class="btn ghost" id="navDash" onclick="topNavDash()">Dashboard</button>
   <button type="button" class="btn ghost" id="navSettings" onclick="topNavSettings()">Settings</button>
 </header>
-<div class="notice" role="note"><b>Drafting aid only.</b> Not affiliated with, endorsed by, or approved by DCSA, DoD, or any U.S. Government agency. Drafts autosave to this browser as you work; clearing browser site data erases them, so take a backup regularly. <b>UNCLASSIFIED / CUI only:</b> never enter classified content.</div>
+<div class="notice" role="note"><span class="nt-lead"><b>Drafting aid only.</b> Not affiliated with, endorsed by, or approved by DCSA, DoD, or any U.S. Government agency.</span> <span class="nt-mid" title="Drafts autosave to this browser as you work; clearing browser site data erases them, so take a backup regularly.">Drafts autosave to this browser as you work; clearing browser site data erases them, so take a backup regularly.</span> <span class="nt-cui"><b>UNCLASSIFIED / CUI only:</b> never enter classified content.</span></div>
 <div id="dashView">
 <div id="dashWrap">
   <div class="dashbar">
-    <button class="pbtn dash-btn-primary dash-new" onclick="dashNewDraft('sol')">＋ New Solicitation</button>
-    <button class="pbtn pbtn-tertiary dash-new" onclick="dashNewDraft('orig')">＋ Original (no solicitation)</button>
+    <button class="pbtn dash-btn-primary dash-new" onclick="dashNewDraft('sol')"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>New Solicitation</button>
+    <button class="pbtn pbtn-tertiary dash-new" onclick="dashNewDraft('orig')"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>Original (no solicitation)</button>
     <input type="search" id="dashSearchBox" oninput="dashSetSearch(this.value)" placeholder="Search requestor, CAGE, contract # — any order" title="Every word must match the same DD-254, in any order. Put a phrase in quotes to match it exactly." aria-label="Search drafts">
     <span class="sp"></span>
     <span id="backupStatus" onclick="fullBackup()" title="Click to take a full backup now"></span>
     <div class="dash-manage">
-      <button class="pbtn pbtn-tertiary" onclick="dashToggleManageMenu(event)">Manage ▾</button>
+      <button class="pbtn pbtn-tertiary" onclick="dashToggleManageMenu(event)">Manage<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chev-down"/></svg></button>
       <div id="dashManageMenu" class="dash-manage-menu" style="display:none;">
         <div class="dash-menu-search-wrap">
-          <input type="search" id="dashManageSearch" class="dash-menu-search" placeholder="🔎 Filter actions…" oninput="dashManageMenuFilter(this.value)" onclick="event.stopPropagation()">
+          <input type="search" id="dashManageSearch" class="dash-menu-search" placeholder="Filter actions…" oninput="dashManageMenuFilter(this.value)" onclick="event.stopPropagation()">
         </div>
         <div class="dash-menu-section" data-menu-section>
           <div class="dash-menu-hdr">Backup</div>
-          <button class="dash-menu-item" data-lbl="backup full backup json" onclick="fullBackup()">💾 Full Backup (.json)</button>
-          <button class="dash-menu-item" data-lbl="backup restore" onclick="document.getElementById('fullRestoreFile').click()">📂 Restore</button>
-          <button class="dash-menu-item" data-lbl="backup recount validation all drafts" onclick="dashRecountAll()">🔄 Recount validation (all drafts)</button>
-          <button class="dash-menu-item" data-lbl="backup all drafts json" onclick="dashBackupAll()">💾 Backup all drafts (.json)</button>
-          <button class="dash-menu-item" data-lbl="backup restore backup" onclick="document.getElementById('dashRestoreFile').click()">📂 Restore backup</button>
+          <button class="dash-menu-item" data-lbl="backup full backup json" onclick="fullBackup()"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-save"/></svg>Full Backup (.json)</button>
+          <button class="dash-menu-item" data-lbl="backup restore" onclick="document.getElementById('fullRestoreFile').click()"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-folder"/></svg>Restore</button>
+          <button class="dash-menu-item" data-lbl="backup recount validation all drafts" onclick="dashRecountAll()"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-refresh"/></svg>Recount validation (all drafts)</button>
+          <button class="dash-menu-item" data-lbl="backup all drafts json" onclick="dashBackupAll()"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-save"/></svg>Backup all drafts (.json)</button>
+          <button class="dash-menu-item" data-lbl="backup restore backup" onclick="document.getElementById('dashRestoreFile').click()"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-folder"/></svg>Restore backup</button>
         </div>
         <div class="dash-menu-section" data-menu-section>
           <div class="dash-menu-hdr">Share templates</div>
-          <button class="dash-menu-item" data-lbl="share templates export json" onclick="tplPackExport()">📤 Export templates only (.json)</button>
-          <button class="dash-menu-item" data-lbl="share templates import colleague" onclick="document.getElementById('tplPackFile').click()">📥 Import templates from a colleague</button>
-          <button class="dash-menu-item" data-lbl="share templates export library pdf word docx searchable document" onclick="tplBookOpen()">📚 Export template library (PDF / Word)</button>
+          <button class="dash-menu-item" data-lbl="share templates export json" onclick="tplPackExport()"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>Export templates only (.json)</button>
+          <button class="dash-menu-item" data-lbl="share templates import colleague" onclick="document.getElementById('tplPackFile').click()"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-upload"/></svg>Import templates from a colleague</button>
+          <button class="dash-menu-item" data-lbl="share templates export library pdf word docx searchable document" onclick="tplBookOpen()"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-book"/></svg>Export template library (PDF / Word)</button>
         </div>
         <div class="dash-menu-section" data-menu-section>
           <div class="dash-menu-hdr">Screening</div>
-          <button class="dash-menu-item" data-lbl="screening sensitive terms code words program names" onclick="termsOpen()">🔒 Sensitive terms</button>
+          <button class="dash-menu-item" data-lbl="screening sensitive terms code words program names" onclick="termsOpen()"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Sensitive terms</button>
         </div>
         <div class="dash-menu-section" data-menu-section>
           <div class="dash-menu-hdr">Templates</div>
-          <button class="dash-menu-item" data-lbl="templates facility" onclick="dashTplEdit('fac')">🏢 Facility</button>
-          <button class="dash-menu-item" data-lbl="templates cso" onclick="dashTplEdit('cso')">🏛 CSO</button>
-          <button class="dash-menu-item" data-lbl="templates performance sub" onclick="dashTplEdit('perf')">📍 Performance/Sub</button>
-          <button class="dash-menu-item" data-lbl="templates certifier" onclick="dashTplEdit('cert')">✍ Certifier</button>
-          <button class="dash-menu-item" data-lbl="templates contract type" onclick="dashTplEdit('b13')">📄 Contract Type</button>
-          <button class="dash-menu-item" data-lbl="templates dd-254 template language" onclick="dashTplEdit('ct')">📝 DD-254 Template Language</button>
-          <button class="dash-menu-item" data-lbl="templates standard language" onclick="dashTplEdit('sl')">📑 Standard Language</button>
-          <button class="dash-menu-item" data-lbl="templates security classification guides scg" onclick="dashTplEdit('scg')">📘 Security Classification Guides</button>
-          <button class="dash-menu-item" data-lbl="templates security managers" onclick="dashTplEdit('sm')">🛡 Security Managers</button>
-          <button class="dash-menu-item" data-lbl="templates requesters people" onclick="dashTplEdit('req')">👤 Requesters</button>
+          <button class="dash-menu-item" data-lbl="templates facility" onclick="dashTplEdit('fac')"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-building"/></svg>Facility</button>
+          <button class="dash-menu-item" data-lbl="templates cso" onclick="dashTplEdit('cso')"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bank"/></svg>CSO</button>
+          <button class="dash-menu-item" data-lbl="templates performance sub" onclick="dashTplEdit('perf')"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>Performance/Sub</button>
+          <button class="dash-menu-item" data-lbl="templates certifier" onclick="dashTplEdit('cert')"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-pen"/></svg>Certifier</button>
+          <button class="dash-menu-item" data-lbl="templates contract type" onclick="dashTplEdit('b13')"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-file"/></svg>Contract Type</button>
+          <button class="dash-menu-item" data-lbl="templates dd-254 template language" onclick="dashTplEdit('ct')"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-file-text"/></svg>DD-254 Template Language</button>
+          <button class="dash-menu-item" data-lbl="templates standard language" onclick="dashTplEdit('sl')"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-layers"/></svg>Standard Language</button>
+          <button class="dash-menu-item" data-lbl="templates security classification guides scg" onclick="dashTplEdit('scg')"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-guide"/></svg>Security Classification Guides</button>
+          <button class="dash-menu-item" data-lbl="templates security managers" onclick="dashTplEdit('sm')"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg>Security Managers</button>
+          <button class="dash-menu-item" data-lbl="templates requesters people" onclick="dashTplEdit('req')"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-user"/></svg>Requesters</button>
         </div>
         <div class="dash-menu-section" data-menu-section>
           <div class="dash-menu-hdr">Reports</div>
-          <button class="dash-menu-item" data-lbl="reports audit log" onclick="audView()">🧾 Audit Log</button>
-          <button class="dash-menu-item" data-lbl="reports clear audit log" onclick="audClear()" title="Exports the log to CSV, then asks you to confirm before removing it. One entry is kept recording that it was cleared.">🧹 Clear Audit Log…</button>
-          <button class="dash-menu-item" data-lbl="reports portfolio csv" onclick="portfolioCsv()">📊 Portfolio (.csv)</button>
-          <button class="dash-menu-item" data-lbl="reports notes report" onclick="dashNotesReport()">📋 Notes Report</button>
-          <button class="dash-menu-item" data-lbl="reports manager rollup" onclick="dashRollupPick()">👁 Manager Rollup</button>
+          <button class="dash-menu-item" data-lbl="reports audit log" onclick="audView()"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-list"/></svg>Audit Log</button>
+          <button class="dash-menu-item" data-lbl="reports clear audit log" onclick="audClear()" title="Exports the log to CSV, then asks you to confirm before removing it. One entry is kept recording that it was cleared."><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg>Clear Audit Log…</button>
+          <button class="dash-menu-item" data-lbl="reports portfolio csv" onclick="portfolioCsv()"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg>Portfolio (.csv)</button>
+          <button class="dash-menu-item" data-lbl="reports notes report" onclick="dashNotesReport()"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-clipboard"/></svg>Notes Report</button>
+          <button class="dash-menu-item" data-lbl="reports manager rollup" onclick="dashRollupPick()"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg>Manager Rollup</button>
         </div>
         <div class="dash-menu-section" data-menu-section>
           <div class="dash-menu-hdr">Preferences</div>
-          <button class="dash-menu-item" data-lbl="preferences settings" onclick="settingsOpen()">⚙ Settings</button>
+          <button class="dash-menu-item" data-lbl="preferences settings" onclick="settingsOpen()"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-sliders"/></svg>Settings</button>
         </div>
         <div class="dash-menu-empty" id="dashManageEmpty" style="display:none;">No matching actions.</div>
       </div>
@@ -1022,10 +1289,10 @@ table.sum td:first-child{width:30%;color:var(--muted)}
       <input type="checkbox" id="dashSelAll" onchange="dashSelAllVisible(this.checked)"> Select all
     </label>
     <span id="dashSelCount"></span>
-    <button class="dash-btn" onclick="dashBulkIssueSelected()">📤 Issue selected</button>
-    <button class="dash-btn" onclick="dashBatchSelected()" title="Group the selected requests from one requester into a batch, move them into another of that person's batches, or take them out of their batch">🗂 Batch…</button>
+    <button class="dash-btn" onclick="dashBulkIssueSelected()"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-send"/></svg>Issue selected</button>
+    <button class="dash-btn" onclick="dashBatchSelected()" title="Group the selected requests from one requester into a batch, move them into another of that person's batches, or take them out of their batch"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-group"/></svg>Batch…</button>
     <button class="dash-btn" onclick="dashBatchUnbatchSelected()" title="Take the selected requests out of their batches. The batches keep their other requests">Unbatch</button>
-    <button class="dash-btn" onclick="portfolioCsvSelected()">📊 Export selected (.csv)</button>
+    <button class="dash-btn" onclick="portfolioCsvSelected()"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg>Export selected (.csv)</button>
     <button class="dash-btn" onclick="dashSelClear()">Clear selection</button>
   </div>
   <div id="dashRevNeeded" role="status" style="display:none;"></div>
@@ -1046,26 +1313,27 @@ table.sum td:first-child{width:30%;color:var(--muted)}
   <div class="sp"></div>
   <div class="wizard-nav" id="wizardNav">
     <div id="stepErrorText" role="status"></div>
-    <button type="button" class="btn btn-prev" onclick="prevStep()" id="btnPrev">◀ Previous</button>
+    <button type="button" class="btn btn-prev" onclick="prevStep()" id="btnPrev"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chev-left"/></svg>Previous</button>
     <button type="button" class="btn btn-next" onclick="nextStep()" id="btnNext">Next</button>
   </div>
+  <button type="button" class="btn" id="rpDrawerBtn" aria-expanded="false" aria-describedby="rpCountDesc" onclick="rpDrawer()"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-panel"/></svg>Checks</button>
   <button type="button" class="btn primary" onclick="exportOfficialXFA(this)">Export Official DD-254 (PDF)</button>
   <div class="dash-manage">
-    <button type="button" class="btn" aria-haspopup="true" onclick="exportMenuToggle(event)">More exports ▾</button>
+    <button type="button" class="btn" aria-haspopup="true" onclick="exportMenuToggle(event)">More exports<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chev-down"/></svg></button>
     <div id="exportMenu" class="dash-manage-menu" style="display:none;">
       <div class="dash-menu-section">
         <div class="dash-menu-hdr">Worksheets</div>
-        <button class="dash-menu-item" onclick="exportPrep254()">📋 DD-254 Preparer's Worksheet</button>
-        <button class="dash-menu-item" onclick="coPackageExport()">✍️ Contracting Officer Review Package</button>
+        <button class="dash-menu-item" onclick="exportPrep254()"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-clipboard"/></svg>DD-254 Preparer's Worksheet</button>
+        <button class="dash-menu-item" onclick="coPackageExport()"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-pen"/></svg>Contracting Officer Review Package</button>
       </div>
       <div class="dash-menu-section">
         <div class="dash-menu-hdr">Draft file</div>
-        <button class="dash-menu-item" onclick="saveWorkspace()">💾 Save Draft Workspace (.json)</button>
-        <button class="dash-menu-item" onclick="document.getElementById('loadJson').click()">📂 Load Draft…</button>
+        <button class="dash-menu-item" onclick="saveWorkspace()"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-save"/></svg>Save Draft Workspace (.json)</button>
+        <button class="dash-menu-item" onclick="document.getElementById('loadJson').click()"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-folder"/></svg>Load Draft…</button>
       </div>
       <div class="dash-menu-section">
         <div class="dash-menu-hdr">Other</div>
-        <button class="dash-menu-item" onclick="window.print()">🖨 Print</button>
+        <button class="dash-menu-item" onclick="window.print()"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-print"/></svg>Print</button>
       </div>
     </div>
   </div>
@@ -1075,14 +1343,18 @@ table.sum td:first-child{width:30%;color:var(--muted)}
 </div>
 
 <div class="layout">
-<nav class="stepnav" aria-label="Form sections"><div id="wpDots"></div></nav>
+<nav class="stepnav" aria-label="Form sections">
+<div class="wizard-progress" id="wizardProgress">
+    <div id="wizViewBtn" class="seg" role="group" aria-label="Form layout" title="Step through one section at a time, or show the whole form on one scrolling page"><button type="button" class="seg-b" data-v="step" aria-pressed="true" onclick="wizSetView('step')">Step by step</button><button type="button" class="seg-b" data-v="scroll" aria-pressed="false" onclick="wizSetView('scroll')">One page</button></div>
+    <div class="wp-meta"><b id="wpStepLbl">Step 1 of 8</b><span id="wpClearLbl" title="Sections with nothing outstanding"></span></div>
+    <div class="wp-bar"><div class="wp-fill" id="wpFill"></div></div>
+    <div class="wp-text vh" id="wpText" role="status">Step 1 of 8</div>
+</div>
+<div id="wpDots"></div>
+<div class="rail-tools"><button type="button" class="btn small" id="instAllBtn" aria-pressed="false" onclick="instToggleAll()">Show all instructions</button></div>
+</nav>
 <div class="form-col" role="main" id="mainFormContent">
 <div class="fw">
-<div class="wizard-progress" id="wizardProgress">
-    <div class="wp-text" id="wpText">Step 1 of 8</div>
-    <div class="wp-bar"><div class="wp-fill" id="wpFill"></div></div>
-    <button type="button" id="wizViewBtn" class="btn small" onclick="wizToggleView()" title="Switch between stepping through one section at a time and showing the whole form on one scrolling page">&#9637; Step by step</button>
-</div>
 
 <div class="wizard-step" id="step0">
 <section class="card dd-card" aria-labelledby="ddCardTitle">
@@ -1099,7 +1371,7 @@ table.sum td:first-child{width:30%;color:var(--muted)}
 </select>
 </div>
 <p class="small dd-card-note">This tool supports UNCLASSIFIED or CUI entries only. Never enter classified content or upload classified attachments. A classified DD Form 254 must be prepared on an approved system.</p>
-<p class="muted small dd-card-hint">Expand the <strong>▶ Instructions</strong> panels in each field for detailed conditional rules · The Cross-checks tab shows live validation</p>
+<p class="muted small dd-card-hint">Each field has an <strong>Instructions</strong> panel with its conditional rules; <strong>Show all instructions</strong> beside the section list opens every one. The Cross-checks tab shows live validation.</p>
 </section>
 <div class="sec">
 <div class="sec-row">
@@ -1237,7 +1509,7 @@ table.sum td:first-child{width:30%;color:var(--muted)}
 </div>
 </div>
 </div>
-<div class="alert alert-r u-mt6" id="a3cItem5">🔴 <strong>REQUIRED:</strong> 3c (Final) is selected — enter the original date in Item 3a and disposition guidance in Item 13. Complete <strong>Item 5</strong> for authorized retention; coordinate SAP continuation with the GCA and PSM/PSO.</div>
+<div class="alert alert-r u-mt6" id="a3cItem5"><strong>REQUIRED:</strong> 3c (Final) is selected — enter the original date in Item 3a and disposition guidance in Item 13. Complete <strong>Item 5</strong> for authorized retention; coordinate SAP continuation with the GCA and PSM/PSO.</div>
 </div>
 <div class="sec">
 <div class="sec-row">
@@ -1255,7 +1527,7 @@ table.sum td:first-child{width:30%;color:var(--muted)}
 <div class="crev" id="foRev">
 <label class="sub-lbl" for="i4prev">Preceding Contract Number <span class="req">*</span></label>
 <input type="text" id="i4prev" placeholder="Preceding contract number">
-<div class="alert alert-r show u-mt6" id="a4Item13">🔴 <strong>REQUIRED:</strong> Note in Item 13 which classified material is authorized to transfer to this follow-on contract.</div>
+<div class="alert alert-r show u-mt6" id="a4Item13"><strong>REQUIRED:</strong> Note in Item 13 which classified material is authorized to transfer to this follow-on contract.</div>
 </div>
 </div>
 <div class="sc">
@@ -1277,7 +1549,7 @@ table.sum td:first-child{width:30%;color:var(--muted)}
 <input id="i5_reqdate" type="text" class="df" placeholder="YYYYMMDD">
 <label class="sub-lbl u-mt6" for="i5ret">GCA-Authorized Retention Period <span class="req">*</span></label>
 <input type="text" id="i5ret" placeholder="e.g., Through 31 December 2027">
-<div class="alert alert-r show u-mt6" id="a5Item13">🔴 <strong>REQUIRED:</strong> Item 13 must contain <strong>final disposition instructions</strong> for all classified material.</div>
+<div class="alert alert-r show u-mt6" id="a5Item13"><strong>REQUIRED:</strong> Item 13 must contain <strong>final disposition instructions</strong> for all classified material.</div>
 </div>
 </div>
 </div>
@@ -1296,11 +1568,11 @@ table.sum td:first-child{width:30%;color:var(--muted)}
 <div class="sec-row">
 <div class="sc sc2">
 <label class="sub-lbl" for="i6a"><span class="sub-ltr">6a</span> Name, Address, ZIP Code <span class="req">*</span></label>
-<input type="search" id="facTplSel" list="facTplList" placeholder="🔎 Filter facility templates by CAGE code…" onchange="applyFacTplFromSearch(this)" class="u-mb4 u-fs115 u-bg-info"><datalist id="facTplList"></datalist>
+<input type="search" id="facTplSel" list="facTplList" placeholder="Filter facility templates by CAGE code…" onchange="applyFacTplFromSearch(this)" class="u-mb4 u-fs115 u-bg-info"><datalist id="facTplList"></datalist>
 <textarea id="i6a" placeholder="Contractor legal name&#10;Street address&#10;City, State  ZIP+4"></textarea>
 </div>
 <div class="sc">
-<label class="sub-lbl" for="i6b"><span class="sub-ltr">6b</span> CAGE Code <span class="req">*</span> <a href="https://cage.dla.mil" target="_blank" rel="noopener" class="u-fs11 u-n u-muted u-nodeco u-bd u-py2 u-px6 u-r u-ml4">🔍 Look up CAGE</a> <a href="#" onclick="samLookup('i6b');return false;" class="u-fs11 u-n u-muted u-nodeco u-bd u-py2 u-px6 u-r u-ml2">🏛 SAM.gov</a></label>
+<label class="sub-lbl" for="i6b"><span class="sub-ltr">6b</span> CAGE Code <span class="req">*</span> <a href="https://cage.dla.mil" target="_blank" rel="noopener" class="u-fs11 u-n u-muted u-nodeco u-bd u-py2 u-px6 u-r u-ml4">Look up CAGE</a> <a href="#" onclick="samLookup('i6b');return false;" class="u-fs11 u-n u-muted u-nodeco u-bd u-py2 u-px6 u-r u-ml2">SAM.gov</a></label>
 <input class="cage-up" type="text" id="i6b" placeholder="5-char CAGE" maxlength="5">
 <div class="hint">Verify at <a href="https://cage.dla.mil" target="_blank" rel="noopener" class="u-muted">cage.dla.mil</a> — CAGE ≠ cleared facility</div>
 <label class="sub-lbl u-mt6" for="i6c"><span class="sub-ltr">6c</span> Cognizant Security Office (CSO) <span class="req">*</span></label>
@@ -1317,7 +1589,7 @@ table.sum td:first-child{width:30%;color:var(--muted)}
 <div class="rule-r">Item 7 names the one subcontractor this DD Form 254 is issued to by the prime. Every other subcontractor gets a <strong>separate DD Form 254</strong> from the prime.</div>
 <div class="rule-r">Each tier in a subcontract chain requires its own DD Form 254 (prime→sub1, sub1→sub2, etc.).</div>
 <div class="rule-n">Do NOT use DD Form 254 for foreign contractors/NATO activities — use a Security Aspects Letter.</div>
-<p>If subcontractor has an authorized PO Box for classified mailing, note that in Item 13 (not in 7a).</p><div class="u-bg-info u-bd u-r u-py6 u-px8 u-mt6 u-fs11"><strong class="u-info">⚖️ Subcontract Clause Review (Prime → Sub):</strong><br><span class="u-info u-lh16">For a subcontract involving classified access, <a class="clause-tag far" href="https://www.acquisition.gov/far/52.204-2" target="_blank" rel="noopener">FAR 52.204-2</a> requires terms that conform substantially to the clause. When subcontract performance involves covered defense information or operationally critical support, <a class="clause-tag dfars" href="https://www.acquisition.gov/dfars/252.204-7012" target="_blank" rel="noopener">DFARS 252.204-7012</a> flows down without alteration except to identify the parties.<br><span class="u-i u-muted">Confirm applicability in the subcontract instrument. DD Form 254 selections convey classification guidance; they do not independently prescribe the complete clause set.</span></span></div>
+<p>If subcontractor has an authorized PO Box for classified mailing, note that in Item 13 (not in 7a).</p><div class="u-bg-info u-bd u-r u-py6 u-px8 u-mt6 u-fs11"><strong class="u-info">Subcontract Clause Review (Prime → Sub):</strong><br><span class="u-info u-lh16">For a subcontract involving classified access, <a class="clause-tag far" href="https://www.acquisition.gov/far/52.204-2" target="_blank" rel="noopener">FAR 52.204-2</a> requires terms that conform substantially to the clause. When subcontract performance involves covered defense information or operationally critical support, <a class="clause-tag dfars" href="https://www.acquisition.gov/dfars/252.204-7012" target="_blank" rel="noopener">DFARS 252.204-7012</a> flows down without alteration except to identify the parties.<br><span class="u-i u-muted">Confirm applicability in the subcontract instrument. DD Form 254 selections convey classification guidance; they do not independently prescribe the complete clause set.</span></span></div>
 </details>
 <div class="u-bg-err u-bd u-r u-py8 u-px12 u-mb8 u-fs115 u-err">
 <strong>🔴 ONE SUBCONTRACTOR PER DD FORM 254.</strong> Each subcontractor requires its own separate DD Form 254 issued directly from the prime contractor to that subcontractor. This form covers the one subcontractor identified below. To add a second subcontractor, prepare a separate DD Form 254.
@@ -1326,18 +1598,18 @@ table.sum td:first-child{width:30%;color:var(--muted)}
 <div class="sec-row">
 <div class="sc sc2">
 <label class="sub-lbl" for="i7a"><span class="sub-ltr">7a</span> Subcontractor Name, Address, ZIP</label>
-<input type="search" list="perfTplList" placeholder="🔎 Filter by CAGE code… (pick to fill 7a/7b/7c)" onchange="applyPerfTplFromSearch(this,'sub')" class="u-mb4 u-fs115 u-bg-info">
+<input type="search" list="perfTplList" placeholder="Filter by CAGE code… (pick to fill 7a/7b/7c)" onchange="applyPerfTplFromSearch(this,'sub')" class="u-mb4 u-fs115 u-bg-info">
 <datalist id="perfTplList"></datalist>
-<textarea id="i7a" placeholder="Subcontractor legal name&#10;Street address&#10;City, State  ZIP" style="min-height:45px;"></textarea><div class="alert alert-r alert-tpl" id="a7Tpl">🔴 <strong>CONFIRM:</strong> Pulled from a saved template. Verify the address, CAGE and FSO name / e-mail against NISS before issuing — staff and addresses change.</div>
+<textarea id="i7a" placeholder="Subcontractor legal name&#10;Street address&#10;City, State  ZIP" style="min-height:45px;"></textarea><div class="alert alert-r alert-tpl" id="a7Tpl"><strong>CONFIRM:</strong> Pulled from a saved template. Verify the address, CAGE and FSO name / e-mail against NISS before issuing — staff and addresses change.</div>
 </div>
 <div class="sc">
-<label class="sub-lbl" for="i7b"><span class="sub-ltr">7b</span> CAGE Code <a href="https://cage.dla.mil" target="_blank" rel="noopener" class="u-fs11 u-n u-muted u-nodeco u-bd u-py2 u-px6 u-r u-ml4">🔍 Look up CAGE</a> <a href="#" onclick="samLookup('i7b');return false;" class="u-fs11 u-n u-muted u-nodeco u-bd u-py2 u-px6 u-r u-ml2">🏛 SAM.gov</a></label>
+<label class="sub-lbl" for="i7b"><span class="sub-ltr">7b</span> CAGE Code <a href="https://cage.dla.mil" target="_blank" rel="noopener" class="u-fs11 u-n u-muted u-nodeco u-bd u-py2 u-px6 u-r u-ml4">Look up CAGE</a> <a href="#" onclick="samLookup('i7b');return false;" class="u-fs11 u-n u-muted u-nodeco u-bd u-py2 u-px6 u-r u-ml2">SAM.gov</a></label>
 <input class="cage-up" type="text" id="i7b" placeholder="CAGE" maxlength="5">
 <div class="hint">Verify at <a href="https://cage.dla.mil" target="_blank" rel="noopener" class="u-muted">cage.dla.mil</a> — CAGE ≠ cleared facility</div>
 <label class="sub-lbl u-mt6" for="i7c"><span class="sub-ltr">7c</span> CSO</label>
 <select class="cso-tpl-sel u-mb4 u-fs115 u-bg-info" onchange="applyCsoTpl(this,'i7c',false)"><option value="">— apply CSO template… —</option></select>
 <textarea id="i7c" placeholder="DCSA [Field Office Name]&#10;Address, ZIP&#10;Phone: (xxx) xxx-xxxx&#10;E-mail: name@dcsa.mil" style="min-height:52px;"></textarea>
-<div class="sub-lbl u-mt8"><span class="sub-ltr">FSO</span> Subcontractor FSO e-mail <span class="req">*</span></div><input type="text" id="i7fsoEmail" placeholder="fso@subcontractor.com" oninput="if(typeof run==='function')run()"><div class="hint">Workflow only &#8212; never printed on the DD Form 254. Feeds the FSO send list and the distribution record.</div><div class="sub-lbl u-mt8"><span class="sub-ltr">CMA</span> Classified mailing address <span class="u-n u-muted">(optional)</span></div><textarea id="i7cma" placeholder="PO Box 0000&#10;Anytown, ST 00000" style="min-height:44px;" oninput="cmaSync()"></textarea><div class="hint">Optional. Only if the contractor holds a separate classified mailing address. Appears at the bottom of Item 13.</div><div class="alert alert-r" id="a7email">🔴 <strong>REQUIRED:</strong> A subcontractor is identified, so the subcontractor FSO e-mail must be recorded — the DD Form 254 has to reach them.</div><button type="button" class="pbtn btn small u-mt4" onclick="saveBlock7ToTpl(this)">💾 Save this sub-contractor to Performance/Sub templates</button>
+<div class="sub-lbl u-mt8"><span class="sub-ltr">FSO</span> Subcontractor FSO e-mail <span class="req">*</span></div><input type="text" id="i7fsoEmail" placeholder="fso@subcontractor.com" oninput="if(typeof run==='function')run()"><div class="hint">Workflow only &#8212; never printed on the DD Form 254. Feeds the FSO send list and the distribution record.</div><div class="sub-lbl u-mt8"><span class="sub-ltr">CMA</span> Classified mailing address <span class="u-n u-muted">(optional)</span></div><textarea id="i7cma" placeholder="PO Box 0000&#10;Anytown, ST 00000" style="min-height:44px;" oninput="cmaSync()"></textarea><div class="hint">Optional. Only if the contractor holds a separate classified mailing address. Appears at the bottom of Item 13.</div><div class="alert alert-r" id="a7email"><strong>REQUIRED:</strong> A subcontractor is identified, so the subcontractor FSO e-mail must be recorded — the DD Form 254 has to reach them.</div><button type="button" class="pbtn btn small u-mt4" onclick="saveBlock7ToTpl(this)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-save"/></svg>Save this sub-contractor to Performance/Sub templates</button>
 </div>
 </div>
 <div class="alert alert-i show u-mt6">ℹ️ Item 7 is the subcontractor this DD Form 254 is issued to. A second subcontractor needs its own DD Form 254 from the prime.</div>
@@ -1355,7 +1627,7 @@ table.sum td:first-child{width:30%;color:var(--muted)}
 <p><strong>8c CSO:</strong> Enter "Same as Item 6a" if performance is at 6a's location. Otherwise enter the appropriate DCSA field office.</p>
 <div class="rule-r">If inspections will be conducted by someone other than the DCSA CSO → complete Item 15.</div>
 </details>
-<div class="alert alert-r u-mb8" id="a8aReq">🔴 <strong>REQUIRED (Item 11a):</strong> Identify the actual location(s) where contractor will access classified information.</div>
+<div class="alert alert-r u-mb8" id="a8aReq"><strong>REQUIRED (Item 11a):</strong> Identify the actual location(s) where contractor will access classified information.</div>
 <div id="perfBlocks"></div>
 <div class="u-mt8 u-flex u-g8 u-ac">
 <button onclick="addPerf()" class="btn small">+ Add Performance Location</button>
@@ -1530,9 +1802,9 @@ GCA and GAM written permission required before SAP information is used. An estab
 </div></div>
 </div>
 </div></div>
-<div class="alert alert-r" id="a10cForces10b">🔴 <strong>AUTO-REQUIRED:</strong> 10c (CNWDI) forces 10b (Restricted Data) — both are now marked.</div>
-<div class="alert alert-r" id="a10fItem14">🔴 <strong>REQUIRED (10f SAP):</strong> Item 14 must be YES and Item 15 must be completed with the inspecting SAP security office.</div>
-<div class="alert alert-r" id="a10e1Item15">🔴 <strong>REQUIRED (10e1 SCI):</strong> Item 15 must identify the Senior Intelligence Officer with exclusive security responsibility for SCI material.</div>
+<div class="alert alert-r" id="a10cForces10b"><strong>AUTO-REQUIRED:</strong> 10c (CNWDI) forces 10b (Restricted Data) — both are now marked.</div>
+<div class="alert alert-r" id="a10fItem14"><strong>REQUIRED (10f SAP):</strong> Item 14 must be YES and Item 15 must be completed with the inspecting SAP security office.</div>
+<div class="alert alert-r" id="a10e1Item15"><strong>REQUIRED (10e1 SCI):</strong> Item 15 must identify the Senior Intelligence Officer with exclusive security responsibility for SCI material.</div>
 <details id="accessAdvisorBox" open class="u-mt10 u-bd2 u-bc-info u-r u-bg-info u-ovhid">
 <summary class="u-ptr u-py10 u-px12 u-bg-info u-info u-fs125 u-b">
 Access Eligibility Advisor <span class="u-ib u-ml6 u-py2 u-px6 u-pill u-fill-info u-fs11 u-vm">ADVISORY — NONBLOCKING</span>
@@ -1770,19 +2042,19 @@ This advisor compares Items 1a, 1b, 10, and 11 with a verification snapshot. Its
 </div></div>
 </div>
 </div></div>
-<div class="alert alert-r" id="a11a_conflict">🔴 <strong>PROHIBITED COMBINATION — 11a:</strong> "Access Elsewhere ONLY" cannot be combined with <span id="a11a_list"></span>. Deselect conflicting items or remove 11a.</div>
-<div class="alert alert-r" id="a11b_conflict">🔴 <strong>PROHIBITED COMBINATION — 11b:</strong> "Receive/Store ONLY" cannot be combined with <span id="a11b_list"></span>. Deselect conflicting items or remove 11b.</div>
-<div class="alert alert-r" id="a11c_conflict">🔴 <strong>PROHIBITED COMBINATION — 11c:</strong> Cannot be combined with 11a or 11b.</div>
-<div class="alert alert-r" id="a11d_conflict">🔴 <strong>PROHIBITED COMBINATION — 11d:</strong> Cannot be combined with 11a or 11b.</div>
-<div class="alert alert-w" id="a11e_c">🟡 <strong>RECOMMENDATION:</strong> 11e (services only) and 11c are both checked. Instructions recommend using <strong>11m (Other)</strong> instead of 11e when contractor also generates classified. If you keep both, you MUST explain in Item 13.</div>
-<div class="alert alert-w" id="a11e_d">🟡 <strong>RECOMMENDATION:</strong> 11e (services only) and 11d are both checked. Instructions recommend using <strong>11m (Other)</strong> instead of 11e when contractor also handles classified hardware. If you keep both, you MUST explain in Item 13.</div>
-<div class="alert alert-w" id="a11e_b">🟡 <strong>RECOMMENDATION:</strong> 11e (services) and 11b are both checked. Instructions recommend NOT combining these. If both are necessary, you MUST explain in Item 13.</div>
-<div class="alert alert-r" id="a11h_10a">🔴 <strong>REQUIRED (11h):</strong> 11h (COMSEC Account) requires Item 10a (COMSEC) to also be checked.</div>
-<div class="alert alert-r" id="a11i_14">🔴 <strong>REQUIRED (11i TEMPEST):</strong> Item 14 must be YES.</div>
-<div class="alert alert-r" id="a11j_14">🔴 <strong>REQUIRED (11j OPSEC):</strong> Item 14 must be YES.</div>
-<div class="alert alert-w" id="a11f_13">🟡 <strong>REQUIRED (11f Overseas):</strong> Item 13 must identify the U.S. activity, city, and country of overseas performance. Item 18d distribution must be checked.</div>
-<div class="alert alert-r" id="a10f11f" style="display:none;">🔴 <strong>SAP + OVERSEAS PERFORMANCE:</strong> Transmission of SAP information outside a SAPF must use PSM/PSO-approved SAP channels only — standard diplomatic pouch and courier arrangements are insufficient without PSM/PSO coordination. Document approved transmission methods in Item 13 and ensure the SAP addendum identifies all overseas program identifiers (PIDs).</div>
-<div class="alert alert-w" id="a11l_check">🟡 <strong>Check 11l validity:</strong> 11l should only be checked when Item 10j is also checked AND one of 11a/b/c/d establishes classified access.</div>
+<div class="alert alert-r" id="a11a_conflict"><strong>PROHIBITED COMBINATION — 11a:</strong> "Access Elsewhere ONLY" cannot be combined with <span id="a11a_list"></span>. Deselect conflicting items or remove 11a.</div>
+<div class="alert alert-r" id="a11b_conflict"><strong>PROHIBITED COMBINATION — 11b:</strong> "Receive/Store ONLY" cannot be combined with <span id="a11b_list"></span>. Deselect conflicting items or remove 11b.</div>
+<div class="alert alert-r" id="a11c_conflict"><strong>PROHIBITED COMBINATION — 11c:</strong> Cannot be combined with 11a or 11b.</div>
+<div class="alert alert-r" id="a11d_conflict"><strong>PROHIBITED COMBINATION — 11d:</strong> Cannot be combined with 11a or 11b.</div>
+<div class="alert alert-w" id="a11e_c"><strong>RECOMMENDATION:</strong> 11e (services only) and 11c are both checked. Instructions recommend using <strong>11m (Other)</strong> instead of 11e when contractor also generates classified. If you keep both, you MUST explain in Item 13.</div>
+<div class="alert alert-w" id="a11e_d"><strong>RECOMMENDATION:</strong> 11e (services only) and 11d are both checked. Instructions recommend using <strong>11m (Other)</strong> instead of 11e when contractor also handles classified hardware. If you keep both, you MUST explain in Item 13.</div>
+<div class="alert alert-w" id="a11e_b"><strong>RECOMMENDATION:</strong> 11e (services) and 11b are both checked. Instructions recommend NOT combining these. If both are necessary, you MUST explain in Item 13.</div>
+<div class="alert alert-r" id="a11h_10a"><strong>REQUIRED (11h):</strong> 11h (COMSEC Account) requires Item 10a (COMSEC) to also be checked.</div>
+<div class="alert alert-r" id="a11i_14"><strong>REQUIRED (11i TEMPEST):</strong> Item 14 must be YES.</div>
+<div class="alert alert-r" id="a11j_14"><strong>REQUIRED (11j OPSEC):</strong> Item 14 must be YES.</div>
+<div class="alert alert-w" id="a11f_13"><strong>REQUIRED (11f Overseas):</strong> Item 13 must identify the U.S. activity, city, and country of overseas performance. Item 18d distribution must be checked.</div>
+<div class="alert alert-r" id="a10f11f" style="display:none;"><strong>SAP + OVERSEAS PERFORMANCE:</strong> Transmission of SAP information outside a SAPF must use PSM/PSO-approved SAP channels only — standard diplomatic pouch and courier arrangements are insufficient without PSM/PSO coordination. Document approved transmission methods in Item 13 and ensure the SAP addendum identifies all overseas program identifiers (PIDs).</div>
+<div class="alert alert-w" id="a11l_check"><strong>Check 11l validity:</strong> 11l should only be checked when Item 10j is also checked AND one of 11a/b/c/d establishes classified access.</div>
 <details id="item11AdvisorBox" open class="u-mt10 u-bd2 u-r u-bg-info u-ovhid">
 <summary class="u-ptr u-py10 u-px12 u-bg-info u-ink u-fs125 u-b">
 Item 11 Performance Advisor <span class="u-ib u-ml6 u-py2 u-px6 u-pill u-fill-muted u-fs11 u-vm">ADVISORY — NONBLOCKING</span>
@@ -1810,7 +2082,7 @@ Item 11 Performance Advisor <span class="u-ib u-ml6 u-py2 u-px6 u-pill u-fill-mu
 </details>
 </div>
 </div><!-- /step4 --><div class="wizard-step" id="step5"><div class="sec">
-<div id="markedSummary" class="u-bg-info u-bd u-r u-py10 u-px12 u-mb12"><div class="u-b u-fs125 u-info u-mb4">✔ Boxes marked in Item 10 (Access) &amp; Item 11 (Performance)</div><div id="markedSummaryBody" class="u-fs12 u-ink u-lh"><em class="u-info">None marked yet in Items 10 or 11.</em></div></div>
+<div id="markedSummary" class="u-bg-info u-bd u-r u-py10 u-px12 u-mb12"><div class="u-b u-fs125 u-info u-mb4">Boxes marked in Item 10 (Access) &amp; Item 11 (Performance)</div><div id="markedSummaryBody" class="u-fs12 u-ink u-lh"><em class="u-info">None marked yet in Items 10 or 11.</em></div></div>
 <div class="ilabel"><span class="inum">12</span><span class="ititle">Public Release Authority <span class="req">*</span> <span class="u-muted u-n">(Q1 required · Q2 optional)</span></span></div>
 <details class="inst-box">
 <summary>Instructions for Item 12</summary>
@@ -1819,7 +2091,8 @@ Item 11 Performance Advisor <span class="u-ib u-ml6 u-py2 u-px6 u-pill u-fill-mu
 <div class="rule-r">No information (classified or unclassified) may be released publicly without GCA approval, except as authorized by NISPOM.</div>
 <div class="rule-r">Subcontractors must route public release requests through the prime contractor. Prime is responsible for submitting to the GCA public release authority.</div><p class="u-mt6"><strong>Clause review:</strong> <a class="clause-tag dfars" href="https://www.acquisition.gov/dfars/252.204-7000" target="_blank" rel="noopener">DFARS 252.204-7000</a> Disclosure of Information is prescribed when the contractor will access or generate unclassified information that may be sensitive and inappropriate for public release. Item 12 alone does not decide applicability.</p>
 </details>
-<div class="u-mt2 u-mb4 u-mx0 u-fs12 u-ink"><strong>Q1 · Release routing (mark one — required on the form):</strong><br><label class="u-mr20"><input type="radio" name="i12route" value="dir" onchange="run()"> DIRECT — contractor submits public release requests directly to the authority</label><label><input type="radio" name="i12route" value="thru" onchange="run()"> THROUGH — requests are routed through the office specified below</label></div>
+<div class="sub-lbl u-mt8" id="i12routeLbl">Q1 · Release routing (mark one — required on the form):</div>
+<div class="yn yn-stack"><label><input type="radio" name="i12route" value="dir" onchange="run()"> <span><strong>DIRECT</strong> — contractor submits public release requests directly to the authority</span></label><label><input type="radio" name="i12route" value="thru" onchange="run()"> <span><strong>THROUGH</strong> — requests are routed through the office specified below</span></label></div>
 <textarea id="i12specify" placeholder="If THROUGH — specify the office/routing here. Prints on the form inside the DIRECT/THROUGH box (left side)." style="min-height:42px;"></textarea>
 <label class="sub-lbl u-mt8" style="display:block;">Q2 · Public Release Authority <span class="u-n u-muted">(optional)</span></label>
 <textarea id="i12" placeholder="Identify the office and procedures for public release requests. Include: Office name, address, phone number, and email address of the Government authority responsible for public release approval. Prints on the form under Public Release Authority (right side)." style="min-height:55px;"></textarea>
@@ -1865,14 +2138,14 @@ function i13PastePlain(e){
 /* The single version of record. Section banners used to carry the release they
    were written in, which read like competing version declarations; they were
    only ever history and have been removed. */
-const TOOL_VERSION='2.183';
+const TOOL_VERSION='2.184';
 /* The release name had a second, hand-typed copy in the header markup and it
    drifted: v1.14.0 shipped announcing itself as v1.12.0 on the one line a
    reviewer compares against the download. The header now renders from this
    constant, and make_build_facts.py refuses a build whose title, filename or any
    literal release string disagrees with it. The OMB expiry belongs to the
    form's information collection, so it sits beside the OMB number instead. */
-const RELEASE_VERSION='3.0.2';
+const RELEASE_VERSION='3.1.0';
 function releaseLabel(){ return 'DD254 Interactive v'+RELEASE_VERSION; }
 document.getElementById('toolVer').textContent='Tool v'+TOOL_VERSION;
 document.getElementById('releaseVer').textContent=releaseLabel();
@@ -1909,7 +2182,7 @@ function sanitizePdfText(t){return String(t==null?'':t).replace(/[\u2018\u2019\u
 <label><input type="radio" name="i14" value="no" id="i14no" checked onchange="toggleRev('i14Rev',false);run()"> No</label>
 <label><input type="radio" name="i14" value="yes" id="i14yes" onchange="toggleRev('i14Rev',true);run()"> Yes</label>
 </div>
-<div class="alert alert-r" id="a14Req">🔴 <strong>REQUIRED:</strong> One or more selections (10f SAP / 11i TEMPEST / 11j OPSEC) require Item 14 = YES.</div>
+<div class="alert alert-r" id="a14Req"><strong>REQUIRED:</strong> One or more selections (10f SAP / 11i TEMPEST / 11j OPSEC) require Item 14 = YES.</div>
 <div class="crev" id="i14Rev">
 <textarea id="i14text" placeholder="Identify pertinent contractual clauses or describe additional security requirements beyond NISPOM baseline (SAP program security requirements, TEMPEST specifications, OPSEC plan references, etc.)" style="min-height:70px;"></textarea>
 <div class="hint">A copy of these requirements must be provided to the CSO.</div>
@@ -1932,7 +2205,7 @@ function sanitizePdfText(t){return String(t==null?'':t).replace(/[\u2018\u2019\u
 <label><input type="radio" name="i15" value="no" id="i15no" checked onchange="toggleRev('i15Rev',false);run()"> No — DCSA CSO retains all inspection responsibility</label>
 <label><input type="radio" name="i15" value="yes" id="i15yes" onchange="toggleRev('i15Rev',true);run()"> Yes — Other agency responsible for some/all inspections</label>
 </div>
-<div class="alert alert-r" id="a15Req">🔴 <strong>REQUIRED:</strong> One or more selections (10e1 SCI / 10f SAP) require Item 15 to be completed.</div>
+<div class="alert alert-r" id="a15Req"><strong>REQUIRED:</strong> One or more selections (10e1 SCI / 10f SAP) require Item 15 to be completed.</div>
 <div class="crev" id="i15Rev">
 <textarea id="i15text" placeholder="Explain which contract elements are outside DCSA CSO inspection responsibility and identify the government activity responsible for those inspections.&#10;&#10;For SCI: '[Agency] Senior Intelligence Officer has exclusive security responsibility for SCI classified material released or developed under this contract and held within the contractor's SCIF.'&#10;&#10;For SAP carve-out: Identify the SAP CSO." style="min-height:80px;"></textarea>
 <div class="hint">Always provide a copy of this DD Form 254 to the DCSA CSO even when YES is checked here.</div>
@@ -2036,8 +2309,8 @@ function sanitizePdfText(t){return String(t==null?'':t).replace(/[\u2018\u2019\u
 <div id="distSmList" class="u-fs12 u-lh16 u-my6 u-mx0"></div>
 <div class="hint">Choose from Security Manager templates. The manager assigned to the DD-254 language template is included automatically.</div>
 </div>
-<div class="u-bt-dash u-mt12 u-pt8"><button type="button" class="pbtn btn small" id="ctSaveFormBtn" onclick="ctSaveFormTemplate(this)">💾 Save this language template</button><span id="ctSaveFormState" role="status" class="u-fs12 u-mt6" style="display:block;"></span><div class="hint">Name and save the current template language to DD-254 Template Language without leaving this workflow.</div></div>
-<div class="alert alert-w" id="a18d">🟡 <strong>REQUIRED (11f Overseas):</strong> Item 18d (U.S. Activity Responsible for Overseas Security Administration) should be checked.</div>
+<div class="u-bt-dash u-mt12 u-pt8"><button type="button" class="pbtn btn small" id="ctSaveFormBtn" onclick="ctSaveFormTemplate(this)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-save"/></svg>Save this language template</button><span id="ctSaveFormState" role="status" class="u-fs12 u-mt6" style="display:block;"></span><div class="hint">Name and save the current template language to DD-254 Template Language without leaving this workflow.</div></div>
+<div class="alert alert-w" id="a18d"><strong>REQUIRED (11f Overseas):</strong> Item 18d (U.S. Activity Responsible for Overseas Security Administration) should be checked.</div>
 <div class="alert alert-r" id="a18bReq" style="display:none;">⚠️ <strong>REQUIRED (Subcontract):</strong> Item 18b (Subcontractor FSO) must be checked — distribution to the subcontractor FSO is required when this is a subcontract DD Form 254.</div>
 </div>
 
@@ -2047,19 +2320,23 @@ function sanitizePdfText(t){return String(t==null?'':t).replace(/[\u2018\u2019\u
 <span>DD FORM 254, APR 2018 · Interactive Guided Edition · <a class="src-link" href="https://www.acquisition.gov/far/4.402" target="_blank" rel="noopener">FAR 4.402(d)(1)</a></span>
 <span><a class="src-link" href="https://www.ecfr.gov/current/title-32/part-117" target="_blank" rel="noopener">NISPOM: 32 CFR Part 117</a></span></div>
 </div><!-- /fw -->
+<div class="stepbar" id="stepBar"><button type="button" class="btn" id="btnPrev2" onclick="prevStep()"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chev-left"/></svg>Previous</button><span class="stepbar-mid" id="stepBarLbl"></span><button type="button" class="btn primary" id="btnNext2" onclick="nextStep()">Next</button></div>
 </div><!-- /form-col -->
+<div class="rp-scrim" onclick="rpDrawer(false)"></div>
 <div class="panel-col" role="complementary" aria-label="Cross-checks, language, guides and checklist">
+<div class="rp-drawer-head"><span>Checks, language and guides</span><button type="button" class="btn small" aria-label="Close panel" onclick="rpDrawer(false)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
 <button type="button" class="rpanel-toggle" aria-expanded="true" onclick="toggleRpanel(this)"><span>Cross-checks, language &amp; checklist</span><span class="rpanel-toggle-caret">▾</span></button>
 <div class="guide-search-wrap">
-  <input type="search" id="guideSearchBox" placeholder="🔎 Search field guidance…" aria-label="Search field guidance" autocomplete="off"
+  <input type="search" id="guideSearchBox" placeholder="Search field guidance…" aria-label="Search field guidance" autocomplete="off"
     oninput="guideSearch(this.value)" onkeydown="if(event.key==='Escape'){this.value='';guideSearch('');this.blur();}">
   <div id="guideSearchResults" class="guide-search-results" style="display:none;"></div>
 </div>
 <div class="rp-tabs" role="tablist" aria-label="Panel" onkeydown="rpTabKey(event)">
-  <button type="button" role="tab" id="rpTabChecks" aria-controls="rpanelValidation" aria-selected="true" onclick="rpTab(this)">Cross-checks</button>
+  <button type="button" role="tab" id="rpTabChecks" aria-controls="rpanelValidation" aria-selected="true" aria-describedby="rpCountDesc" onclick="rpTab(this)">Cross-checks</button>
   <button type="button" role="tab" id="rpTabLang" aria-controls="workflowLeftBanner" aria-selected="false" tabindex="-1" onclick="rpTab(this)">Language</button>
   <button type="button" role="tab" id="rpTabGuides" aria-controls="rpanelChecklist" aria-selected="false" tabindex="-1" onclick="rpTab(this)">Guides &amp; checklist</button>
 </div>
+<span id="rpCountDesc" class="vh"></span>
 <div class="rpanel" id="rpanelValidation" role="tabpanel" aria-labelledby="rpTabChecks">
 <div class="rp-hdr" role="heading" aria-level="2">Cross-checks</div>
 <div class="rp-section">
@@ -2144,6 +2421,22 @@ function sanitizePdfText(t){return String(t==null?'':t).replace(/[\u2018\u2019\u
 </div><!-- /panel-col -->
 </div><!-- /layout -->
 <script>
+/* One icon from the sprite at the top of the page, as markup. */
+function ic(n){ return '<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-'+n+'"/></svg>'; }
+/* The Cross-checks tab carries what is outstanding, so the number is in view
+   from the Language and Guides tabs too. Errors take the badge; with none, the
+   recommendations do. The count is an attribute so the tab's text stays its
+   name, and the sentence beside the tabs says it to a screen reader. */
+function rpCountsSync(){
+  const e=(window.DD254_ERRORS||[]).length, wn=(window.DD254_WARNS||[]).length;
+  ['rpTabChecks','rpDrawerBtn'].forEach(function(id){
+    const t=document.getElementById(id); if(!t) return;
+    if(e){ t.setAttribute('data-count',String(e)); t.setAttribute('data-tone','err'); }
+    else if(wn){ t.setAttribute('data-count',String(wn)); t.setAttribute('data-tone','warn'); }
+    else{ t.removeAttribute('data-count'); t.removeAttribute('data-tone'); }
+  });
+  const d=document.getElementById('rpCountDesc'); if(d) d.textContent=e+' outstanding, '+wn+(wn===1?' recommendation':' recommendations');
+}
 /* The right panel's three panes are tabs (owner, December 2026). The choice
    is not stored: every page load opens on Cross-checks, so no choice made
    once can keep the Language tab out of sight from then on. */
@@ -2164,7 +2457,19 @@ function rpTabKey(ev){
   ev.preventDefault(); rpTab(tabs[j]); tabs[j].focus();
 }
 function toggleRpanel(btn){ var pc=document.querySelector('.panel-col'); if(!pc) return; var c=pc.classList.toggle('collapsed'); if(btn){ btn.setAttribute('aria-expanded',String(!c)); var car=btn.querySelector('.rpanel-toggle-caret'); if(car) car.textContent=c?'\u25B8':'\u25BE'; } }
-(function(){ try{ if(window.matchMedia&&window.matchMedia('(max-width:1180px)').matches){ var pc=document.querySelector('.panel-col'); if(pc){ pc.classList.add('collapsed'); var b=pc.querySelector('.rpanel-toggle'); if(b){ b.setAttribute('aria-expanded','false'); var car=b.querySelector('.rpanel-toggle-caret'); if(car) car.textContent='\u25B8'; } } } }catch(e){} })();
+/* Below the one-column width the panel is a drawer (sheet: "narrow-width
+   drawer"). It opens from the form bar's Checks button, which carries the
+   same count as the Cross-checks tab; Escape, the close button or a click
+   outside put it away and return focus to the button. */
+function rpDrawer(open){
+  const on=(open===undefined)?!document.body.classList.contains('rp-open'):!!open;
+  const was=document.body.classList.contains('rp-open');
+  document.body.classList.toggle('rp-open',on);
+  const b=document.getElementById('rpDrawerBtn'); if(b) b.setAttribute('aria-expanded',String(on));
+  if(on){ const t=document.querySelector('.rp-tabs [aria-selected="true"]'); if(t) t.focus(); }
+  else if(was&&b&&b.offsetWidth) b.focus();
+}
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&document.body.classList.contains('rp-open')) rpDrawer(false); });
 </script>
 <script>
 // ── STATE ──────────────────────────────────────────────────────
@@ -2399,7 +2704,7 @@ d.innerHTML =
 "<div class=\"hint\">&#9888;&#65039; Listing a location here limits ALL classified performance to the locations identified in Item 8.</div>" +
 "</div>" +
 "<div class=\"sc\">" +
-"<div class=\"sub-lbl\"><span class=\"sub-ltr\">8b</span> CAGE Code <a href=\"https://cage.dla.mil\" target=\"_blank\" rel=\"noopener\" class=\"u-fs11 u-n u-muted u-nodeco u-bd u-py2 u-px6 u-r u-ml4\">🔍 Look up CAGE</a></div>" +
+"<div class=\"sub-lbl\"><span class=\"sub-ltr\">8b</span> CAGE Code <a href=\"https://cage.dla.mil\" target=\"_blank\" rel=\"noopener\" class=\"u-fs11 u-n u-muted u-nodeco u-bd u-py2 u-px6 u-r u-ml4\">Look up CAGE</a></div>" +
 "<input type=\"text\" class=\"cage-8b cage-up\" placeholder=\"CAGE (if applicable)\" maxlength=\"5\">" +
 "<div class=\"hint u-mb6\">Only required if location is another prime contractor or subcontractor &#8212; leave blank for government facilities.</div>" +
 "<div class=\"sub-lbl\"><span class=\"sub-ltr\">8c</span> CSO Name, Address, Phone</div>" +
@@ -2914,8 +3219,8 @@ function buildItem3Panel(){
 const p = ck('item3Panel');
 if(!S.spec){ p.innerHTML='<div class="check-item"><span class="ci-icon ci-pending">—</span><span class="ci-text">Select 3a, 3b, or 3c above to see applicable rules</span></div>'; return; }
 // Helper renderers
-const req  = txt => `<div class="check-item"><span class="ci-icon ci-error">R</span><span class="ci-text"><strong>Required:</strong> ${txt}</span></div>`;
-const nope = txt => `<div class="check-item"><span class="ci-icon ci-error">✕</span><span class="ci-text"><strong>Do not:</strong> ${txt}</span></div>`;
+const req  = txt => `<div class="check-item"><span class="ci-icon ci-rule">R</span><span class="ci-text"><strong>Required:</strong> ${txt}</span></div>`;
+const nope = txt => `<div class="check-item"><span class="ci-icon ci-rule">✕</span><span class="ci-text"><strong>Do not:</strong> ${txt}</span></div>`;
 const warn = txt => `<div class="check-item"><span class="ci-icon ci-warn">!</span><span class="ci-text warn"><strong>Reminder:</strong> ${txt}</span></div>`;
 const info = txt => `<div class="check-item"><span class="ci-icon ci-info">i</span><span class="ci-text">${txt}</span></div>`;
 // Detect follow-on and final selections for cross-checks
@@ -2962,8 +3267,19 @@ html += info('The GCA may also grant extended retention via a separate formal wr
 html += info('The conditional two-year provision concerns copies. Government-provided and deliverable information must be returned; SAP retention requires specific written authorization.');
 html += warn('Confirm Item 13 includes specific disposition instructions: what material, retention period, and how it will be destroyed or returned at expiration.');
 }
+/* The rules are open while Item 3 is being filled in (the first section, or
+   the one-page view) and folded after that: the pill above them still says
+   which selection applies. A click on the summary is the preparer's own
+   choice and holds until they change section. */
+const _n=(html.match(/class="check-item"/g)||[]).length, _cut=html.indexOf('<div class="check-item">');
+if(_n>2&&_cut>-1){
+  const _auto=(typeof WIZ_STEP==='undefined')||WIZ_STEP===0||WIZ_VIEW==='scroll';
+  const _open=(I3_OPEN===null)?_auto:I3_OPEN;
+  html=html.slice(0,_cut)+'<details class="i3-notes"'+(_open?' open':'')+'><summary onclick="I3_OPEN=!this.parentNode.open">'+_n+' rules for this selection</summary>'+html.slice(_cut)+'</details>';
+}
 p.innerHTML = html;
 }
+var I3_OPEN=null;
 // ── RIGHT PANEL ───────────────────────────────────────────────
 /* ── ITEM 13 <-> ITEMS 10/11 CROSS-CHECK ───────────────────────
    Runs in BOTH directions:
@@ -3516,6 +3832,7 @@ if(typeof lbRender==='function') lbRender();
 if(typeof scgRenderPanel==='function') scgRenderPanel();
 if(typeof renderWpDots==='function') renderWpDots();
 window.DD254_WARNS=warns.slice();
+if(typeof rpCountsSync==='function') rpCountsSync();
 const ep=ck('errorsPanel');
 validationFindingsRender(ep,errors,'error','No errors detected',true);
 /* dismissRender encodes every stored value and emits only the fixed review
@@ -5982,7 +6299,7 @@ function audView(){
   }).join('');
   box.innerHTML='<div class="u-flex u-ac u-g10 u-mb10">'
     +'<h3 class="u-m0 u-fs14 u-ink">🧾 Audit Log ('+a.length+' events'+(a.length>500?', showing latest 500':'')+')</h3>'
-    +'<input type="search" id="audFilter" placeholder="🔎 Filter…" class="u-fs12 u-py4 u-px8" style="width:170px;">'
+    +'<input type="search" id="audFilter" placeholder="Filter…" class="u-fs12 u-py4 u-px8" style="width:170px;">'
     +'<span class="u-f1"></span>'
     +'<button class="dash-btn" onclick="audExport()">⬇ Export (.csv)</button>'
     +'<button class="dash-btn" id="audClose">✕ Close</button></div>'
@@ -7379,6 +7696,10 @@ function bkStatus(){
   const every=(typeof bkEveryGet==='function')?bkEveryGet():1;
   if(n>=every&&n>0){ el.innerHTML='⚠ <b>'+n+' change'+(n===1?'':'s')+'</b> since last backup ('+lastTxt+') — click to back up'; el.className='chip warn'; }
   else if(n>0){ el.innerHTML=n+' change'+(n===1?'':'s')+' since last backup ('+lastTxt+')'; el.className='chip'; }
+  /* "✓ backed up never" in green said the opposite of what it meant. With
+     nothing changed and no backup ever taken there is nothing to confirm, so
+     the chip is plain and says so. */
+  else if(!last){ el.innerHTML='No backup taken yet'; el.className='chip'; }
   else { el.innerHTML='✓ backed up '+lastTxt; el.className='chip ok'; }
   storageMeter();
 }
@@ -7578,7 +7899,7 @@ function ctPickContractType(list){
     box.innerHTML='<div class="u-b u-fs14 u-ink u-mb8">Contract type — Block 13 default guidance</div>'
       +'<div class="u-fs12 u-muted u-mb8">Pick a contract type to pre-fill Block 13, or start blank.</div>';
     var srch=document.createElement('input');
-    srch.type='search'; srch.placeholder='🔎 Search contract types…';
+    srch.type='search'; srch.placeholder='Search contract types…';
     srch.classList.add('u-w100','u-fs125','u-py6','u-px10','u-mb8','u-bd','u-r');
     box.appendChild(srch);
     var listDiv=document.createElement('div');
@@ -10210,21 +10531,22 @@ async function dashRenderCards(openId){
        tests read them ("1Issued"), so the label says "1 Issued" for a screen
        reader. Total and the average are facts, not filters, so not buttons. */
     const tone={'Draft':'t-draft','Blocked':'t-blocked','Ready to sign':'t-ready','Issued':'t-issued','Cancelled':'t-cancelled'};
-    sc.innerHTML=Object.keys(counts).map(function(k){
+    sc.innerHTML='<div class="dash-tiles" role="group" aria-label="Filter by status">'+Object.keys(counts).map(function(k){
       const active=sf0===k;
       return '<button class="dash-tile '+tone[k]+(active?' active':'')+'" aria-pressed="'+(active?'true':'false')+'" aria-label="'+counts[k]+' '+k+'" onclick="dashSetStatusFilter(\''+k+'\')">'
         +'<span class="n">'+counts[k]+'</span><span class="l">'+k+'</span></button>';
-    }).join('')
-    +'<div class="dash-tile t-total" title="Every DD-254 in this browser"><span class="n">'+drafts.length+'</span><span class="l">Total</span></div>'
+    }).join('')+'</div>'
+    +'<div class="dash-kpis"><div class="dash-tile t-total" title="Every DD-254 in this browser"><span class="n">'+drafts.length+'</span><span class="l">Total</span></div>'
     +(function(){
       const iss=drafts.filter(function(r){return r.issuedAt&&r.createdAt;});
       if(!iss.length) return '';
       const avg=Math.round(iss.reduce(function(a,r){return a+Math.max(0,(new Date(r.issuedAt)-new Date(r.createdAt))/86400000);},0)/iss.length);
       const l90=iss.filter(function(r){return (Date.now()-new Date(r.issuedAt))<90*86400000;}).length;
       return '<div class="dash-tile t-avg" title="Average days from draft creation to issuance"><span class="n">'+avg+'<small> days</small></span><span class="l">avg draft→issued · '+l90+' issued/90d</span></div>';
-    })();
+    })()+'</div>';
   }
-  if(!drafts.length){ var _sc0=document.getElementById('dashStatusCounts'); if(_sc0) _sc0.innerHTML=''; host.innerHTML='<div class="card dash-welcome"><h2>No solicitations yet</h2><p>Start a new DD-254 workspace. A <strong>solicitation DD-254</strong> is issued before award; the original, revisions, and final all flow from it.</p><button class="pbtn dash-btn-primary" onclick="dashNewDraft(\'sol\')">＋ New Solicitation</button><div class="dash-welcome-alt"><a href="#" onclick="dashNewDraft(\'orig\');return false;">or start an Original (no solicitation on file)</a></div></div>'; return; }
+  { const _dw=document.getElementById('dashWrap'); if(_dw) _dw.classList.toggle('dash-zero',!drafts.length); }
+  if(!drafts.length){ var _sc0=document.getElementById('dashStatusCounts'); if(_sc0) _sc0.innerHTML=''; host.innerHTML='<div class="card dash-welcome"><h2>No solicitations yet</h2><p>Start a new DD-254 workspace. A <strong>solicitation DD-254</strong> is issued before award; the original, revisions, and final all flow from it.</p><button class="pbtn dash-btn-primary" onclick="dashNewDraft(\'sol\')"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>New Solicitation</button><div class="dash-welcome-alt"><a href="#" onclick="dashNewDraft(\'orig\');return false;">or start an Original (no solicitation on file)</a></div></div>'; return; }
   const byId={}; drafts.forEach(function(r){byId[r.id]=r;});
   const kids={};
   drafts.forEach(function(r){ if(r.parentId&&byId[r.parentId]){ (kids[r.parentId]=kids[r.parentId]||[]).push(r); } });
@@ -10281,7 +10603,7 @@ async function dashRenderCards(openId){
     if(stage==='sol')  spawn='<button class="dash-btn" onclick="dashSpawn(\''+r.id+'\',\'orig\')">⤷ Spawn Original</button>';
     if(stage==='orig'||stage==='rev') spawn='<button class="dash-btn" onclick="dashSpawn(\''+r.id+'\',\'rev\')">⤷ Revision</button>'
       +'<button class="dash-btn" onclick="dashSpawn(\''+r.id+'\',\'final\')">⤷ Final</button>';
-    const cmp=r.parentId?'<button class="dash-btn" onclick="dashCompare(\''+r.id+'\')">Δ Compare</button>':'';
+    const cmp=r.parentId?'<button class="dash-btn" onclick="dashCompare(\''+r.id+'\')">'+ic('compare')+'Compare</button>':'';
     const st=r.status||'Draft';
     /* Status is a 4px left edge, SF-328's convention, never a whole coloured
        border. A card that HAS children is superseded: its edge goes neutral,
@@ -10293,7 +10615,7 @@ async function dashRenderCards(openId){
       +'<div class="dash-card-head">'
       +'<input type="checkbox" class="dash-card-sel" title="Select for a bulk action" onchange="dashSelToggle(\''+r.id+'\',this.checked)" '+(DASH.selected&&DASH.selected.has(r.id)?'checked':'')+'>'
       +'<div class="dash-card-main"><h3>'+(depth?'<span class="dash-depth">└ </span>':'')+dashEsc(r.title||m.contract||'Untitled draft')
-      +' <button class="dash-rename" title="Rename" onclick="dashRename(\''+r.id+'\')">✏</button>'
+      +' <button class="dash-rename" title="Rename" aria-label="Rename" onclick="dashRename(\''+r.id+'\')">'+ic('pen')+'</button>'
       /* Stage and the form's own classification marking sit on the title line:
          they identify WHAT this record is, so they read as part of its name.
          The counts and workflow badges below describe its state instead. */
@@ -10306,7 +10628,7 @@ async function dashRenderCards(openId){
           +'</div>'+tplProvLine(r)+'</div>'; })()
       +'</div>'
       +'<div class="dash-card-fields">'
-      +'<select onchange="dashSetStatus(\''+r.id+'\',this.value)">'
+      +'<select class="dash-status" title="Status" onchange="dashSetStatus(\''+r.id+'\',this.value)">'
       +dashStatusOptions(r).map(function(s){return '<option'+(r.status===s?' selected':'')+'>'+s+'</option>';}).join('')+'</select>'
       /* Both pickers are type-aheads rather than plain dropdowns: a library of a
          thousand templates cannot be scrolled, and the number the preparer
@@ -10323,7 +10645,6 @@ async function dashRenderCards(openId){
       +'<button class="dash-btn dash-btn-primary" onclick="dashOpen(\''+r.id+'\')">Open</button>'
         +'<button class="dash-btn" onclick="dashRenderCards(\''+(openId===r.id?'':r.id)+'\')">Notes ('+(r.todos||[]).length+')'+((r.dist||[]).length?' · Dist ('+r.dist.length+')':'')+'</button>'
       +spawn
-      +'<button class="dash-btn dash-btn-danger" onclick="dashDelete(\''+r.id+'\')">Delete</button>'
       +(function(){
           /* Copy, Reset workflow, Compare and the override are all lower-frequency
              or administrative — real actions, but not ones reached for on every
@@ -10332,15 +10653,16 @@ async function dashRenderCards(openId){
              every onclick below is byte-identical to what used to sit inline. */
           const resetBtn=(DASH_LOCKED[r.status]||!dashResetAny(r))?'':(function(){
             const from=r.copiedFrom?' (copied '+dashEsc(r.copiedOn||'')+')':'';
-            return '<button class="dash-menu-item" onclick="dashResetNow(\''+r.id+'\')" title="Clear the workflow — status, holds, distribution, countersignature, issue and review dates'+from+'. The form, notes, to-dos and NISS verification are kept.">↺ Reset workflow</button>';
+            return '<button class="dash-menu-item" onclick="dashResetNow(\''+r.id+'\')" title="Clear the workflow — status, holds, distribution, countersignature, issue and review dates'+from+'. The form, notes, to-dos and NISS verification are kept.">'+ic('undo')+'Reset workflow</button>';
           })();
-          const cmpBtn=cmp?'<button class="dash-menu-item" onclick="dashCompare(\''+r.id+'\')">Δ Compare</button>':'';
+          const cmpBtn=cmp?'<button class="dash-menu-item" onclick="dashCompare(\''+r.id+'\')">'+ic('compare')+'Compare</button>':'';
           return '<span class="dash-card-more">'
-            +'<button class="dash-card-more-btn" title="More actions" aria-haspopup="true" onclick="dashCardMenuToggle(\''+r.id+'\',event)">⋯</button>'
+            +'<button class="dash-card-more-btn" title="More actions" aria-haspopup="true" aria-label="More actions" onclick="dashCardMenuToggle(\''+r.id+'\',event)">'+ic('more')+'</button>'
             +'<div class="dash-card-menu" id="cardMenu_'+r.id+'">'
-            +'<button class="dash-menu-item" onclick="dashDuplicate(\''+r.id+'\')" title="Copy this DD-254 — either everything, or the form with the workflow reset">⧉ Copy</button>'
+            +'<button class="dash-menu-item" onclick="dashDuplicate(\''+r.id+'\')" title="Copy this DD-254 — either everything, or the form with the workflow reset">'+ic('copy')+'Copy</button>'
             +resetBtn+cmpBtn
             +'<label class="dash-menu-override" title="Allow this status even when required fields are missing — skips the automatic Draft lock"><input type="checkbox" '+(r.statusOverride?'checked':'')+' onchange="dashSetStatusOverride(\''+r.id+'\',this.checked)"> Draft override</label>'
+            +'<button class="dash-menu-item dash-menu-danger" onclick="dashDelete(\''+r.id+'\')">'+ic('trash')+'Delete</button>'
             +'</div></span>';
         })()
       +'</div>'
@@ -17222,6 +17544,30 @@ window.addEventListener('beforeunload',function(e){
   e.preventDefault(); e.returnValue='';
   return '';
 });
+function tplIoMenuToggle(ev){ if(ev) ev.stopPropagation(); const menu=document.getElementById('tplIoMenu'); if(!menu) return; menu.style.display=(menu.style.display==='block')?'none':'block'; }
+document.addEventListener('click',function(e){ const menu=document.getElementById('tplIoMenu'); if(menu && menu.style.display==='block' && !(e.target.closest && e.target.closest('[onclick^="tplIoMenuToggle"]'))) menu.style.display='none'; });
+/* Column names over the libraries whose rows are one line. A row's fields are
+   named only by their placeholders, which vanish once filled; the names are
+   read from the first row and set over its fields, so they cannot drift from
+   the row markup. Libraries whose rows wrap keep their in-field labels. The
+   strip is for the eye: each field already has its accessible name. */
+function tplColsSync(){
+  const host=document.getElementById('tplRows'); if(!host) return;
+  let hd=document.getElementById('tplCols');
+  const tr=Array.from(host.querySelectorAll('.tpl-row')).find(function(r){ return r.offsetWidth; });
+  const first=tr?tr.firstElementChild:null;
+  if(!first||!first.offsetWidth||getComputedStyle(first).flexWrap!=='nowrap'){ if(hd) hd.remove(); return; }
+  if(!hd){ hd=document.createElement('div'); hd.id='tplCols'; hd.className='tpl-cols'; hd.setAttribute('aria-hidden','true'); host.parentNode.insertBefore(hd,host); }
+  let h='';
+  Array.from(first.children).forEach(function(el){
+    if(!/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)||!el.offsetWidth) return;
+    let name=el.tagName==='SELECT'?(el.options[0]?el.options[0].textContent:''):(el.getAttribute('placeholder')||'');
+    name=name.replace(/\(e\.g\..*?\)/,'').replace(/[\u2014\u2026]/g,' ').replace(/:\s*none\s*$/,'').replace(/\s+/g,' ').trim();
+    if(name) h+='<span style="left:'+(el.offsetLeft+1)+'px;width:'+el.offsetWidth+'px">'+tplEsc(name)+'</span>';
+  });
+  hd.innerHTML=h;
+}
+window.addEventListener('resize',function(){ if(document.getElementById('tplCols')||document.getElementById('tplRows')) tplColsSync(); });
 async function dashTplEdit(kind){
   if(window.TPL_EDIT&&window.TPL_EDIT_KIND&&window.TPL_EDIT_KIND!==kind&&!(await dashTplFlush())) return;
   const key=tplKeyOf(kind);
@@ -17420,29 +17766,40 @@ async function dashTplEdit(kind){
   if(window.TPL_EDIT_KIND!==kind) CT_REPO_VIEW=ctRepoDefaultView();
   window.TPL_EDIT=arr; window.TPL_EDIT_KIND=kind;
   if(kind==='ct'){window.CT_REPO_ROW=row;if(!Object.keys(CT_REPO_VIEW.open||{}).length&&arr.length)CT_REPO_VIEW.open[ctContractKey((arr[0].data||{}).primeContract)]=true;}
-  host.innerHTML='<div class="u-flex u-ac u-g12 u-mb12">'
-    +'<h3 class="u-m0 u-ink u-fs15">'+(kind==='fac'?'🏢 Facility Templates (Blocks 6a / 6b / 6c, and the Item 17 certifier)':(kind==='perf'?'📍 Performance location / Sub-contractor Templates (Blocks 7 & 8)':(kind==='cert'?'✍ Certifier Templates — the official who certifies the DD-254 (Items 17a/b/c/e/f/g)':(kind==='ct'?'📝 DD-254 Template Language — Blocks 10 / 11 / 12 / 13 / 14 / 15 / 16 / 18 (insertable from the form side panel)':(kind==='b13'?'📄 Contract Type Templates — Blocks 10 / 11 / 12 / 13 / 14 / 15 / 16 / 18 (offered when a new DD-254 is created)':(kind==='sl'?'📑 Standard Language — recurring Block 13 text your organisation adds to its DD-254s':(kind==='req'?'👤 Requesters — the people DD-254s are prepared for':(kind==='sm'?'🛡 Security Manager Templates — name / e-mail / program':(kind==='scg'?'📘 Security Classification Guides — unclassified titles, dates and issuing offices cited in Item 13':'🏛 CSO Templates (Blocks 6c / 7c / 8c)')))))))))+'</h3>'
-    +((kind==='fac'||kind==='perf'||kind==='b13'||kind==='ct'||kind==='sm'||kind==='sl'||kind==='scg'||kind==='req')?'<input type="search" id="tplFilter" placeholder="🔎 Search name, program, contract…" oninput="dashTplFilter(this.value)" class="u-fs12 u-py4 u-px8" style="width:190px;">':'')
-    +'<button class="dash-btn" onclick="dashTplAdd()">'+(kind==='ct'?'＋ Add template':'＋ Add')+'</button>'
-    +'<button class="dash-btn" onclick="tplExport()">⬇ Export (.json)</button>'
-    +'<button class="dash-btn" title="Write the template library out as a searchable PDF or Word document" onclick="tplBookOpen(\''+kind+'\')">📚 PDF / Word</button>'
-    +'<button class="dash-btn" onclick="document.getElementById(\'tplImportFile\').click()">⬆ Import (.json)</button>'
-    +(TPL_IO[kind]?'<button class="dash-btn" onclick="tplIoExport(\''+kind+'\')">⬇ Export (.csv)</button>'
-      +'<button class="dash-btn" onclick="document.getElementById(\'tplUpFile\').click()">⬆ Upload (.csv/.xlsx)</button>'
-      +'<input type="file" id="tplUpFile" accept=".csv,.xlsx" style="display:none;" onchange="tplIoUpload(event,\''+kind+'\')">':'')
-    +(kind==='ct'&&ioHasUndo('orders')?'<button class="dash-btn" onclick="tplIoUndo(\'orders\')">↩ Undo order import / restore</button>':'')
-    +(ioHasUndo(kind)?'<button class="dash-btn" onclick="tplIoUndo(\''+kind+'\')">↩ Undo last change</button>':'')
+  /* The dashboard's own toolbar is hidden while a library is open, so the way
+     back and the way across to another library are here. */
+  host.innerHTML='<div class="tpl-head">'
+    +'<nav class="tpl-crumb" aria-label="Breadcrumb"><a href="#" onclick="dashTplDone();return false;">Dashboard</a><span aria-hidden="true">/</span><span>Templates</span><span aria-hidden="true">/</span>'
+    +'<select id="tplKindSel" aria-label="Template library" onchange="dashTplEdit(this.value)">'+[['fac','Facility'],['cso','CSO'],['perf','Performance/Sub'],['cert','Certifier'],['b13','Contract Type'],['ct','DD-254 Template Language'],['sl','Standard Language'],['scg','Security Classification Guides'],['sm','Security Managers'],['req','Requesters']].map(function(k){ return '<option value="'+k[0]+'"'+(k[0]===kind?' selected':'')+'>'+k[1]+'</option>'; }).join('')+'</select></nav>'
+    +'<h3 class="tpl-title">'+(kind==='fac'?'Facility Templates (Blocks 6a / 6b / 6c, and the Item 17 certifier)':(kind==='perf'?'Performance location / Sub-contractor Templates (Blocks 7 & 8)':(kind==='cert'?'Certifier Templates — the official who certifies the DD-254 (Items 17a/b/c/e/f/g)':(kind==='ct'?'DD-254 Template Language — Blocks 10 / 11 / 12 / 13 / 14 / 15 / 16 / 18 (insertable from the form side panel)':(kind==='b13'?'Contract Type Templates — Blocks 10 / 11 / 12 / 13 / 14 / 15 / 16 / 18 (offered when a new DD-254 is created)':(kind==='sl'?'Standard Language — recurring Block 13 text your organisation adds to its DD-254s':(kind==='req'?'Requesters — the people DD-254s are prepared for':(kind==='sm'?'Security Manager Templates — name / e-mail / program':(kind==='scg'?'Security Classification Guides — unclassified titles, dates and issuing offices cited in Item 13':'CSO Templates (Blocks 6c / 7c / 8c)')))))))))+'</h3>'
+    +((kind==='fac'||kind==='perf'||kind==='b13'||kind==='ct'||kind==='sm'||kind==='sl'||kind==='scg'||kind==='req')?'<input type="search" id="tplFilter" placeholder="Search name, program, contract…" oninput="dashTplFilter(this.value)" class="u-fs12 u-py4 u-px8" style="width:190px;">':'')
+    +'<button class="dash-btn dash-btn-primary" onclick="dashTplAdd()">'+ic('plus')+(kind==='ct'?'Add template':'Add')+'</button>'
+    +'<button class="dash-btn" onclick="dashTplSaveNow()">'+ic('save')+'Save now</button>'
+    +'<div class="dash-manage"><button class="dash-btn" aria-haspopup="true" onclick="tplIoMenuToggle(event)">Import / Export'+ic('chev-down')+'</button>'
+      +'<div id="tplIoMenu" class="dash-manage-menu" style="display:none;">'
+      +'<div class="dash-menu-section"><div class="dash-menu-hdr">Export</div>'
+      +'<button class="dash-menu-item" onclick="tplExport()">'+ic('download')+'Export (.json)</button>'
+      +(TPL_IO[kind]?'<button class="dash-menu-item" onclick="tplIoExport(\''+kind+'\')">'+ic('download')+'Export (.csv)</button>':'')
+      +'<button class="dash-menu-item" title="Write the template library out as a searchable PDF or Word document" onclick="tplBookOpen(\''+kind+'\')">'+ic('book')+'PDF / Word</button></div>'
+      +'<div class="dash-menu-section"><div class="dash-menu-hdr">Import</div>'
+      +'<button class="dash-menu-item" onclick="document.getElementById(\'tplImportFile\').click()">'+ic('upload')+'Import (.json)</button>'
+      +(TPL_IO[kind]?'<button class="dash-menu-item" onclick="document.getElementById(\'tplUpFile\').click()">'+ic('upload')+'Upload (.csv/.xlsx)</button>':'')
+      +(kind==='ct'?'<button class="dash-menu-item" id="rcv254Btn" title="Create a DD-254 Template Language entry from the Items 10–16 and 18 of a fillable DD Form 254 you received. Nothing else is created and the PDF is not kept." onclick="document.getElementById(\'rcv254File\').click()">'+ic('upload')+'Import received DD 254 (PDF)</button>':'')
+      +'</div></div></div>'
+    +(TPL_IO[kind]?'<input type="file" id="tplUpFile" accept=".csv,.xlsx" style="display:none;" onchange="tplIoUpload(event,\''+kind+'\')">':'')
     +'<input type="file" id="tplImportFile" accept=".json" style="display:none;" onchange="tplImport(event)">'
-    +(kind==='ct'?'<button class="dash-btn" id="rcv254Btn" title="Create a DD-254 Template Language entry from the Items 10–16 and 18 of a fillable DD Form 254 you received. Nothing else is created and the PDF is not kept." onclick="document.getElementById(\'rcv254File\').click()">⬆ Import received DD 254 (PDF)</button>'
-      +'<input type="file" id="rcv254File" accept=".pdf,application/pdf" style="display:none;" onchange="rcv254Upload(event)">':'')
-    +'<button class="dash-btn" onclick="dashTplSaveNow()">💾 Save now</button>'
+    +(kind==='ct'?'<input type="file" id="rcv254File" accept=".pdf,application/pdf" style="display:none;" onchange="rcv254Upload(event)">':'')
+    +(kind==='ct'&&ioHasUndo('orders')?'<button class="dash-btn" onclick="tplIoUndo(\'orders\')">'+ic('undo')+'Undo order import / restore</button>':'')
+    +(ioHasUndo(kind)?'<button class="dash-btn" onclick="tplIoUndo(\''+kind+'\')">'+ic('undo')+'Undo last change</button>':'')
     +'<span id="tplSaveState" class="u-fs115 u-b u-ml6 u-sc"></span>'
-    +'<button class="dash-btn" onclick="dashTplDone()">✓ Done</button></div>'
+    +'<span class="sp"></span>'
+    +'<button class="dash-btn" onclick="dashTplDone()">'+ic('check')+'Done</button></div>'
     +(kind==='scg'?'<div id="scgUnclassNote" class="u-bg-warn u-bd u-warn u-r u-py6 u-px10 u-mb8 u-fs12 u-lh">Enter only <b>unclassified</b> titles and identifiers. The DD Form 254 instructions ask Item 13 to list the unclassified titles or identities of the guides, and every referenced guide must be attached or forwarded under separate cover. The guides themselves are never stored here.</div>':'')
     +((kind==='fac'||kind==='perf')?'<div id="tplDupWarn" class="u-bg-err u-bd u-err u-r u-py6 u-px10 u-mb8 u-fs12 u-b" style="display:none;"></div>':'')
     +((kind==='ct'||kind==='b13')?'<datalist id="ctSmList">'+tplLoad(TPL_SM).map(function(x){return '<option value="'+tplEsc(x.name||'')+'" label="'+tplEsc([x.email,x.program].filter(Boolean).join(' · '))+'"></option>';}).join('')+'</datalist>':'')+((kind==='ct'||kind==='b13'||kind==='sl')?'<datalist id="ctProgramList">'+ctProgramOptions(arr).map(function(p){return '<option value="'+tplEsc(p)+'"></option>';}).join('')+'</datalist>':'')+(kind==='ct'?ctRepoToolbar():'')+'<div id="tplRows">'+(kind==='ct'?'':(arr.length?arr.map(function(t,i){return '<div class="tpl-row" data-index="'+i+'" data-lbl="'+tplEsc(dashTplSearchText(t))+'">'+row(t,i)+(kind==='ct'?'<div class="ct-dup-warning u-bg-err u-bd u-err u-r u-py6 u-px10 u-mt4 u-mb8 u-mx0 u-fs12" role="status" style="display:none;"></div>':'')+'</div>';}).join(''):'<div class="u-info u-py20 u-px0">None yet — click ＋ Add.</div>'))+'</div>';
-  const editTouch=function(ev){if(ev.target.id==='tplFilter'||ev.target.closest('#ctRepoTools')||ev.target.closest('#ctOrderPanel')||ev.target.closest('.ct-order-row'))return;dashTplTouch();};
+  const editTouch=function(ev){if(ev.target.id==='tplFilter'||ev.target.id==='tplKindSel'||ev.target.closest('#ctRepoTools')||ev.target.closest('#ctOrderPanel')||ev.target.closest('.ct-order-row'))return;dashTplTouch();};
   host.oninput=editTouch;host.onchange=editTouch;
+  tplColsSync();
   if(kind==='fac'||kind==='perf') dashTplCageCheck();
   if(kind==='ct')ctRepoRestore();
 }
@@ -18367,7 +18724,7 @@ function wizSetView(v){
   try{ localStorage.setItem('dd254_wiz_view',WIZ_VIEW); }catch(e){}
   document.body.classList.toggle('wiz-scroll',WIZ_VIEW==='scroll');
   const b=document.getElementById('wizViewBtn');
-  if(b) b.textContent=(WIZ_VIEW==='scroll')?'\u25a4 One page':'\u25a5 Step by step';
+  if(b) b.querySelectorAll('button[data-v]').forEach(function(x){ x.setAttribute('aria-pressed',String(x.getAttribute('data-v')===WIZ_VIEW)); });
   showStep(WIZ_STEP);
 }
 function wizToggleView(){ wizSetView(WIZ_VIEW==='scroll'?'step':'scroll'); }
@@ -18492,8 +18849,6 @@ function apply508(){
   document.querySelectorAll('.cbi input[type="checkbox"]').forEach(function(cb){ cb.tabIndex=-1; });
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', apply508); else apply508();
-function seenSteps(){ try{return JSON.parse(localStorage.getItem('dd254_seen_steps')||'[]');}catch(e){return [];} }
-function markSeen(n){ try{const s=seenSteps(); if(s.indexOf(n)===-1){s.push(n); localStorage.setItem('dd254_seen_steps',JSON.stringify(s));} }catch(e){} }
 /* Which step each outstanding error belongs to. The validation panel already
    knows WHAT is wrong; the dots are the only place that says WHERE, so a step
    you have not opened yet can still tell you it needs attention. Read from the
@@ -18525,7 +18880,7 @@ function renderWpDots(){
     /* The visible name is the accessible name; the state follows it in text
        a screen reader reads and the eye does not need. */
     const mark=bad?('<span class="wp-mark wp-mark-bad" aria-hidden="true">'+errs[i]+'</span>')
-                  :(i<WIZ_STEP?'<span class="wp-mark wp-mark-ok" aria-hidden="true">\u2713</span>':'');
+                  :(i<WIZ_STEP?'<span class="wp-mark wp-mark-ok" aria-hidden="true">'+ic('check')+'</span>':'');
     const state=bad?(', '+errs[i]+' outstanding'):(i<WIZ_STEP?', complete':'');
     const nm=WP_NAMES[i]||['Step '+(i+1),''];
     html+='<button type="button" class="wp-dot '+cls+'"'+(i===WIZ_STEP?' aria-current="step"':'')
@@ -18533,6 +18888,11 @@ function renderWpDots(){
       +'<span class="wp-name">'+(i+1)+'. '+nm[0]+'<small>'+nm[1]+'</small><span class="vh">'+state+'</span></span>'+mark+'</button>';
   }
   host.innerHTML=html;
+  /* The bar is how much of the form has nothing outstanding; where you are
+     in it is the line above the bar. */
+  let clear=0; for(let i=0;i<WIZ_TOTAL;i++){ if(!(errs[i]>0)) clear++; }
+  const f=document.getElementById('wpFill'); if(f) f.style.width=Math.round(clear/WIZ_TOTAL*100)+'%';
+  const cl=document.getElementById('wpClearLbl'); if(cl) cl.textContent=clear+' of '+WIZ_TOTAL+' clear';
 }
 function showStep(n){
   WIZ_STEP=Math.max(0,Math.min(WIZ_TOTAL-1,n));
@@ -18542,13 +18902,16 @@ function showStep(n){
   const st=document.getElementById('step'+WIZ_STEP);
   const hdr=st?st.querySelector('.sec-hdr'):null;
   const t=document.getElementById('wpText'); if(t) t.textContent='Step '+(WIZ_STEP+1)+' of '+WIZ_TOTAL+(hdr?' — '+hdr.textContent:'');
-  const f=document.getElementById('wpFill'); if(f) f.style.width=Math.round((WIZ_STEP+1)/WIZ_TOTAL*100)+'%';
-  const p=document.getElementById('btnPrev'); if(p){p.disabled=(WIZ_STEP===0);p.style.opacity=WIZ_STEP===0?'.45':'1';}
-  const nx=document.getElementById('btnNext'); if(nx) nx.textContent=(WIZ_STEP===WIZ_TOTAL-1)?'\u2713 Done — Review & Export':'Next';
+  /* The same pair sits in the form bar and again where the section ends. */
+  const last=(WIZ_STEP===WIZ_TOTAL-1);
+  ['btnPrev','btnPrev2'].forEach(function(id){ const p=document.getElementById(id); if(p){p.disabled=(WIZ_STEP===0);p.style.opacity=WIZ_STEP===0?'.45':'1';} });
+  ['btnNext','btnNext2'].forEach(function(id){ const nx=document.getElementById(id); if(nx) nx.innerHTML=last?(ic('check')+'Done — Review &amp; Export'):('Next'+ic('chev-right')); });
+  const sl=document.getElementById('wpStepLbl'); if(sl) sl.textContent='Step '+(WIZ_STEP+1)+' of '+WIZ_TOTAL;
+  const sb=document.getElementById('stepBarLbl'); if(sb) sb.textContent='Step '+(WIZ_STEP+1)+' of '+WIZ_TOTAL+(WP_NAMES[WIZ_STEP]?' \u00b7 '+WP_NAMES[WIZ_STEP][0]:'');
+  I3_OPEN=null;
   const se=document.getElementById('stepErrorText'); if(se) se.textContent='';
   renderWpDots();
   if(typeof apply508==='function') apply508();
-  if(st&&seenSteps().indexOf(WIZ_STEP)===-1){ st.querySelectorAll('details.inst-box').forEach(function(d){d.open=true;}); markSeen(WIZ_STEP); }
   try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){}
   if(typeof run==='function') run();
 }
@@ -18572,6 +18935,16 @@ function nextStep(){
   if(typeof uiAlert==='function') uiAlert('This DD-254 is not finished — '+errs.length+' item(s) outstanding:\n\n'+shown+more);
 }
 function prevStep(){showStep(WIZ_STEP-1);}
+/* Instructions stay closed until asked for (owner, December 2026): a first
+   visit to a section no longer opens every panel in it. This opens or closes
+   all of them at once, for reading the form through; it is not remembered. */
+function instToggleAll(){
+  const b=document.getElementById('instAllBtn'); if(!b) return;
+  const open=b.getAttribute('aria-pressed')!=='true';
+  document.querySelectorAll('.fw details.inst-box').forEach(function(d){ d.open=open; });
+  b.setAttribute('aria-pressed',String(open));
+  b.textContent=open?'Hide all instructions':'Show all instructions';
+}
 function initWizard(){ wizSetView(WIZ_VIEW); showStep(0); }
 /* Every field's guidance lives behind its own collapsed ▶ Instructions panel,
    which is right for reading one field at a time but wrong for "which item
@@ -18979,11 +19352,11 @@ function i13RulesHtml(){
 const SETTINGS_DEFS=[
   { key:'theme', label:'Appearance', type:'choice',
     help:'Dark theme covers the dashboard, menus and panels. The DD-254 form itself stays on white so what you see matches what prints.',
-    choices:[['light','☀ Light'],['dark','☾ Dark']],
+    choices:[['light','Light'],['dark','Dark']],
     read:themeGet, write:themeSet },
   { key:'wizView', label:'Form layout', type:'choice',
     help:'Step by step walks one section at a time. One page puts the whole form on a single scrolling page. Applies to every draft — it is a working style, not a property of a document.',
-    choices:[['step','▥ Step by step'],['scroll','▤ One page']],
+    choices:[['step','Step by step'],['scroll','One page']],
     read:function(){ return (typeof WIZ_VIEW!=='undefined'&&WIZ_VIEW==='scroll')?'scroll':'step'; },
     write:function(v){ if(typeof wizSetView==='function') wizSetView(v); else lsPut('dd254_wiz_view',v); return v; } },
   { key:'reasonsOptional', label:'Reasons for set-aside, Blocked and Cancel', type:'choice',
@@ -19029,7 +19402,7 @@ const SETTINGS_DEFS=[
     read:function(){ return String(uiScaleGet()); }, write:uiScaleSet },
   { key:'b13View', label:'Item 13 layout', type:'choice',
     help:'One block is a single free-text Item 13 you insert templates into. Sections gives each ticked Item 10 or 11 box its own labelled box, assembled into Item 13 in form order. Both write the same Item 13 — the full text stays visible and editable either way.',
-    choices:[['block','▤ One block'],['sections','▥ Sections per item']],
+    choices:[['block','One block'],['sections','Sections per item']],
     read:b13ViewGet, write:b13ViewSet },
   { key:'fnameSep', label:'Filename separator', type:'choice',
     help:'Separates the boxes that make up an exported filename.',
@@ -19116,7 +19489,7 @@ function settingsRender(){
         const on=(String(cur)===String(c[0]));
         h+='<button type="button" class="btn'+(on?' primary':'')+'" role="radio" aria-checked="'+(on?'true':'false')+'"'
           +' onclick="settingsSet(\''+d.key+'\',\''+c[0]+'\')">'
-          +settingsEsc(c[1])+(on?' ✓':'')+'</button>';
+          +(on?ic('check'):'')+settingsEsc(c[1])+'</button>';
       });
       h+='</div>';
     } else if(d.type==='fields'){
@@ -19218,6 +19591,38 @@ async function topNavSettings(){
   if(!document.body.classList.contains('dash-mode')) showDashView();
   await settingsOpen();
 }
+/* Which page is on screen, read from what is actually displayed. Settings, a
+   template library and the manager rollup each have several ways in and out
+   (their own buttons, the top bar, the Manage menu, a save that is refused);
+   deriving the chrome from the result, through one observer, means none of
+   those paths has to remember to hide or restore the dashboard's toolbar, and
+   the top bar's current-page mark cannot disagree with the view. */
+/* The top bar wraps on a narrow window and the form bar wraps under a long
+   title, so the list and the panel that stick beneath them are placed from
+   the bars' measured heights. */
+function shellMeasure(){
+  const r=document.documentElement, tb=document.getElementById('topBar'), fb=document.getElementById('draftBar');
+  if(tb&&tb.offsetHeight) r.style.setProperty('--topbar-h',tb.offsetHeight+'px');
+  if(fb&&fb.offsetHeight) r.style.setProperty('--formbar-h',fb.offsetHeight+'px');
+}
+(function(){ try{ if(typeof ResizeObserver==='function'){ const ro=new ResizeObserver(shellMeasure); ['topBar','draftBar'].forEach(function(id){ const el=document.getElementById(id); if(el) ro.observe(el); }); } else window.addEventListener('resize',shellMeasure); }catch(e){} shellMeasure(); })();
+function dashChromeSync(){
+  const shown=function(id){ const el=document.getElementById(id); return !!(el&&el.style.display==='block'); };
+  const sub=shown('settingsView')?'settings':(shown('tplView')?'tpl':(shown('dashRollupView')?'rollup':''));
+  const wrap=document.getElementById('dashWrap');
+  if(wrap){ if(sub) wrap.setAttribute('data-sub',sub); else wrap.removeAttribute('data-sub'); }
+  const dash=document.body.classList.contains('dash-mode');
+  const cur=function(id,on){ const b=document.getElementById(id); if(!b) return; if(on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); };
+  cur('navDash',dash&&!sub); cur('navSettings',dash&&sub==='settings');
+}
+(function(){
+  try{
+    const mo=new MutationObserver(dashChromeSync);
+    ['settingsView','tplView','dashRollupView'].forEach(function(id){ const el=document.getElementById(id); if(el) mo.observe(el,{attributes:true,attributeFilter:['style']}); });
+    mo.observe(document.body,{attributes:true,attributeFilter:['class']});
+  }catch(e){}
+  dashChromeSync();
+})();
 /* Theme is applied here rather than waiting for initWizard: the dashboard can
    be the first thing on screen and it must not paint light then flip. */
 themeSet(themeGet());
