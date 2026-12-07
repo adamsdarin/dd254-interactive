@@ -20,7 +20,7 @@
 -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DD254 Interactive v3.0.1</title>
+<title>DD254 Interactive v3.0.2</title>
 <style id="sf328Design">
 /* ── THE STYLESHEET ── v3.0.0
    Every rule the page uses, in one place: SF-328's tokens, the base and form
@@ -421,7 +421,7 @@ button.dash-tile.active{box-shadow:inset 0 0 0 2px var(--tone)}
 .dash-batch-head .title{font-size:13.5px;font-weight:600}
 .dash-batch-head .meta{font-size:12px;color:var(--muted)}
 .dash-batch-tog{background:none;border:none;cursor:pointer;font-size:13px;color:var(--ink);padding:0 4px}
-.dash-batch-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px;align-items:start;margin-top:10px}
+.dash-batch-cards{display:flex;flex-direction:column;gap:12px;margin-top:10px}
 .dash-sel-bar{position:sticky;top:52px;z-index:20;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px;font-size:13px;color:var(--ink)}
 .dash-sel-bar label{display:flex;align-items:center;gap:6px;cursor:pointer}
 .dash-sel-bar #dashSelCount{font-weight:600}
@@ -1024,6 +1024,7 @@ table.sum td:first-child{width:30%;color:var(--muted)}
     <span id="dashSelCount"></span>
     <button class="dash-btn" onclick="dashBulkIssueSelected()">📤 Issue selected</button>
     <button class="dash-btn" onclick="dashBatchSelected()" title="Group the selected requests from one requester into a batch, move them into another of that person's batches, or take them out of their batch">🗂 Batch…</button>
+    <button class="dash-btn" onclick="dashBatchUnbatchSelected()" title="Take the selected requests out of their batches. The batches keep their other requests">Unbatch</button>
     <button class="dash-btn" onclick="portfolioCsvSelected()">📊 Export selected (.csv)</button>
     <button class="dash-btn" onclick="dashSelClear()">Clear selection</button>
   </div>
@@ -1864,14 +1865,14 @@ function i13PastePlain(e){
 /* The single version of record. Section banners used to carry the release they
    were written in, which read like competing version declarations; they were
    only ever history and have been removed. */
-const TOOL_VERSION='2.182';
+const TOOL_VERSION='2.183';
 /* The release name had a second, hand-typed copy in the header markup and it
    drifted: v1.14.0 shipped announcing itself as v1.12.0 on the one line a
    reviewer compares against the download. The header now renders from this
    constant, and make_build_facts.py refuses a build whose title, filename or any
    literal release string disagrees with it. The OMB expiry belongs to the
    form's information collection, so it sits beside the OMB number instead. */
-const RELEASE_VERSION='3.0.1';
+const RELEASE_VERSION='3.0.2';
 function releaseLabel(){ return 'DD254 Interactive v'+RELEASE_VERSION; }
 document.getElementById('toolVer').textContent='Tool v'+TOOL_VERSION;
 document.getElementById('releaseVer').textContent=releaseLabel();
@@ -9643,6 +9644,12 @@ async function dashBatchSelected(){
       return !roots.every(function(r){ return dashBatchId(r.batch)===b.id; });
     }).map(function(b){ return {id:b.id,label:dashBatchLabel(b,b.lead),members:b.members}; })});
   if(!ans) return;
+  if(ans.mode==='out'){
+    await dashBatchTakeOut(rootIds,'');
+    DASH.selected.clear();
+    await dashRenderCards();
+    return;
+  }
   let target=null;
   if(ans.mode==='new'){
     target={id:'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),n:nextN,name:'',at:ans.at};
@@ -9738,6 +9745,76 @@ async function dashBatchRelease(id){
       +' Blocked because of holds of their own:\n\n• '+still.join('\n• '));
   }
 }
+/* Unbatching. ids are root ids. A request taken out of a batch that is on hold
+   keeps that hold as a hold of its own (the batch mark comes off it), so it
+   stays Blocked until the hold is cleared on its card: taking a request out of
+   a batch never releases anything by accident. Returns how many came out. */
+async function dashBatchTakeOut(ids,why){
+  let n=0;
+  for(const id of ids){
+    let was='', title='', kept=0;
+    await draftPatch(id,function(x){
+      if(!x.batch) return false;
+      const bid=dashBatchId(x.batch);
+      was=dashBatchLabel(x.batch,x); title=x.title||'';
+      (x.holds||[]).forEach(function(h){ if(h&&!h.done&&h.batch===bid){ delete h.batch; kept++; } });
+      delete x.batch;
+    });
+    if(!was) continue;
+    n++;
+    audLog(id,title,'batch','taken out of '+was+(why?' ('+why+')':'')+(kept?'; its batch hold stays on it':''));
+  }
+  return n;
+}
+function dashBatchHeldNote(n){
+  return '\n\nThe batch is on hold. '+(n===1?'That request keeps':'Each of them keeps')
+    +' the hold as '+(n===1?'its':'their')+' own and stays Blocked until it is cleared on '+(n===1?'its card':'their cards')
+    +'. To clear the hold on all of them at once, press Release batch first.';
+}
+/* The batch header's Unbatch: the batch is gone, its requests stay. */
+async function dashBatchUnbatch(id){
+  const got=await dashBatchAll(id); if(!got) return;
+  const b=got.batch, label=dashBatchLabel(b,b.lead), n=b.members.length;
+  const ask=(typeof uiConfirm==='function')?uiConfirm:function(m){ return Promise.resolve(confirm(m)); };
+  const ok=await ask('Unbatch '+label+'?\n\n'+(n===1?'Its request goes':'Its '+n+' requests go')
+    +' back to the dashboard on '+(n===1?'its':'their')+' own. Nothing else about '+(n===1?'it':'them')+' changes.'
+    +(dashBatchHasHold(b.members)?dashBatchHeldNote(n):''));
+  if(!ok) return;
+  const out=await dashBatchTakeOut(b.members.map(function(r){ return r.id; }),'batch unbatched');
+  if(out) audLog('','','batch-unbatched',label+': '+out+' request'+(out===1?'':'s'));
+  if(DASH.batchClosed) DASH.batchClosed.delete(b.id);
+  b.members.forEach(function(r){ DASH.selected.delete(r.id); });
+  await dashRenderCards();
+}
+/* The selection bar's Unbatch: the ticked requests leave whatever batch they
+   are in; the batches keep their other requests. */
+async function dashBatchUnbatchSelected(){
+  const say=(typeof uiAlert==='function')?uiAlert:function(m){ alert(m); return Promise.resolve(); };
+  const ids=Array.from(DASH.selected||[]);
+  if(!ids.length){ await say('Nothing is selected. Tick the requests to take out of their batch first.'); return; }
+  const drafts=await draftAll();
+  const byId={}; drafts.forEach(function(r){ byId[r.id]=r; });
+  const roots=[], seen={};
+  ids.forEach(function(id){
+    const r=byId[id]; if(!r) return;
+    const root=dashBatchRootOf(byId,r);
+    if(root&&!seen[root.id]&&dashBatchId(root.batch)){ seen[root.id]=1; roots.push(root); }
+  });
+  if(!roots.length){ await say('None of the selected requests is in a batch.'); return; }
+  const labels={}; roots.forEach(function(r){ labels[dashBatchId(r.batch)]=dashBatchLabel(r.batch,r); });
+  const names=Object.keys(labels).map(function(k){ return labels[k]; });
+  const held=roots.filter(function(r){ const bid=dashBatchId(r.batch); return (r.holds||[]).some(function(h){ return h&&!h.done&&h.batch===bid; }); }).length;
+  const n=roots.length;
+  const ask=(typeof uiConfirm==='function')?uiConfirm:function(m){ return Promise.resolve(confirm(m)); };
+  const ok=await ask('Take '+(n===1?'this request':'these '+n+' requests')+' out of '
+    +(names.length===1?names[0]:names.length+' batches:\n\n• '+names.join('\n• '))+'?\n\n'
+    +(n===1?'It goes':'They go')+' back to the dashboard on '+(n===1?'its':'their')+' own. Nothing else about '+(n===1?'it':'them')+' changes.'
+    +(held?dashBatchHeldNote(held):''));
+  if(!ok) return;
+  await dashBatchTakeOut(roots.map(function(r){ return r.id; }),'');
+  DASH.selected.clear();
+  await dashRenderCards();
+}
 function dashBatchToggle(id){
   DASH.batchClosed=DASH.batchClosed||new Set();
   if(DASH.batchClosed.has(id)) DASH.batchClosed.delete(id); else DASH.batchClosed.add(id);
@@ -9765,6 +9842,7 @@ function dashBatchHtml(b,members,all,kids,walkHtml){
     +'<span class="sp"></span>'
     +'<button class="dash-btn" onclick="dashBatchSelect(\''+id+'\')" title="Select every request in this batch, to move, issue or export them">Select</button>'
     +'<button class="dash-btn" onclick="dashBatchRename(\''+id+'\')">Rename</button>'
+    +'<button class="dash-btn" onclick="dashBatchUnbatch(\''+id+'\')" title="Break up this batch. Its requests go back to the dashboard on their own; nothing else about them changes">Unbatch</button>'
     +(held?'<button class="dash-btn dash-btn-primary" onclick="dashBatchRelease(\''+id+'\')" title="Clear the batch hold on every request and return each one with no other hold to Draft">Release batch</button>'
           :'<button class="dash-btn dash-btn-danger" onclick="dashBatchHold(\''+id+'\')" title="Mark every request in this batch Blocked, with one reason">✋ Hold batch</button>')
     +'</div>';
