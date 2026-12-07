@@ -20,7 +20,7 @@
 -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DD254 Interactive v3.0.0</title>
+<title>DD254 Interactive v3.0.1</title>
 <style id="sf328Design">
 /* ── THE STYLESHEET ── v3.0.0
    Every rule the page uses, in one place: SF-328's tokens, the base and form
@@ -303,9 +303,10 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
 /* dashboard */
 #dashWrap{margin:16px auto 48px;padding:0 18px}
 .dashbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
-.dashbar input[type=search]{width:auto;flex:1 1 220px;max-width:320px}
+.dashbar input[type=search]{width:auto;flex:1 1 200px;max-width:320px}
 .dashbar select{width:auto;max-width:220px}
 .dashbar .flabel{margin-left:4px}
+.dashbar .dash-new{padding:10px 16px;font-size:15px;font-weight:600}
 /* Requestor and Sort wrap as one group, right-aligned, when the row is full. */
 .dash-picks{display:flex;align-items:center;gap:6px;margin-left:auto}
 .dash-filters select{width:auto;max-width:200px;font-size:13px;padding:4px 8px}
@@ -334,8 +335,9 @@ button.dash-tile.active{box-shadow:inset 0 0 0 2px var(--tone)}
 .dash-tile.t-total .l{color:#fff;opacity:.78}
 .dash-tile.t-avg{--tone:var(--ink);border-left:1px solid var(--line)}
 .dash-filters .dash-filter-note{font-size:12px;color:var(--muted);margin-left:6px}
-.dash-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px;align-items:start}
-.dash-grid>.dash-daygroup,.dash-grid>.dash-batch,.dash-grid>.dash-empty{grid-column:1/-1}
+/* One card per row, as before v3.0.0. v3.0.0 put the cards side by side; the
+   owner asked for them stacked again in v3.0.1. */
+.dash-grid{display:flex;flex-direction:column;gap:12px}
 .dash-daygroup{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--muted);margin:6px 0 0}
 .dash-daygroup::after{content:'';flex:1;border-top:1px solid var(--line)}
 .dash-chain{display:flex;flex-direction:column;gap:8px;min-width:0}
@@ -944,8 +946,8 @@ table.sum td:first-child{width:30%;color:var(--muted)}
 <div id="dashView">
 <div id="dashWrap">
   <div class="dashbar">
-    <button class="pbtn dash-btn-primary" onclick="dashNewDraft('sol')">＋ New Solicitation</button>
-    <button class="pbtn pbtn-tertiary" onclick="dashNewDraft('orig')">＋ Original (no solicitation)</button>
+    <button class="pbtn dash-btn-primary dash-new" onclick="dashNewDraft('sol')">＋ New Solicitation</button>
+    <button class="pbtn pbtn-tertiary dash-new" onclick="dashNewDraft('orig')">＋ Original (no solicitation)</button>
     <input type="search" id="dashSearchBox" oninput="dashSetSearch(this.value)" placeholder="Search requestor, CAGE, contract # — any order" title="Every word must match the same DD-254, in any order. Put a phrase in quotes to match it exactly." aria-label="Search drafts">
     <span class="sp"></span>
     <span id="backupStatus" onclick="fullBackup()" title="Click to take a full backup now"></span>
@@ -1862,14 +1864,14 @@ function i13PastePlain(e){
 /* The single version of record. Section banners used to carry the release they
    were written in, which read like competing version declarations; they were
    only ever history and have been removed. */
-const TOOL_VERSION='2.181';
+const TOOL_VERSION='2.182';
 /* The release name had a second, hand-typed copy in the header markup and it
    drifted: v1.14.0 shipped announcing itself as v1.12.0 on the one line a
    reviewer compares against the download. The header now renders from this
    constant, and make_build_facts.py refuses a build whose title, filename or any
    literal release string disagrees with it. The OMB expiry belongs to the
    form's information collection, so it sits beside the OMB number instead. */
-const RELEASE_VERSION='3.0.0';
+const RELEASE_VERSION='3.0.1';
 function releaseLabel(){ return 'DD254 Interactive v'+RELEASE_VERSION; }
 document.getElementById('toolVer').textContent='Tool v'+TOOL_VERSION;
 document.getElementById('releaseVer').textContent=releaseLabel();
