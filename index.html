@@ -20,7 +20,7 @@
 -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DD254 Interactive v3.2.0</title>
+<title>DD254 Interactive v3.2.1</title>
 <style id="sf328Design">
 /* ── THE STYLESHEET ── v3.0.0
    Every rule the page uses, in one place: SF-328's tokens, the base and form
@@ -293,7 +293,10 @@ input[type=checkbox],input[type=radio]{accent-color:var(--blue)}
 .topbar .btn.ghost[aria-current=page]{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.75);font-weight:600;box-shadow:inset 0 -2px 0 #fff}
 .brand{font-weight:700;font-size:16px;letter-spacing:.2px}
 .brand small{font-weight:400;opacity:.78;margin-left:8px;font-size:12px}
-.topbar .sub{font-size:12px;opacity:.8}
+.topbar .sub{font-size:12px;opacity:.8;flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* The subtitle gives way before the buttons do: it shortens, then goes, so
+   Dashboard and Settings stay on the bar's one row at tablet widths. */
+@media (max-width:640px){.topbar .sub{display:none}}
 .notice{background:var(--info-bg);border-bottom:1px solid var(--line);padding:6px 18px;font-size:12px}
 .demo-banner{background:#7a3e00;color:#fff;text-align:center;font-weight:700;padding:4px;font-size:12.5px}
 /* The demo seed builds its banner with inline styles. The seed is one tracked
@@ -766,6 +769,16 @@ table.sum td:first-child{width:30%;color:var(--muted)}
 .ui-modal-msg{font-size:13px;line-height:1.5;white-space:pre-wrap;margin-bottom:12px}
 .ui-modal-box input[type=text]{width:100%;margin-bottom:12px}
 .ui-modal-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px}
+/* A success message that does not stop the work: bottom right, below any dialog,
+   stays until dismissed or replaced by the next one (no timer to race). */
+.ui-notice{position:fixed;right:16px;bottom:16px;z-index:4500;max-width:min(440px,calc(100vw - 32px))}
+.ui-notice-card{display:flex;gap:10px;align-items:flex-start;background:var(--card);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:8px;padding:12px 8px 12px 14px;box-shadow:var(--sh-2);font-size:13px;line-height:1.45}
+.ui-notice-msg{flex:1;white-space:pre-line}
+.ui-notice-x{flex:none;min-width:28px;min-height:28px;border:0;background:transparent;color:var(--muted);font-size:18px;line-height:1;cursor:pointer;border-radius:6px}
+.ui-notice-x:hover{background:var(--bg);color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){.ui-notice-card{animation:uiNoticeIn .18s ease-out}}
+@keyframes uiNoticeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media print{.ui-notice{display:none}}
 
 /* ── utilities ──────────────────────────────────────────────────────────────
    What the inline styles used to say, as classes on SF-328's tokens and
@@ -784,6 +797,8 @@ table.sum td:first-child{width:30%;color:var(--muted)}
 .dlg-ov-hi{z-index:99999}
 .dlg-ov-lock{z-index:100000;background:rgba(20,26,34,.72)}
 .dlg-box{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:18px 20px;box-shadow:var(--sh-3);font-size:13px;line-height:1.5}
+/* A dialog never runs off the window: it scrolls inside itself, as .ui-modal-box does. */
+.dlg-ov>.dlg-box{max-height:calc(100vh - 32px);overflow:auto;box-sizing:border-box}
 .u-flex.u-flex{display:flex}
 .u-grid.u-grid{display:grid}
 .u-ib.u-ib{display:inline-block}
@@ -1131,6 +1146,21 @@ button.dash-tile{cursor:pointer}
 .tpl-cols span{position:absolute;top:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* !important: each row sets its own minimum height inline. */
 #tplView textarea{min-height:64px!important;line-height:1.45}
+/* One prime contract from the next: a rule across the page above each group
+   after the first, and the contract number in bold as the group's name. */
+#tplRows .ct-prime-group{border-top:0;margin-top:10px;padding-top:0}
+#tplRows .ct-prime-group+.ct-prime-group{border-top:3px solid var(--steel);margin-top:28px;padding-top:16px}
+#tplRows .ct-group-heading>button:first-child{font-weight:700;font-size:13.5px}
+/* Three lines (a name, a street, a city and ZIP) always fit without a scrollbar;
+   a browser without the lh unit keeps the 64px above. The label column widens
+   with the window so an auto-built label (name plus CAGE) is not cut off. */
+#tplView textarea{min-height:calc(3lh + 16px)!important}
+#tplRows input.tpl-lbl{width:clamp(150px,17vw,240px)}
+/* A Facility row has seven fields. On a narrow window they wrap onto a second
+   line, as a Performance row does, instead of squeezing the address to a
+   sliver and pushing the page sideways. The column headings go with the
+   single-line layout (tplColsSync drops them when a row wraps). */
+@media (max-width:1000px){#tplRows .tpl-fac-row{flex-wrap:wrap}#tplRows .tpl-fac-row>textarea{flex:1 1 240px;min-width:220px}}
 
 /* Below the one-column width the panel is a drawer over the form, opened
    from the form bar, so the form is not pushed a screen down by it. Screen
@@ -1205,7 +1235,7 @@ button.dash-tile{cursor:pointer}
 <svg id="icoSprite" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></symbol><symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.25"/><path d="M10.2 10.2l3.3 3.3"/></symbol><symbol id="i-save" viewBox="0 0 16 16"><path d="M3 2.8h7.8L13 5v8.2H3zM5.5 2.8v3.4h4.5V2.8M5.5 13.2V9.6h5v3.6"/></symbol><symbol id="i-folder" viewBox="0 0 16 16"><path d="M2 4.5a1 1 0 0 1 1-1h3l1.5 1.7H13a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></symbol><symbol id="i-refresh" viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.6-3.7M13 2.6v2.7h-2.7"/></symbol><symbol id="i-upload" viewBox="0 0 16 16"><path d="M8 10.5V3M5 5.8l3-3 3 3M2.8 10.5v2.2a.8.8 0 0 0 .8.8h8.8a.8.8 0 0 0 .8-.8v-2.2"/></symbol><symbol id="i-download" viewBox="0 0 16 16"><path d="M8 2.8v7.5M5 7.5l3 3 3-3M2.8 10.5v2.2a.8.8 0 0 0 .8.8h8.8a.8.8 0 0 0 .8-.8v-2.2"/></symbol><symbol id="i-book" viewBox="0 0 16 16"><path d="M3 2.8h7.5a2 2 0 0 1 2 2v8.4H5a2 2 0 0 1-2-2zM3 11.2a2 2 0 0 1 2-2h7.5"/></symbol><symbol id="i-lock" viewBox="0 0 16 16"><rect x="3.2" y="7" width="9.6" height="6.4" rx="1.2"/><path d="M5.3 7V5.2a2.7 2.7 0 0 1 5.4 0V7"/></symbol><symbol id="i-building" viewBox="0 0 16 16"><path d="M3.5 13.5v-10a.7.7 0 0 1 .7-.7h7.6a.7.7 0 0 1 .7.7v10M2 13.5h12M6.2 5.6h.1M9.7 5.6h.1M6.2 8.2h.1M9.7 8.2h.1M7 13.5v-2.6h2v2.6"/></symbol><symbol id="i-bank" viewBox="0 0 16 16"><path d="M2.5 6.2L8 2.8l5.5 3.4M3.5 6.5h9M4.5 6.8v4.6M8 6.8v4.6M11.5 6.8v4.6M2.8 13.2h10.4"/></symbol><symbol id="i-pin" viewBox="0 0 16 16"><path d="M8 14s4.3-3.9 4.3-7.4a4.3 4.3 0 0 0-8.6 0C3.7 10.1 8 14 8 14z"/><circle cx="8" cy="6.5" r="1.5"/></symbol><symbol id="i-pen" viewBox="0 0 16 16"><path d="M10.6 2.9l2.5 2.5-7.4 7.4-3.1.6.6-3.1zM9.2 4.3l2.5 2.5"/></symbol><symbol id="i-file" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4zM9 2.5v3h3"/></symbol><symbol id="i-file-text" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4zM9 2.5v3h3M6 8.6h4M6 10.9h4"/></symbol><symbol id="i-layers" viewBox="0 0 16 16"><path d="M8 2.8L2.5 5.7 8 8.6l5.5-2.9zM2.5 9.2L8 12.1l5.5-2.9"/></symbol><symbol id="i-guide" viewBox="0 0 16 16"><path d="M8 4.2C6.8 3.2 5 2.9 2.5 3v9.2c2.5-.1 4.3.2 5.5 1.2 1.2-1 3-1.3 5.5-1.2V3C11 2.9 9.2 3.2 8 4.2zM8 4.2v9.2"/></symbol><symbol id="i-shield" viewBox="0 0 16 16"><path d="M8 2.4l5 1.8v3.6c0 3-2 5-5 6-3-1-5-3-5-6V4.2z"/></symbol><symbol id="i-user" viewBox="0 0 16 16"><circle cx="8" cy="5.4" r="2.6"/><path d="M2.8 13.6c.5-2.6 2.5-4 5.2-4s4.7 1.4 5.2 4"/></symbol><symbol id="i-list" viewBox="0 0 16 16"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.6 4h.1M2.6 8h.1M2.6 12h.1"/></symbol><symbol id="i-trash" viewBox="0 0 16 16"><path d="M2.8 4.3h10.4M6.2 4.3V2.8h3.6v1.5M4.2 4.3l.6 8.4a.8.8 0 0 0 .8.8h4.8a.8.8 0 0 0 .8-.8l.6-8.4M6.7 7v3.8M9.3 7v3.8"/></symbol><symbol id="i-chart" viewBox="0 0 16 16"><path d="M2.8 13.2h10.4M4.8 13.2V8.5M8 13.2V3.5M11.2 13.2V6.5"/></symbol><symbol id="i-clipboard" viewBox="0 0 16 16"><rect x="3.5" y="3.2" width="9" height="10.3" rx="1.2"/><path d="M6 3.2v-.7h4v.7M6 7.2h4M6 10h4"/></symbol><symbol id="i-eye" viewBox="0 0 16 16"><path d="M1.8 8S4 3.8 8 3.8 14.2 8 14.2 8 12 12.2 8 12.2 1.8 8 1.8 8z"/><circle cx="8" cy="8" r="1.9"/></symbol><symbol id="i-sliders" viewBox="0 0 16 16"><path d="M2.5 4.5H9M12 4.5h1.5M2.5 11.5H4M7 11.5h6.5"/><circle cx="10.5" cy="4.5" r="1.5"/><circle cx="5.5" cy="11.5" r="1.5"/></symbol><symbol id="i-print" viewBox="0 0 16 16"><path d="M4.5 6V2.8h7V6M4.5 11.5H3.3a.8.8 0 0 1-.8-.8V6.8a.8.8 0 0 1 .8-.8h9.4a.8.8 0 0 1 .8.8v3.9a.8.8 0 0 1-.8.8h-1.2M4.5 9.5h7v4h-7z"/></symbol><symbol id="i-chev-left" viewBox="0 0 16 16"><path d="M10 3.5L5.5 8l4.5 4.5"/></symbol><symbol id="i-chev-right" viewBox="0 0 16 16"><path d="M6 3.5L10.5 8 6 12.5"/></symbol><symbol id="i-chev-down" viewBox="0 0 16 16"><path d="M3.5 6L8 10.5 12.5 6"/></symbol><symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5L6.5 12 13 4.5"/></symbol><symbol id="i-x" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></symbol><symbol id="i-panel" viewBox="0 0 16 16"><rect x="2.3" y="3" width="11.4" height="10" rx="1.2"/><path d="M9.8 3v10"/></symbol><symbol id="i-more" viewBox="0 0 16 16"><circle cx="3.5" cy="8" r=".6"/><circle cx="8" cy="8" r=".6"/><circle cx="12.5" cy="8" r=".6"/></symbol><symbol id="i-alert" viewBox="0 0 16 16"><path d="M8 2.6L14 13H2zM8 6.5v3.2M8 11.4h.1"/></symbol><symbol id="i-clip" viewBox="0 0 16 16"><path d="M12.6 7.4l-4.9 4.9a2.8 2.8 0 0 1-4-4l5.2-5.2a1.9 1.9 0 0 1 2.7 2.7L6.5 10.9a1 1 0 0 1-1.4-1.4l4.5-4.5"/></symbol><symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.2"/><path d="M10.5 5.5V3.7a1.2 1.2 0 0 0-1.2-1.2H3.7a1.2 1.2 0 0 0-1.2 1.2v5.6a1.2 1.2 0 0 0 1.2 1.2h1.8"/></symbol><symbol id="i-group" viewBox="0 0 16 16"><rect x="2.5" y="2.8" width="11" height="3.6" rx="1"/><rect x="2.5" y="9.6" width="11" height="3.6" rx="1"/></symbol><symbol id="i-send" viewBox="0 0 16 16"><path d="M13.5 2.5L2.5 7l4.2 1.8L8.5 13zM6.7 8.8l3-3"/></symbol><symbol id="i-compare" viewBox="0 0 16 16"><path d="M5 13.2V2.8M2.8 5L5 2.8 7.2 5M11 2.8v10.4M8.8 11l2.2 2.2 2.2-2.2"/></symbol><symbol id="i-undo" viewBox="0 0 16 16"><path d="M3 6.5h6.2a3.3 3.3 0 0 1 0 6.6H6M5.6 3.9L3 6.5l2.6 2.6"/></symbol><symbol id="i-calendar" viewBox="0 0 16 16"><rect x="2.6" y="3.4" width="10.8" height="10" rx="1.2"/><path d="M2.6 6.6h10.8M5.4 2.2v2.4M10.6 2.2v2.4"/></symbol><symbol id="i-mail" viewBox="0 0 16 16"><rect x="2.3" y="3.5" width="11.4" height="9" rx="1.2"/><path d="M2.6 4.5L8 8.6l5.4-4.1"/></symbol></svg>
 <header class="topbar" id="topBar">
   <div class="brand">DD254 Interactive <small id="topRelease"></small></div>
-  <div class="sub">Contract Security Classification Specification · DD Form 254 (Apr 2018)</div>
+  <div class="sub" title="Contract Security Classification Specification · DD Form 254 (Apr 2018)">Contract Security Classification Specification · DD Form 254 (Apr 2018)</div>
   <div class="sp"></div>
   <button type="button" class="btn ghost" id="navDash" onclick="topNavDash()">Dashboard</button>
   <button type="button" class="btn ghost" id="navSettings" onclick="topNavSettings()">Settings</button>
@@ -1314,6 +1344,7 @@ button.dash-tile{cursor:pointer}
   <div class="sp"></div>
   <div class="wizard-nav" id="wizardNav">
     <div id="stepErrorText" role="status"></div>
+    <div id="stepAnnounce" class="vh" role="status" aria-live="polite"></div>
     <button type="button" class="btn btn-prev" onclick="prevStep()" id="btnPrev"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chev-left"/></svg>Previous</button>
     <button type="button" class="btn btn-next" onclick="nextStep()" id="btnNext">Next</button>
   </div>
@@ -2139,14 +2170,14 @@ function i13PastePlain(e){
 /* The single version of record. Section banners used to carry the release they
    were written in, which read like competing version declarations; they were
    only ever history and have been removed. */
-const TOOL_VERSION='2.185';
+const TOOL_VERSION='2.186';
 /* The release name had a second, hand-typed copy in the header markup and it
    drifted: v1.14.0 shipped announcing itself as v1.12.0 on the one line a
    reviewer compares against the download. The header now renders from this
    constant, and make_build_facts.py refuses a build whose title, filename or any
    literal release string disagrees with it. The OMB expiry belongs to the
    form's information collection, so it sits beside the OMB number instead. */
-const RELEASE_VERSION='3.2.0';
+const RELEASE_VERSION='3.2.1';
 function releaseLabel(){ return 'DD254 Interactive v'+RELEASE_VERSION; }
 document.getElementById('toolVer').textContent='Tool v'+TOOL_VERSION;
 document.getElementById('releaseVer').textContent=releaseLabel();
@@ -2342,7 +2373,7 @@ function sanitizePdfText(t){return String(t==null?'':t).replace(/[\u2018\u2019\u
 <div class="rp-hdr" role="heading" aria-level="2">Cross-checks</div>
 <div class="rp-section">
 <h4 class="sev-error">Errors and required actions</h4>
-<div id="errorsPanel" role="alert" aria-live="assertive"><div class="check-item"><span class="ci-icon ci-pending">—</span><span class="ci-text">Complete form fields to see validation</span></div></div>
+<div id="errorsPanel"><div class="check-item"><span class="ci-icon ci-pending">—</span><span class="ci-text">Complete form fields to see validation</span></div></div>
 </div>
 <div class="rp-section">
 <h4>Item 3: original, revised or final</h4>
@@ -2350,7 +2381,7 @@ function sanitizePdfText(t){return String(t==null?'':t).replace(/[\u2018\u2019\u
 </div>
 <div class="rp-section">
 <h4 class="sev-warn">Recommendations and warnings</h4>
-<div id="warnsPanel" role="status" aria-live="polite"><div class="check-item"><span class="ci-icon ci-pending">—</span><span class="ci-text">No recommendations yet</span></div></div>
+<div id="warnsPanel"><div class="check-item"><span class="ci-icon ci-pending">—</span><span class="ci-text">No recommendations yet</span></div></div>
 </div>
 <div class="rp-section">
 <h4>Item 13 entries required</h4>
@@ -2437,6 +2468,18 @@ function rpCountsSync(){
     else{ t.removeAttribute('data-count'); t.removeAttribute('data-tone'); }
   });
   const d=document.getElementById('rpCountDesc'); if(d) d.textContent=e+' outstanding, '+wn+(wn===1?' recommendation':' recommendations');
+  /* The two panels used to be live regions re-drawn on every keystroke, the
+     errors one assertive, so a screen reader could be cut off mid-word by the
+     whole list. Now only a change in the counts is spoken, once typing pauses;
+     the panels themselves are read when visited. Opening a draft says nothing. */
+  const an=document.getElementById('checkAnnounce'), key=e+'/'+wn;
+  if(an&&an.dataset.k!==key){
+    const first=(an.dataset.k===undefined); an.dataset.k=key;
+    clearTimeout(window.__checkAnnT);
+    if(!first) window.__checkAnnT=setTimeout(function(){
+      an.textContent=(e?e+(e===1?' error':' errors'):'No errors')+', '+(wn?wn+(wn===1?' recommendation':' recommendations'):'no recommendations');
+    },900);
+  }
 }
 /* The right panel's three panes are tabs (owner, December 2026). The choice
    is not stored: every page load opens on Cross-checks, so no choice made
@@ -4762,7 +4805,7 @@ function tplPackImport(ev){
     if(typeof bkMark==='function') bkMark();
     audLog('','','template-pack-imported',
       (pack.owner?('from '+pack.owner+': '):'')+n+' change(s) across '+picked.map(function(k){return PACK_LABEL[k];}).join(', '));
-    alert('✓ Imported '+n+' template change'+(n===1?'':'s')+'.\n\n'+picked.map(function(k){
+    uiNotice('✓ Imported '+n+' template change'+(n===1?'':'s')+'.\n\n'+picked.map(function(k){
       const p=plans[k];
       return PACK_LABEL[k]+': '+p.update.length+' updated, '+p.add.length+' added'
         +(p.rename.length?', '+p.rename.length+' kept alongside yours':'');
@@ -5911,7 +5954,21 @@ async function dashSaveNow(){
 }
 
 /* views */
-function showDashView(){ if(DASH.current){ dashSaveNow(); if(typeof tplHarvestPerf==='function') tplHarvestPerf(); } document.body.classList.add('dash-mode'); dashRenderCards(); }
+function showDashView(){ const back=DASH.current; if(DASH.current){ dashSaveNow(); if(typeof tplHarvestPerf==='function') tplHarvestPerf(); } document.body.classList.add('dash-mode'); const p=dashRenderCards(); if(back&&p&&typeof p.then==='function') p.then(function(){ dashReturnTo(back); }); }
+/* Back on the dashboard, the draft just left is brought into view and its Open
+   button takes the focus, so the preparer (and a screen reader) carries on from
+   the same place in a long list instead of the top of the page. Nothing moves
+   if another view took over meanwhile, another draft was opened, or the card
+   is filtered out. Instant scroll, so reduced motion is respected. */
+function dashReturnTo(id){
+  const host=document.getElementById('dashCards');
+  if(!host||host.style.display==='none'||!document.body.classList.contains('dash-mode')||DASH.current!==id) return;
+  const card=Array.from(host.querySelectorAll('.dash-card')).find(function(c){ return c.dataset.id===id; });
+  const open=card&&card.querySelector('.dash-card-acts .dash-btn-primary');
+  if(!open) return;
+  if(typeof card.scrollIntoView==='function') card.scrollIntoView({block:'center'});
+  open.focus({preventScroll:true});
+}
 function showFormView(){ document.body.classList.remove('dash-mode'); const b=document.getElementById('draftBar'); if(b) b.style.display='block'; }
 
 /* actions */
@@ -5968,6 +6025,38 @@ function uiModal(kind, message, defVal){
   });
 }
 function uiPrompt(msg,defVal){ return uiModal('prompt',msg,defVal); }
+/* Success messages used to stop the work with the browser's alert. The notice
+   region is in the page from the start, so a screen reader hears the text when
+   it arrives. Errors and refusals still use a dialog that must be answered.
+   Dismissing it (the button or Escape) puts the focus back where the work was:
+   the control focused when the notice appeared, else the one Tab came from. */
+function uiNotice(message){
+  const host=document.getElementById('uiNotice'); if(!host){ alert(message); return; }
+  const from=document.activeElement;
+  host.textContent='';
+  const card=document.createElement('div'); card.className='ui-notice-card';
+  const msg=document.createElement('div'); msg.className='ui-notice-msg'; msg.textContent=message;
+  const x=document.createElement('button'); x.type='button'; x.className='ui-notice-x';
+  x.setAttribute('aria-label','Dismiss this message'); x.textContent='\u00d7';
+  let came=null;
+  x.addEventListener('focus',function(e){ if(e.relatedTarget&&!host.contains(e.relatedTarget)) came=e.relatedTarget; });
+  x.onclick=function(){
+    const had=host.contains(document.activeElement);
+    host.textContent='';
+    if(!had) return;
+    [from,came].some(function(el){
+      if(!el||el===document.body||!el.isConnected||host.contains(el)||typeof el.focus!=='function') return false;
+      el.focus(); return document.activeElement===el;
+    });
+  };
+  card.addEventListener('keydown',function(e){ if(e.key==='Escape'){ e.stopPropagation(); x.onclick(); } });
+  card.appendChild(msg); card.appendChild(x); host.appendChild(card);
+}
+/* The OK-only dialog. It was called in 27 places but never defined, so 17
+   messages never appeared and 6 calls threw - one of them stopped a SAP
+   subcontract issue partway instead of warning and carrying on (owner
+   approved the fix, 2026-12-08). */
+function uiAlert(msg){ return uiModal('alert',msg); }
 function uiConfirm(msg){ return uiModal('confirm',msg); }
 /* More than two answers. Resolves the chosen value; Escape resolves null, the
    same as a Cancel choice, so dismissing the dialog is never the action that
@@ -6996,7 +7085,8 @@ const MAIL_FIELDS=[
   ['stage','Solicitation, Original, Revision n or Final'],
   ['type','Contract type'],
   ['title','DD-254 title'],
-  ['contract','Contract or solicitation number'],
+  ['contract','Item 2a number, then 2b or 2c: 1234 - 5678 (several joined with AND)'],
+  ['order','Task order, BPA call or delivery order number'],
   ['requestor','Requestor'],
   ['contractor','Contractor'],
   ['count','How many DD-254s the e-mail covers'],
@@ -7023,30 +7113,36 @@ function mailStageName(r){
   const n=(typeof dashRevNumberOf==='function')?dashRevNumberOf(r):0;
   return n?'Revision '+n:'Revision';
 }
+/* One DD-254's numbers the way the owner reads them (8 December 2026): the
+   Item 2a number, then the 2b number or, with no 2b, the 2c number, as
+   "1234 - 5678". A DD-254 holding only one of them shows that one. An e-mail
+   covering several lists each pair once, joined with AND. The task order has
+   its own field, {order}: it is not an Item 2 number. */
 function mailContractOf(r){
   const t=(((r||{}).workspace||{}).texts)||{};
   const g=function(k){ return String(t[k]||'').trim(); };
-  if(dashStageOf(r)==='sol'&&g('i2c')) return g('i2c');
-  const parts=[g('i2a'),g('iEffort'),g('i2b')].filter(Boolean);
-  return parts.length?parts.join(' / '):String(((r||{}).meta||{}).contract||'').trim();
+  const parts=[g('i2a'),g('i2b')||g('i2c')].filter(Boolean);
+  return parts.length?parts.join(' - '):String(((r||{}).meta||{}).contract||'').trim();
 }
+function mailOrderOf(r){ return String(((((r||{}).workspace||{}).texts)||{}).iEffort||'').trim(); }
 function mailFieldValues(records){
   records=(records||[]).filter(Boolean);
-  const each=function(fn){
+  const each=function(fn,sep){
     const seen={}, out=[];
     records.forEach(function(r){
       let v=''; try{ v=String(fn(r)||'').trim(); }catch(e){ v=''; }
       const k=v.toLowerCase();
       if(v&&!seen[k]){ seen[k]=1; out.push(v); }
     });
-    return out.join(', ');
+    return out.join(sep||', ');
   };
   return {
     template:each(function(r){ return (typeof dashCopyTplLabel==='function')?dashCopyTplLabel(r):''; }),
     stage:each(mailStageName),
     type:each(function(r){ return r.ctType; }),
     title:records.length===1?(String(records[0].title||'').trim()||'DD Form 254'):records.length+' selected records',
-    contract:each(mailContractOf),
+    contract:each(mailContractOf,' AND '),
+    order:each(mailOrderOf),
     requestor:each(function(r){ return (typeof dashBatchWho==='function')?dashBatchWho(r):(r.requestedByName||r.requestedBy); }),
     contractor:each(function(r){ return (r.meta||{}).contractor; }),
     count:String(records.length)};
@@ -7979,7 +8075,7 @@ async function fullRestoreData(data){
       bkMark();
       if(typeof dashRenderCards==='function') dashRenderCards();
       audLog('','','full-restore',(replaceAll?'replace-all: ':'merge: ')+summary+'; '+nD+' drafts from '+String(data.exported||'').substring(0,10));
-      alert('Restore complete.\n\n'+(replaceAll?'Every template list was replaced with the backup\u2019s.':(picked.length?summary.split('; ').join('\n'):'No template library was changed.'))+'\n\n'+nD+' draft(s) added or overwritten by ID.');
+      uiNotice('Restore complete.\n\n'+(replaceAll?'Every template list was replaced with the backup\u2019s.':(picked.length?summary.split('; ').join('\n'):'No template library was changed.'))+'\n\n'+nD+' draft(s) added or overwritten by ID.');
       return true;
   }catch(err){ window.BK_RESTORING=false; alert('Restore failed: '+err); return false; }
 }
@@ -10443,7 +10539,7 @@ async function dashRecountAll(){
   const res=await dashRecountDrafts(drafts);
   audLog('','','recount',res.changed+' of '+drafts.length+' draft(s) updated'+(res.failed?'; '+res.failed+' could not be checked':''));
   await dashRenderCards();
-  alert('Recount complete: '+res.changed+' of '+drafts.length+' draft(s) had stale counts.'+(res.failed?'\n\n'+res.failed+' draft(s) could not be checked and were left unchanged.':''));
+  uiNotice('Recount complete: '+res.changed+' of '+drafts.length+' draft(s) had stale counts.'+(res.failed?'\n\n'+res.failed+' draft(s) could not be checked and were left unchanged.':''));
 }
 /* Card counts are snapshots taken under the rules of the version that saved
    them, so after an update a queue could look clean when it is not, or blocked
@@ -11388,6 +11484,14 @@ async function dashDuplicate(id){
   rec.workspace.texts.iEffort=cpOrder;
   rec.workspace.checks.iStandalone=cpOrder?dd254OrderStandalone((ans.party||{}).prime,cpOrder):false;
   if(rec.workspace.texts.item13!=null) rec.workspace.texts.item13=supText(rec.workspace.texts.item13,supWant(cpOrder,rec.workspace.checks.iStandalone));
+  /* Owner, 8 December 2026: "stop 18f from copying when a contract is copied in
+     the workflow". v2.26.0 took the original's 18f off but let the template the
+     copy is rebuilt from supply its own; a template captured from a form
+     carries that form's 18f, so it still arrived on the copy. A copy now starts
+     with no 18f whatever it was built from. Items 18a to 18e stay. A Revision
+     is not a copy and keeps its 18f, and a new DD-254 made from a template is
+     not a copy either. */
+  rec.workspace.checks.dist18f=false; rec.workspace.texts.dist18fOther='';
   /* Item 3 records when THIS DD-254 was issued and revised. None of that has
      happened to the copy, so it starts with those dates empty rather than
      inheriting the original's. */
@@ -13423,7 +13527,9 @@ function ctOrderSeedFromPrime(o,templates){
   const prime=ctLatestSource(ctSourceCandidates(o,'prime',templates));
   const t=prime?JSON.parse(JSON.stringify(prime)):{data:ctBlankData()};
   t.ioId=ioNewId();
-  t.label=(o.orderType||'Order')+' '+(o.number||'')+' — '+(prime&&prime.label?prime.label:'order DD-254');
+  /* Named by its numbers, order then prime (owner, 8 December 2026), not by the
+     prime template's own name, which repeated the contract number. */
+  t.label=(o.orderType||'Order')+' '+(o.number||'')+' — '+(String(o.primeContract||'').trim()||(prime&&prime.label)||'order DD-254');
   t.data=t.data||ctBlankData();
   t.data.primeContract=o.primeContract;
   t.data.taskOrder=o.number;
@@ -13655,7 +13761,7 @@ function ctRepoRender(force){
     const open=CT_REPO_VIEW.open[g.key]!==false;
     const primeRows=g.sources.filter(function(x){return !(x.t.data||{}).taskOrder;}),primary=primeRows[0],program=ctPrimeProgram(g.prime,arr);
     let html='<section class="ct-prime-group u-bt u-pt8 u-mt10" data-prime="'+tplEsc(g.key)+'">'
-      +'<div class="ct-group-heading u-flex u-ac u-g10 u-wrap u-fs12 u-mb8"><button type="button" class="dash-btn u-mw100 u-wsn u-tl u-wrapany" aria-expanded="'+open+'" onclick="ctRepoToggle('+gi+')">'+(open?'▼ ':'▶ ')+tplEsc(g.prime+(primary?' · '+primary.t.label:''))+'</button>'+(program?'<span>'+tplEsc(program)+'</span>':'')+'<span>'+g.orders.length+' task orders / BPAs / delivery orders</span>'+(g.key?'<button type="button" class="dash-btn u-mlauto" onclick="ctOrderAddPanel('+gi+')">＋ Add task order</button>':'')+'</div>';
+      +'<div class="ct-group-heading u-flex u-ac u-g10 u-wrap u-fs12 u-mb8"><button type="button" class="dash-btn u-mw100 u-wsn u-tl u-wrapany" aria-expanded="'+open+'" onclick="ctRepoToggle('+gi+')">'+(open?'▼ ':'▶ ')+tplEsc(g.prime)+'</button>'+(program?'<span>'+tplEsc(program)+'</span>':'')+'<span>'+g.orders.length+' task orders / BPAs / delivery orders</span>'+(g.key?'<button type="button" class="dash-btn u-mlauto" onclick="ctOrderAddPanel('+gi+')">＋ Add task order</button>':'')+'</div>';
     if(open){
       html+='<div class="u-bl-line u-pl12">';
       const displayed=new Set();
@@ -17633,7 +17739,7 @@ async function tplIoApply(kind,table){
   if(!(await tplSave(storeKey,out)))return alert('The upload was not confirmed saved.');
   dashTplEdit(kind);
   audLog('','','template-upload',kind+': '+updates.length+' updated, '+adds.length+' added'+(dec.del?', '+missing.length+' deleted':''));
-  alert('Upload applied: '+updates.length+' updated, '+adds.length+' added'+(dec.del?', '+missing.length+' deleted':'')+(skipped?', '+skipped+' skipped':'')+'.');
+  uiNotice('Upload applied: '+updates.length+' updated, '+adds.length+' added'+(dec.del?', '+missing.length+' deleted':'')+(skipped?', '+skipped+' skipped':'')+'.');
 }
 function tplIoUpload(ev,kind){
   const f=ev.target.files[0]; ev.target.value=''; if(!f) return;
@@ -17759,9 +17865,9 @@ async function dashTplEdit(kind){
     if(kind==='fac'){
       const csoOpts='<option value="">— 6c CSO: none —</option>'+csoArr.map(function(x){return '<option'+(t.csoLabel===x.label?' selected':'')+' value="'+tplEsc(x.label)+'">'+tplEsc(x.label||x.name)+'</option>';}).join('');
       const certOpts='<option value="">— 17 certifier: none —</option>'+certArr.map(function(x){return '<option'+(t.certLabel===x.label?' selected':'')+' value="'+tplEsc(x.label)+'">'+tplEsc(x.label||x.name)+'</option>';}).join('');
-      return '<div class="u-flex u-g8 u-mb6 u-as u-bg-card u-bd u-r u-p8">'
+      return '<div class="tpl-fac-row u-flex u-g8 u-mb6 u-as u-bg-card u-bd u-r u-p8">'
       +mv(i)
-      +'<input type="text" value="'+tplEsc(t.label)+'" placeholder="Label (e.g. Huntsville plant)" class="u-fs12" style="width:150px;" oninput="TPL_EDIT['+i+'].label=this.value">'
+      +'<input type="text" value="'+tplEsc(t.label)+'" placeholder="Label (e.g. Huntsville plant)" class="u-fs12 tpl-lbl" oninput="TPL_EDIT['+i+'].label=this.value">'
       +'<textarea placeholder="6a — Facility name, address, ZIP" class="u-f1 u-fs12" style="min-height:48px;" oninput="TPL_EDIT['+i+'].text=this.value">'+tplEsc(t.text)+'</textarea>'
       +'<input type="text" class="tpl-cage u-fs12" value="'+tplEsc(t.cage)+'" placeholder="6b CAGE" maxlength="5" style="width:74px;" oninput="TPL_EDIT['+i+'].cage=this.value;dashTplCageCheck()">'
       +'<input type="text" value="'+tplEsc(t.email||'')+'" placeholder="FSO e-mail" title="Contractor FSO e-mail — workflow only, never printed on the form" class="u-fs12" style="width:170px;" oninput="TPL_EDIT['+i+'].email=this.value">'
@@ -17772,7 +17878,7 @@ async function dashTplEdit(kind){
     if(kind==='cert'){
       return '<div class="u-flex u-g6 u-mb6 u-as u-bg-card u-bd u-r u-p8 u-wrap">'
       +mv(i)
-      +'<input type="text" value="'+tplEsc(t.label)+'" placeholder="Label (e.g. J. Doe — Huntsville)" class="u-fs12" style="width:150px;" oninput="TPL_EDIT['+i+'].label=this.value">'
+      +'<input type="text" value="'+tplEsc(t.label)+'" placeholder="Label (e.g. J. Doe — Huntsville)" class="u-fs12 tpl-lbl" oninput="TPL_EDIT['+i+'].label=this.value">'
       +'<input type="text" value="'+tplEsc(t.name)+'" placeholder="17a Name (Last, First, MI)" class="u-fs12" style="width:160px;" oninput="TPL_EDIT['+i+'].name=this.value">'
       +'<input type="text" value="'+tplEsc(t.title)+'" placeholder="17b Title" class="u-fs12" style="width:140px;" oninput="TPL_EDIT['+i+'].title=this.value">'
       +'<textarea placeholder="17c Address incl. ZIP" class="u-f1 u-fs12" style="min-width:180px;min-height:40px;" oninput="TPL_EDIT['+i+'].address=this.value">'+tplEsc(t.address)+'</textarea>'
@@ -17786,7 +17892,7 @@ async function dashTplEdit(kind){
          and the shortfall came entirely out of the one flexible child. */
       return '<div class="u-flex u-wrap u-g8 u-mb6 u-as u-bg-card u-bd u-r u-p8">'
       +mv(i)
-      +'<input type="text" value="'+tplEsc(t.label)+'" placeholder="Label (auto from name/CAGE — editable)" class="u-fs12" style="width:180px;" oninput="TPL_EDIT['+i+'].label=this.value">'
+      +'<input type="text" value="'+tplEsc(t.label)+'" placeholder="Label (auto from name/CAGE — editable)" class="u-fs12 tpl-lbl" style="min-width:180px;" oninput="TPL_EDIT['+i+'].label=this.value">'
       /* The address is the largest value in this row and was its only flexible
          child, so every field added beside it came out of this width — at eight
          siblings it collapsed to one character per line. It now refuses to go
@@ -17928,7 +18034,7 @@ async function dashTplEdit(kind){
     }
     return '<div class="u-flex u-g8 u-mb6 u-ac u-bg-card u-bd u-r u-p8 u-wrap">'
       +mv(i)
-      +'<input type="text" value="'+tplEsc(t.label)+'" placeholder="Label (e.g. E-Bos)" class="u-fs12" style="width:120px;" oninput="TPL_EDIT['+i+'].label=this.value">'
+      +'<input type="text" value="'+tplEsc(t.label)+'" placeholder="Label (e.g. E-Bos)" class="u-fs12 tpl-lbl" oninput="TPL_EDIT['+i+'].label=this.value">'
       +'<input type="text" value="'+tplEsc(t.name)+'" placeholder="CSO name (e.g. DCSA Boston Field Office)" class="u-f1 u-fs12" style="min-width:180px;" oninput="TPL_EDIT['+i+'].name=this.value">'
       +'<input type="text" value="'+tplEsc(t.address)+'" placeholder="Address, ZIP" class="u-fs12" style="flex:1.4;min-width:200px;" oninput="TPL_EDIT['+i+'].address=this.value">'
       +'<input type="text" value="'+tplEsc(t.phone)+'" placeholder="Phone" class="u-fs12" style="width:120px;" oninput="TPL_EDIT['+i+'].phone=this.value">'
@@ -19303,6 +19409,15 @@ function showStep(n){
   const se=document.getElementById('stepErrorText'); if(se) se.textContent='';
   renderWpDots();
   if(typeof apply508==='function') apply508();
+  /* Previous and Next used to change the section in silence: the new heading
+     is on screen, but nothing told a screen reader where it now was. Only a
+     real change is announced, so opening a draft does not speak. */
+  const ann=document.getElementById('stepAnnounce');
+  if(ann&&ann.dataset.step!==String(WIZ_STEP)){
+    const nm=WP_NAMES[WIZ_STEP];
+    if(ann.dataset.step!==undefined) ann.textContent='Step '+(WIZ_STEP+1)+' of '+WIZ_TOTAL+(nm?': '+nm[0]+', '+nm[1].replace('–',' to '):'');
+    ann.dataset.step=String(WIZ_STEP);
+  }
   try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){}
   if(typeof run==='function') run();
 }
@@ -20179,6 +20294,8 @@ document.addEventListener('DOMContentLoaded',()=>{
 
 </script>
 
+<div id="uiNotice" class="ui-notice" role="status" aria-live="polite"></div>
+<div id="checkAnnounce" class="vh" role="status" aria-live="polite"></div>
 </body>
 </html>
 <script>
