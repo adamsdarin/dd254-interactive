@@ -20,7 +20,7 @@
 -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DD254 Interactive v3.1.0</title>
+<title>DD254 Interactive v3.2.0</title>
 <style id="sf328Design">
 /* ── THE STYLESHEET ── v3.0.0
    Every rule the page uses, in one place: SF-328's tokens, the base and form
@@ -74,7 +74,7 @@ body{font:14px/1.5 "Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,san
    pickers, select pop-ups, scrollbars) have to be told so; without this they
    follow the page's dark scheme and draw dark widgets on the light sheet. */
 .fw{color-scheme:light}
-.sec-row{display:flex;gap:10px;flex-wrap:wrap}.sc{flex:1;min-width:180px}.sc2{flex:2}.sc3{flex:3}.inst-box summary{cursor:pointer;font-weight:bold;color:var(--info);list-style:none;display:flex;align-items:center;gap:5px;user-select:none}.inst-box summary::before{content:'';flex:none;width:6px;height:6px;margin:0 3px 1px 1px;border-right:1.75px solid currentColor;border-bottom:1.75px solid currentColor;transform:rotate(-45deg);transition:transform .15s}.inst-box[open]>summary::before{transform:rotate(45deg);margin-bottom:3px}.inst-box p{margin:3px 0;line-height:1.5}.inst-box ul{padding-left:14px;margin:3px 0}.inst-box li{margin-bottom:2px}input.dis,textarea.dis{background:var(--disabled-bg);color:var(--disabled);cursor:not-allowed}textarea{resize:vertical;min-height:55px}input.df{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-variant-numeric:tabular-nums;width:124px}.hint{font-size:12px;color:var(--muted);margin-top:2px}.req{color:var(--req-red)}.sub-lbl{font-size:11px;font-weight:bold;color:var(--label);margin:6px 0 2px;display:flex;align-items:center;gap:4px}.sub-ltr{background:var(--light);border:1px solid var(--border);padding:1px 4px;border-radius:2px;font-size:10px;color:var(--navy);font-weight:bold}.alert.show{display:block}.alert strong{display:block;margin-bottom:1px}.yn input[type=radio]{accent-color:var(--blue);width:15px;height:15px;flex:none}.crev{margin-top:7px;padding:8px 10px;border:1px dashed var(--steel);border-radius:4px;background:var(--info-bg);display:none}.crev.show{display:block}.cbgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px;align-items:start}.cbgrid.one{grid-template-columns:1fr}.cbcol{display:flex;flex-direction:column;gap:5px;min-width:0}.cbi:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(43,52,64,.18)}.cbi.dis{opacity:.4;cursor:not-allowed;pointer-events:none;background:var(--disabled-bg)}.cbi.conflict{background:var(--req-bg);border-color:var(--req-red)}.cbi input[type=checkbox]{accent-color:var(--navy);margin-top:2px;flex-shrink:0;pointer-events:none}.cbl .cd{color:var(--label)}.cbi-rules{font-size:9.5px;margin-top:3px;display:none}.cbi.on .cbi-rules{display:block}.cbi-rules .rr,.cbi-rules .rw,.cbi-rules .rn{color:var(--muted);background:var(--bg);border-radius:4px;padding:2px 6px;margin:2px 0;display:block}.cbi-rules .rr{color:var(--ink)}.distrow{display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:1px dotted var(--border);font-size:11.5px}.distrow:last-child{border:none}.distrow input[type=checkbox]{accent-color:var(--navy);width:13px;height:13px}.bparea{margin-top:6px}
+.sec-row{display:flex;gap:10px;flex-wrap:wrap}.sc{flex:1;min-width:180px}.sc2{flex:2}.sc3{flex:3}.inst-box summary{cursor:pointer;font-weight:bold;color:var(--info);list-style:none;display:flex;align-items:center;gap:5px;user-select:none}.inst-box summary::before{content:'';flex:none;width:6px;height:6px;margin:0 3px 1px 1px;border-right:1.75px solid currentColor;border-bottom:1.75px solid currentColor;transform:rotate(-45deg);transition:transform .15s}.inst-box[open]>summary::before{transform:rotate(45deg);margin-bottom:3px}.inst-box p{margin:3px 0;line-height:1.5}.inst-box ul{padding-left:14px;margin:3px 0}.inst-box li{margin-bottom:2px}input.dis,textarea.dis{background:var(--disabled-bg);color:var(--disabled);cursor:not-allowed}textarea{resize:vertical;min-height:55px}input.df{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-variant-numeric:tabular-nums;width:124px}.hint{font-size:12px;color:var(--muted);margin-top:2px}.req{color:var(--req-red)}.sub-lbl{font-size:11px;font-weight:bold;color:var(--label);margin:6px 0 2px;display:flex;align-items:center;gap:4px}.sub-ltr{background:var(--light);border:1px solid var(--border);padding:1px 4px;border-radius:2px;font-size:10px;color:var(--navy);font-weight:bold}.alert.show{display:block}.alert strong{display:block;margin-bottom:1px}.yn input[type=radio]{accent-color:var(--blue);width:15px;height:15px;flex:none}.crev{margin-top:7px;padding:8px 10px;border:1px dashed var(--steel);border-radius:4px;background:var(--info-bg);display:none}.crev.show{display:block}.cbgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px;align-items:start}.cbgrid.one{grid-template-columns:1fr}.cbcol{display:flex;flex-direction:column;gap:5px;min-width:0}.cbi:focus,.cbi:has(>input:focus-visible){border-color:var(--navy);box-shadow:0 0 0 3px rgba(43,52,64,.18)}.cbi.dis{opacity:.4;cursor:not-allowed;pointer-events:none;background:var(--disabled-bg)}.cbi.conflict{background:var(--req-bg);border-color:var(--req-red)}.cbi input[type=checkbox]{accent-color:var(--navy);margin-top:2px;flex-shrink:0;pointer-events:none}.cbl .cd{color:var(--label)}.cbi-rules{font-size:9.5px;margin-top:3px;display:none}.cbi.on .cbi-rules{display:block}.cbi-rules .rr,.cbi-rules .rw,.cbi-rules .rn{color:var(--muted);background:var(--bg);border-radius:4px;padding:2px 6px;margin:2px 0;display:block}.cbi-rules .rr{color:var(--ink)}.distrow{display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:1px dotted var(--border);font-size:11.5px}.distrow:last-child{border:none}.distrow input[type=checkbox]{accent-color:var(--navy);width:13px;height:13px}.bparea{margin-top:6px}
 /* Print is the form alone. !important where scripts write display inline
    (the panel column, the review notes, the alerts) or a screen rule could
    otherwise show what paper must not carry (the instructions). */
@@ -360,6 +360,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--blue)}
 .dash-filters select{width:auto;max-width:200px;font-size:13px;padding:4px 8px}
 .flabel{font-size:12px;font-weight:600;color:var(--muted)}
 #backupStatus{cursor:pointer}
+.cal-btn{min-width:28px;min-height:24px}
 /* Settings, a template library and the manager rollup are pages of their own.
    The dashboard's toolbar, status filters and storage line belong to the list
    of DD-254s and used to stay on screen above them; #dashWrap[data-sub] is set
@@ -752,7 +753,7 @@ body.wiz-scroll .panel-col{grid-column:2;grid-row:1 / span 2}
 .set-check-name{font-size:13px;font-weight:600}
 .set-check-help{display:block}
 .set-card input.set-num{width:90px}
-.set-card input.set-text{width:100%;max-width:320px}
+.set-card input.set-text{width:100%;max-width:320px}.set-card .set-text.set-wide{width:100%;max-width:none;box-sizing:border-box;font:inherit}.set-card textarea.set-text.set-wide{min-height:7em;resize:vertical;line-height:1.45}.set-mail-fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px 16px;margin:2px 0 8px}.set-mail-preview{border:1px solid var(--line,#d6dbe1);border-radius:6px;padding:8px 10px;background:var(--bg,#f6f8fa);color:var(--ink);font-size:12px;margin-bottom:8px}.set-mail-preview pre{white-space:pre-wrap;font:inherit;margin:6px 0 0}
 .set-foot{margin:6px 0 12px}
 table.sum{border-collapse:collapse;width:100%;font-size:13px}
 table.sum th,table.sum td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
@@ -1198,7 +1199,7 @@ button.dash-tile{cursor:pointer}
 
 </head>
 <body>
-<a href="#mainFormContent" class="btn primary" style="position:absolute;left:-9999px;top:0;z-index:9999;" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'">Skip to form content</a>
+<a href="#mainFormContent" class="btn primary" style="position:absolute;left:-9999px;top:0;z-index:9999;" onclick="a11ySkip(event)" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'">Skip to form content</a>
 <!-- One icon set for the tool's own chrome: 16px, drawn with the text colour
      (ic(name) in script, .ico in the sheet). Not used on the DD-254 itself. -->
 <svg id="icoSprite" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></symbol><symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.25"/><path d="M10.2 10.2l3.3 3.3"/></symbol><symbol id="i-save" viewBox="0 0 16 16"><path d="M3 2.8h7.8L13 5v8.2H3zM5.5 2.8v3.4h4.5V2.8M5.5 13.2V9.6h5v3.6"/></symbol><symbol id="i-folder" viewBox="0 0 16 16"><path d="M2 4.5a1 1 0 0 1 1-1h3l1.5 1.7H13a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></symbol><symbol id="i-refresh" viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.6-3.7M13 2.6v2.7h-2.7"/></symbol><symbol id="i-upload" viewBox="0 0 16 16"><path d="M8 10.5V3M5 5.8l3-3 3 3M2.8 10.5v2.2a.8.8 0 0 0 .8.8h8.8a.8.8 0 0 0 .8-.8v-2.2"/></symbol><symbol id="i-download" viewBox="0 0 16 16"><path d="M8 2.8v7.5M5 7.5l3 3 3-3M2.8 10.5v2.2a.8.8 0 0 0 .8.8h8.8a.8.8 0 0 0 .8-.8v-2.2"/></symbol><symbol id="i-book" viewBox="0 0 16 16"><path d="M3 2.8h7.5a2 2 0 0 1 2 2v8.4H5a2 2 0 0 1-2-2zM3 11.2a2 2 0 0 1 2-2h7.5"/></symbol><symbol id="i-lock" viewBox="0 0 16 16"><rect x="3.2" y="7" width="9.6" height="6.4" rx="1.2"/><path d="M5.3 7V5.2a2.7 2.7 0 0 1 5.4 0V7"/></symbol><symbol id="i-building" viewBox="0 0 16 16"><path d="M3.5 13.5v-10a.7.7 0 0 1 .7-.7h7.6a.7.7 0 0 1 .7.7v10M2 13.5h12M6.2 5.6h.1M9.7 5.6h.1M6.2 8.2h.1M9.7 8.2h.1M7 13.5v-2.6h2v2.6"/></symbol><symbol id="i-bank" viewBox="0 0 16 16"><path d="M2.5 6.2L8 2.8l5.5 3.4M3.5 6.5h9M4.5 6.8v4.6M8 6.8v4.6M11.5 6.8v4.6M2.8 13.2h10.4"/></symbol><symbol id="i-pin" viewBox="0 0 16 16"><path d="M8 14s4.3-3.9 4.3-7.4a4.3 4.3 0 0 0-8.6 0C3.7 10.1 8 14 8 14z"/><circle cx="8" cy="6.5" r="1.5"/></symbol><symbol id="i-pen" viewBox="0 0 16 16"><path d="M10.6 2.9l2.5 2.5-7.4 7.4-3.1.6.6-3.1zM9.2 4.3l2.5 2.5"/></symbol><symbol id="i-file" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4zM9 2.5v3h3"/></symbol><symbol id="i-file-text" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4zM9 2.5v3h3M6 8.6h4M6 10.9h4"/></symbol><symbol id="i-layers" viewBox="0 0 16 16"><path d="M8 2.8L2.5 5.7 8 8.6l5.5-2.9zM2.5 9.2L8 12.1l5.5-2.9"/></symbol><symbol id="i-guide" viewBox="0 0 16 16"><path d="M8 4.2C6.8 3.2 5 2.9 2.5 3v9.2c2.5-.1 4.3.2 5.5 1.2 1.2-1 3-1.3 5.5-1.2V3C11 2.9 9.2 3.2 8 4.2zM8 4.2v9.2"/></symbol><symbol id="i-shield" viewBox="0 0 16 16"><path d="M8 2.4l5 1.8v3.6c0 3-2 5-5 6-3-1-5-3-5-6V4.2z"/></symbol><symbol id="i-user" viewBox="0 0 16 16"><circle cx="8" cy="5.4" r="2.6"/><path d="M2.8 13.6c.5-2.6 2.5-4 5.2-4s4.7 1.4 5.2 4"/></symbol><symbol id="i-list" viewBox="0 0 16 16"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.6 4h.1M2.6 8h.1M2.6 12h.1"/></symbol><symbol id="i-trash" viewBox="0 0 16 16"><path d="M2.8 4.3h10.4M6.2 4.3V2.8h3.6v1.5M4.2 4.3l.6 8.4a.8.8 0 0 0 .8.8h4.8a.8.8 0 0 0 .8-.8l.6-8.4M6.7 7v3.8M9.3 7v3.8"/></symbol><symbol id="i-chart" viewBox="0 0 16 16"><path d="M2.8 13.2h10.4M4.8 13.2V8.5M8 13.2V3.5M11.2 13.2V6.5"/></symbol><symbol id="i-clipboard" viewBox="0 0 16 16"><rect x="3.5" y="3.2" width="9" height="10.3" rx="1.2"/><path d="M6 3.2v-.7h4v.7M6 7.2h4M6 10h4"/></symbol><symbol id="i-eye" viewBox="0 0 16 16"><path d="M1.8 8S4 3.8 8 3.8 14.2 8 14.2 8 12 12.2 8 12.2 1.8 8 1.8 8z"/><circle cx="8" cy="8" r="1.9"/></symbol><symbol id="i-sliders" viewBox="0 0 16 16"><path d="M2.5 4.5H9M12 4.5h1.5M2.5 11.5H4M7 11.5h6.5"/><circle cx="10.5" cy="4.5" r="1.5"/><circle cx="5.5" cy="11.5" r="1.5"/></symbol><symbol id="i-print" viewBox="0 0 16 16"><path d="M4.5 6V2.8h7V6M4.5 11.5H3.3a.8.8 0 0 1-.8-.8V6.8a.8.8 0 0 1 .8-.8h9.4a.8.8 0 0 1 .8.8v3.9a.8.8 0 0 1-.8.8h-1.2M4.5 9.5h7v4h-7z"/></symbol><symbol id="i-chev-left" viewBox="0 0 16 16"><path d="M10 3.5L5.5 8l4.5 4.5"/></symbol><symbol id="i-chev-right" viewBox="0 0 16 16"><path d="M6 3.5L10.5 8 6 12.5"/></symbol><symbol id="i-chev-down" viewBox="0 0 16 16"><path d="M3.5 6L8 10.5 12.5 6"/></symbol><symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5L6.5 12 13 4.5"/></symbol><symbol id="i-x" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></symbol><symbol id="i-panel" viewBox="0 0 16 16"><rect x="2.3" y="3" width="11.4" height="10" rx="1.2"/><path d="M9.8 3v10"/></symbol><symbol id="i-more" viewBox="0 0 16 16"><circle cx="3.5" cy="8" r=".6"/><circle cx="8" cy="8" r=".6"/><circle cx="12.5" cy="8" r=".6"/></symbol><symbol id="i-alert" viewBox="0 0 16 16"><path d="M8 2.6L14 13H2zM8 6.5v3.2M8 11.4h.1"/></symbol><symbol id="i-clip" viewBox="0 0 16 16"><path d="M12.6 7.4l-4.9 4.9a2.8 2.8 0 0 1-4-4l5.2-5.2a1.9 1.9 0 0 1 2.7 2.7L6.5 10.9a1 1 0 0 1-1.4-1.4l4.5-4.5"/></symbol><symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.2"/><path d="M10.5 5.5V3.7a1.2 1.2 0 0 0-1.2-1.2H3.7a1.2 1.2 0 0 0-1.2 1.2v5.6a1.2 1.2 0 0 0 1.2 1.2h1.8"/></symbol><symbol id="i-group" viewBox="0 0 16 16"><rect x="2.5" y="2.8" width="11" height="3.6" rx="1"/><rect x="2.5" y="9.6" width="11" height="3.6" rx="1"/></symbol><symbol id="i-send" viewBox="0 0 16 16"><path d="M13.5 2.5L2.5 7l4.2 1.8L8.5 13zM6.7 8.8l3-3"/></symbol><symbol id="i-compare" viewBox="0 0 16 16"><path d="M5 13.2V2.8M2.8 5L5 2.8 7.2 5M11 2.8v10.4M8.8 11l2.2 2.2 2.2-2.2"/></symbol><symbol id="i-undo" viewBox="0 0 16 16"><path d="M3 6.5h6.2a3.3 3.3 0 0 1 0 6.6H6M5.6 3.9L3 6.5l2.6 2.6"/></symbol><symbol id="i-calendar" viewBox="0 0 16 16"><rect x="2.6" y="3.4" width="10.8" height="10" rx="1.2"/><path d="M2.6 6.6h10.8M5.4 2.2v2.4M10.6 2.2v2.4"/></symbol><symbol id="i-mail" viewBox="0 0 16 16"><rect x="2.3" y="3.5" width="11.4" height="9" rx="1.2"/><path d="M2.6 4.5L8 8.6l5.4-4.1"/></symbol></svg>
@@ -1210,7 +1211,7 @@ button.dash-tile{cursor:pointer}
   <button type="button" class="btn ghost" id="navSettings" onclick="topNavSettings()">Settings</button>
 </header>
 <div class="notice" role="note"><span class="nt-lead"><b>Drafting aid only.</b> Not affiliated with, endorsed by, or approved by DCSA, DoD, or any U.S. Government agency.</span> <span class="nt-mid" title="Drafts autosave to this browser as you work; clearing browser site data erases them, so take a backup regularly.">Drafts autosave to this browser as you work; clearing browser site data erases them, so take a backup regularly.</span> <span class="nt-cui"><b>UNCLASSIFIED / CUI only:</b> never enter classified content.</span></div>
-<div id="dashView">
+<div id="dashView" role="main">
 <div id="dashWrap">
   <div class="dashbar">
     <button class="pbtn dash-btn-primary dash-new" onclick="dashNewDraft('sol')"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>New Solicitation</button>
@@ -1476,7 +1477,7 @@ button.dash-tile{cursor:pointer}
 <div class="rule-r">If 3c is checked → you MUST complete Item 5 AND enter the original date in 3a.</div>
 </details>
 <div class="cbgrid" style="grid-template-columns:1fr 1fr 1fr;">
-<div class="cbi" id="cb3a" onclick="radioSel('spec','3a')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+<div class="cbi" id="cb3a" onclick="radioSel('spec','3a')">
 <input type="radio" name="spec" id="r3a" value="3a">
 <div class="cbl">
 <div class="ck">3a. Original</div>
@@ -1485,7 +1486,7 @@ button.dash-tile{cursor:pointer}
 <div class="cd u-fs11 u-mt4">Date never changes on revisions or the Final.</div>
 </div>
 </div>
-<div class="cbi" id="cb3b" onclick="radioSel('spec','3b')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+<div class="cbi" id="cb3b" onclick="radioSel('spec','3b')">
 <input type="radio" name="spec" id="r3b" value="3b">
 <div class="cbl">
 <div class="ck">3b. Revised</div>
@@ -1496,7 +1497,7 @@ button.dash-tile{cursor:pointer}
 <div class="cd u-fs11 u-mt4">Numbered 1, 2, 3… in sequence. Keep the original date in 3a. Must be incorporated by contract modification.</div>
 </div>
 </div>
-<div class="cbi" id="cb3c" onclick="radioSel('spec','3c');run()" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+<div class="cbi" id="cb3c" onclick="radioSel('spec','3c');run()">
 <input type="radio" name="spec" id="r3c" value="3c">
 <div class="cbl">
 <div class="ck">3c. Final</div>
@@ -1631,7 +1632,7 @@ button.dash-tile{cursor:pointer}
 <div id="perfBlocks"></div>
 <div class="u-mt8 u-flex u-g8 u-ac">
 <button onclick="addPerf()" class="btn small">+ Add Performance Location</button>
-<div class="u-mt6 u-py8 u-px10 u-bd-dash u-r u-bg-info"><div class="u-fs115 u-b u-info u-mb4">Add several at once</div><div class="u-flex u-g6 u-wrap u-as"><input type="text" id="perfCageBulk" placeholder="1ABC5;2XY99;3QQ12…" title="Paste CAGE codes separated by semicolons. Commas, spaces and newlines work too, so a column copied out of a spreadsheet can be pasted straight in." class="u-f1 u-fs12" style="min-width:200px;"><button type="button" class="bpbtn" onclick="perfAddByCage()">Add by CAGE</button><select id="perfOrgSel" onfocus="perfOrgRender()" class="u-fs12" style="width:230px;"><option value="">— add every facility in an organisation —</option></select><button type="button" class="bpbtn" onclick="perfAddByOrg()">Add organisation</button></div><div class="hint">Each code is filled in from your Performance/Sub templates. A code that is not in the templates still gets a block, carrying the code alone, and validation flags it as incomplete. Codes already on the form are skipped.</div></div>
+<div class="u-mt6 u-py8 u-px10 u-bd-dash u-r u-bg-info"><div class="u-fs115 u-b u-info u-mb4">Add several at once</div><div class="u-flex u-g6 u-wrap u-as"><input type="text" id="perfCageBulk" placeholder="1ABC5;2XY99;3QQ12…" title="Paste CAGE codes separated by semicolons. Commas, spaces and newlines work too, so a column copied out of a spreadsheet can be pasted straight in." class="u-f1 u-fs12" style="min-width:200px;"><button type="button" class="bpbtn" onclick="perfAddByCage()">Add by CAGE</button><select id="perfOrgSel" aria-label="Add every facility in an organisation" onfocus="perfOrgRender()" class="u-fs12" style="width:230px;"><option value="">— add every facility in an organisation —</option></select><button type="button" class="bpbtn" onclick="perfAddByOrg()">Add organisation</button></div><div class="hint">Each code is filled in from your Performance/Sub templates. A code that is not in the templates still gets a block, carrying the code alone, and validation flags it as incomplete. Codes already on the form are skipped.</div></div>
 <span class="u-fs11 u-muted">Each entry limits classified performance to the location(s) listed — include every location.</span>
 </div>
 </div>
@@ -1660,7 +1661,7 @@ button.dash-tile{cursor:pointer}
 </details>
 <div class="cbgrid">
 <div class="cbcol">
-<div class="cbi" id="cb10a" onclick="tglCb('10a');run()" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+<div class="cbi" id="cb10a" onclick="tglCb('10a');run()">
 <input type="checkbox" id="c10a"><div class="cbl">
 <div class="ck">10a. COMSEC Information</div>
 <div class="cd">Accountable/non-accountable COMSEC and CCI</div>
@@ -1672,7 +1673,7 @@ button.dash-tile{cursor:pointer}
 <span class="rr">Add Item 13 guidance: clearance level required, disclosure restrictions, <a class="src-link" href="https://www.nsa.gov/ia/programs/comsec_management/" target="_blank" rel="noopener">NSA/CSS Manual 3-16</a> reference</span>
 </div></div>
 </div>
-<div class="cbi" id="cb10b" onclick="tglCb('10b');run()" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+<div class="cbi" id="cb10b" onclick="tglCb('10b');run()">
 <input type="checkbox" id="c10b"><div class="cbl">
 <div class="ck">10b. Restricted Data</div>
 <div class="cd">Access to Restricted Data (RD) required</div>
@@ -1681,7 +1682,7 @@ button.dash-tile{cursor:pointer}
 <span class="rr">Add Item 13: "Access to RESTRICTED DATA requires a final U.S. Government clearance at the appropriate level."</span>
 </div></div>
 </div>
-<div class="cbi" id="cb10c" onclick="check10c()" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+<div class="cbi" id="cb10c" onclick="check10c()">
 <input type="checkbox" id="c10c"><div class="cbl">
 <div class="ck">10c. Critical Nuclear Weapon Design Information (CNWDI)</div>
 <div class="cd">CNWDI access required — automatically requires 10b</div>
@@ -1691,12 +1692,12 @@ button.dash-tile{cursor:pointer}
 <span class="rr">Special briefings and procedures required — note in Item 13</span>
 </div></div>
 </div>
-<div class="cbi" id="cb10d" onclick="tglCb('10d');run()" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+<div class="cbi" id="cb10d" onclick="tglCb('10d');run()">
 <input type="checkbox" id="c10d"><div class="cbl">
 <div class="ck">10d. Formerly Restricted Data (FRD)</div>
 <div class="cd">Access to FRD required</div></div>
 </div>
-<div class="cbi" id="cb10e1" onclick="tglCb('10e1');run()" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+<div class="cbi" id="cb10e1" onclick="tglCb('10e1');run()">
 <input type="checkbox" id="c10e1"><div class="cbl">
 <div class="ck">10e(1). Sensitive Compartmented Information (SCI)</div>
 <div class="cd">National Intelligence — SCI access required</div>
@@ -1708,7 +1709,7 @@ button.dash-tile{cursor:pointer}
 <span class="rn">GCA prior approval required before subcontracting SCI access</span><span class="rr">Coordinate applicable SCI contractual and administrative requirements with the cognizant SCI authority. Do not infer a clause solely from this Item 10 selection.</span>
 </div></div>
 </div>
-<div class="cbi" id="cb10e2" onclick="tglCb('10e2');run()" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+<div class="cbi" id="cb10e2" onclick="tglCb('10e2');run()">
 <input type="checkbox" id="c10e2"><div class="cbl">
 <div class="ck">10e(2). Non-SCI Intelligence Information</div>
 <div class="cd">National Intelligence — non-SCI access required</div>
@@ -1719,7 +1720,7 @@ button.dash-tile{cursor:pointer}
 </div>
 </div>
 <div class="cbcol">
-<div class="cbi" id="cb10f" onclick="check10f()" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+<div class="cbi" id="cb10f" onclick="check10f()">
 <input type="checkbox" id="c10f"><div class="cbl">
 <div class="ck">10f. Special Access Program (SAP) Information</div>
 <div class="cd">SAP access required — triggers Item 14 YES and Item 15</div>
@@ -1750,7 +1751,7 @@ button.dash-tile{cursor:pointer}
 GCA and GAM written permission required before SAP information is used. An establishing document (IR&amp;D authority letter or bailment agreement) must precede this DD Form 254. This form is processed identically to a traditional SAP DD Form 254. IR&amp;D operations are subject to the same SAP security oversight as all other contract work. Item 14 must reference the GCA/GAM written authorization.
 </div>
 </div>
-<div class="cbi" id="cb10g" onclick="tglCb('10g');run()" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+<div class="cbi" id="cb10g" onclick="tglCb('10g');run()">
 <input type="checkbox" id="c10g"><div class="cbl">
 <div class="ck">10g. NATO Information</div>
 <div class="cd">Access to NATO classified documents/information required</div>
@@ -1761,7 +1762,7 @@ GCA and GAM written permission required before SAP information is used. An estab
 <span class="rn">SIPRNET access ONLY (no actual NATO info) → do NOT check this box. Instead annotate Item 13 that NATO info is not required but NATO awareness briefing IS required due to SIPRNET access</span>
 </div></div>
 </div>
-<div class="cbi" id="cb10h" onclick="tglCb('10h');run()" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+<div class="cbi" id="cb10h" onclick="tglCb('10h');run()">
 <input type="checkbox" id="c10h"><div class="cbl">
 <div class="ck">10h. Foreign Government Information (FGI)</div>
 <div class="cd">FGI (excluding NATO) required for performance</div>
@@ -1770,7 +1771,7 @@ GCA and GAM written permission required before SAP information is used. An estab
 <span class="rr">Requires final U.S. Government clearance at appropriate level</span>
 </div></div>
 </div>
-<div class="cbi" id="cb10i" onclick="tglCb('10i');run()" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+<div class="cbi" id="cb10i" onclick="tglCb('10i');run()">
 <input type="checkbox" id="c10i"><div class="cbl">
 <div class="ck">10i. ACCM Information</div>
 <div class="cd">Alternative Compensatory Control Measures information required</div>
@@ -1779,7 +1780,7 @@ GCA and GAM written permission required before SAP information is used. An estab
 <span class="rw">Checking this does NOT make the DD Form 254 classified by itself</span>
 </div></div>
 </div>
-<div class="cbi" id="cb10j" onclick="tglCb('10j');run()" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+<div class="cbi" id="cb10j" onclick="tglCb('10j');run()">
 <input type="checkbox" id="c10j"><div class="cbl">
 <div class="ck">10j. Controlled Unclassified Information (CUI)</div>
 <div class="cd">Only if this classified contract ALSO requires CUI protection</div>
@@ -1790,7 +1791,7 @@ GCA and GAM written permission required before SAP information is used. An estab
 <span class="rr">Review the current DFARS 204.73 provision/clause set, including <a class="clause-tag dfars" href="https://www.acquisition.gov/dfars/252.204-7012" target="_blank" rel="noopener">DFARS 252.204-7012</a>. Its subcontract flow-down applies when performance involves covered defense information or operationally critical support.</span>
 </div></div>
 </div>
-<div class="cbi" id="cb10k" onclick="if(event.target.id!=='i10k'){tglCb('10k');run()}" tabindex="0" onkeydown="if((event.key==='Enter'||event.key===' ')&&event.target===this){event.preventDefault();this.click();}">
+<div class="cbi" id="cb10k" onclick="if(event.target.id!=='i10k'){tglCb('10k');run()}">
 <input type="checkbox" id="c10k"><div class="cbl">
 <div class="ck">10k. Other (specify in Item 13)</div>
 <input type="text" id="i10k" placeholder="Specify — also prints on the exported form next to 10k" class="u-w100 u-my4 u-mx0 u-fs115" oninput="run()">
@@ -1880,7 +1881,7 @@ This advisor compares Items 1a, 1b, 10, and 11 with a verification snapshot. Its
 </details>
 <div class="cbgrid">
 <div class="cbcol">
-<div class="cbi" id="cb11a" onclick="tgl11('11a')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+<div class="cbi" id="cb11a" onclick="tgl11('11a')">
 <input type="checkbox" id="c11a"><div class="cbl u-f1">
 <div class="ck">11a. Have access to classified information ONLY at another contractor's facility or a government activity</div>
 <div class="cd">"ONLY" is the key word — applicable ONLY if there is NO access or storage required at contractor's own facility.</div>
@@ -1894,7 +1895,7 @@ This advisor compares Items 1a, 1b, 10, and 11 with a verification snapshot. Its
 <span class="rr"><a class="clause-tag dfars" href="https://www.acquisition.gov/dfars/252.204-7003" target="_blank" rel="noopener">DFARS 252.204-7003</a> is prescribed in all DoD solicitations and contracts and preserves Government personnel control of their work products.</span>
 </div></div>
 </div>
-<div class="cbi" id="cb11b" onclick="tgl11('11b')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+<div class="cbi" id="cb11b" onclick="tgl11('11b')">
 <input type="checkbox" id="c11b"><div class="cbl u-f1">
 <div class="ck">11b. Receive and store classified documents ONLY</div>
 <div class="cd">"ONLY" is the key word — contractor receives classified documents for reference only. NO generation or derivative classification at contractor facility.</div>
@@ -1905,7 +1906,7 @@ This advisor compares Items 1a, 1b, 10, and 11 with a verification snapshot. Its
 <span class="rw">If volume/configuration requires specialized storage → contact DCSA CSO to verify capacity</span>
 </div></div>
 </div>
-<div class="cbi" id="cb11c" onclick="tgl11('11c')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+<div class="cbi" id="cb11c" onclick="tgl11('11c')">
 <input type="checkbox" id="c11c"><div class="cbl u-f1">
 <div class="ck">11c. Receive, store, AND generate classified information or material</div>
 <div class="cd">Contractor will receive and/or derivatively classify information. Requires security classification guidance from GCA/prime.</div>
@@ -1921,7 +1922,7 @@ This advisor compares Items 1a, 1b, 10, and 11 with a verification snapshot. Its
 <span class="rr">Review <a class="clause-tag far" href="https://www.acquisition.gov/far/52.227-10" target="_blank" rel="noopener">FAR 52.227-10</a> if classified patent applications may arise. Item 11c does not by itself establish export-control clause applicability.</span>
 </div></div>
 </div>
-<div class="cbi" id="cb11d" onclick="tgl11('11d')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+<div class="cbi" id="cb11d" onclick="tgl11('11d')">
 <input type="checkbox" id="c11d"><div class="cbl u-f1">
 <div class="ck">11d. Fabricate, modify, or store classified hardware</div>
 <div class="cd">Contractor will fabricate or use hardware containing classified material at their own cleared facility.</div>
@@ -1935,7 +1936,7 @@ This advisor compares Items 1a, 1b, 10, and 11 with a verification snapshot. Its
 <span class="rr">If SIPRNET/JWICS access required → document in Item 13 including the approval authority</span>
 </div></div>
 </div>
-<div class="cbi" id="cb11e" onclick="tgl11('11e')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+<div class="cbi" id="cb11e" onclick="tgl11('11e')">
 <input type="checkbox" id="c11e"><div class="cbl u-f1">
 <div class="ck">11e. Perform services ONLY</div>
 <div class="cd">Contractor performs a service only — not expected to produce a deliverable (e.g., guard services, maintenance, janitorial in classified areas).</div>
@@ -1949,7 +1950,7 @@ This advisor compares Items 1a, 1b, 10, and 11 with a verification snapshot. Its
 <span class="rr">Review clause: <a class="clause-tag dfars" href="https://www.acquisition.gov/dfars/252.239-7001" target="_blank" rel="noopener">DFARS 252.239-7001</a> Information Assurance Contractor Training and Certification — if IA functions are performed</span>
 </div></div>
 </div>
-<div class="cbi" id="cb11f" onclick="tglCb('11f');run()" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+<div class="cbi" id="cb11f" onclick="tglCb('11f');run()">
 <input type="checkbox" id="c11f"><div class="cbl u-f1">
 <div class="ck">11f. Have access to U.S. classified information OUTSIDE the U.S., Puerto Rico, U.S. Possessions, and Trust Territories</div>
 <div class="cbi-rules">
@@ -1962,7 +1963,7 @@ This advisor compares Items 1a, 1b, 10, and 11 with a verification snapshot. Its
 </div>
 </div>
 <div class="cbcol">
-<div class="cbi" id="cb11g" onclick="tglCb('11g');run()" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+<div class="cbi" id="cb11g" onclick="tglCb('11g');run()">
 <input type="checkbox" id="c11g"><div class="cbl u-f1">
 <div class="ck">11g. Be authorized to use DTIC or other secondary distribution center</div>
 <div class="cd">Contractor authorized to obtain classified documents from Defense Technical Information Center.</div>
@@ -1971,7 +1972,7 @@ This advisor compares Items 1a, 1b, 10, and 11 with a verification snapshot. Its
 <span class="rw">May be checked even when 11a is selected (access elsewhere only)</span>
 </div></div>
 </div>
-<div class="cbi" id="cb11h" onclick="tgl11('11h')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+<div class="cbi" id="cb11h" onclick="tgl11('11h')">
 <input type="checkbox" id="c11h"><div class="cbl u-f1">
 <div class="ck">11h. Require a COMSEC account</div>
 <div class="cd">Contractor must store accountable COMSEC material at their cleared facility.</div>
@@ -1984,7 +1985,7 @@ This advisor compares Items 1a, 1b, 10, and 11 with a verification snapshot. Its
 <span class="rr">Review clause: <a class="clause-tag dfars" href="https://www.acquisition.gov/dfars/252.239-7016" target="_blank" rel="noopener">DFARS 252.239-7016</a> Telecommunications Security Equipment, Devices, Techniques, and Services</span>
 </div></div>
 </div>
-<div class="cbi" id="cb11i" onclick="tgl11('11i')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+<div class="cbi" id="cb11i" onclick="tgl11('11i')">
 <input type="checkbox" id="c11i"><div class="cbl u-f1">
 <div class="ck">11i. Have a TEMPEST requirement</div>
 <div class="cd">GCA-specified TEMPEST requirements for contractor within the U.S.</div>
@@ -1999,7 +2000,7 @@ This advisor compares Items 1a, 1b, 10, and 11 with a verification snapshot. Its
 <span class="rr">Contract clause required: <a class="clause-tag dfars" href="https://www.acquisition.gov/dfars/252.239-7000" target="_blank" rel="noopener">DFARS 252.239-7000</a> Protection Against Compromising Emanations</span>
 </div></div>
 </div>
-<div class="cbi" id="cb11j" onclick="tglCb('11j');run()" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+<div class="cbi" id="cb11j" onclick="tglCb('11j');run()">
 <input type="checkbox" id="c11j"><div class="cbl u-f1">
 <div class="ck">11j. Have Operations Security (OPSEC) requirements</div>
 <div class="cd">Additional OPSEC protection/countermeasures beyond NISPOM baseline required.</div>
@@ -2011,7 +2012,7 @@ This advisor compares Items 1a, 1b, 10, and 11 with a verification snapshot. Its
 <span class="rr">Item 14 must be YES, with the additional requirements stated there or in an attachment; identify the pertinent contract clauses and add clarifying guidance to Item 13 — <a class="src-link" href="https://www.esd.whs.mil/portals/54/documents/dd/forms/dd/dd0254-Inst.pdf" target="_blank" rel="noopener">DD Form 254 Instructions, Item 11j(1)</a></span><span class="rn">OPSEC requirements are additional to the NISPOM and apply when the GCA determines extra safeguards are essential for the contract. The DoD OPSEC programme itself is <a class="src-link" href="https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodd/520502E.pdf" target="_blank" rel="noopener">DoDD 5205.02E</a>; it is not what obliges Item 14 — that is the form instructions.</span>
 </div></div>
 </div>
-<div class="cbi" id="cb11k" onclick="tgl11('11k')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+<div class="cbi" id="cb11k" onclick="tgl11('11k')">
 <input type="checkbox" id="c11k"><div class="cbl u-f1">
 <div class="ck">11k. Be authorized to use Defense Courier Service</div>
 <div class="cbi-rules">
@@ -2022,7 +2023,7 @@ This advisor compares Items 1a, 1b, 10, and 11 with a verification snapshot. Its
 <span class="rw">Only certain classified material qualifies — GCA must comply with DoD and TCJ3-C policy</span>
 </div></div>
 </div>
-<div class="cbi" id="cb11l" onclick="tglCb('11l');run()" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+<div class="cbi" id="cb11l" onclick="tglCb('11l');run()">
 <input type="checkbox" id="c11l"><div class="cbl u-f1">
 <div class="ck">11l. Receive, store, or generate CUI</div>
 <div class="cd">Controlled Unclassified Information in context of a classified contract</div>
@@ -2031,7 +2032,7 @@ This advisor compares Items 1a, 1b, 10, and 11 with a verification snapshot. Its
 <span class="rr">NISPOM does NOT cover CUI — GCA MUST provide CUI protection guidance in Item 13</span>
 </div></div>
 </div>
-<div class="cbi" id="cb11m" onclick="if(event.target.id!=='i11m'){tglCb('11m');run()}" tabindex="0" onkeydown="if((event.key==='Enter'||event.key===' ')&&event.target===this){event.preventDefault();this.click();}">
+<div class="cbi" id="cb11m" onclick="if(event.target.id!=='i11m'){tglCb('11m');run()}">
 <input type="checkbox" id="c11m"><div class="cbl u-f1">
 <div class="ck">11m. Other (specify in Item 13)</div>
 <input type="text" id="i11m" placeholder="Specify — also prints on the exported form next to 11m" class="u-w100 u-my4 u-mx0 u-fs115" oninput="run()">
@@ -2138,14 +2139,14 @@ function i13PastePlain(e){
 /* The single version of record. Section banners used to carry the release they
    were written in, which read like competing version declarations; they were
    only ever history and have been removed. */
-const TOOL_VERSION='2.184';
+const TOOL_VERSION='2.185';
 /* The release name had a second, hand-typed copy in the header markup and it
    drifted: v1.14.0 shipped announcing itself as v1.12.0 on the one line a
    reviewer compares against the download. The header now renders from this
    constant, and make_build_facts.py refuses a build whose title, filename or any
    literal release string disagrees with it. The OMB expiry belongs to the
    form's information collection, so it sits beside the OMB number instead. */
-const RELEASE_VERSION='3.1.0';
+const RELEASE_VERSION='3.2.0';
 function releaseLabel(){ return 'DD254 Interactive v'+RELEASE_VERSION; }
 document.getElementById('toolVer').textContent='Tool v'+TOOL_VERSION;
 document.getElementById('releaseVer').textContent=releaseLabel();
@@ -2367,7 +2368,7 @@ function sanitizePdfText(t){return String(t==null?'':t).replace(/[\u2018\u2019\u
 <!-- The panel is two scrollers rather than one. Validation findings stay in
      their own window while the operator's checklist and the single DD-254
      template feature remain independently reachable. -->
-<aside class="left-col" id="workflowLeftBanner" role="tabpanel" aria-labelledby="rpTabLang" hidden></aside>
+<div class="left-col" id="workflowLeftBanner" role="tabpanel" aria-labelledby="rpTabLang" hidden></div>
 
 <div class="rpanel" id="rpanelChecklist" role="tabpanel" aria-labelledby="rpTabGuides" hidden>
 <div class="rp-hdr" role="heading" aria-level="2">Guides &amp; checklist</div>
@@ -6980,8 +6981,109 @@ function dashMailAttachments(records){
 /* The body an operator would otherwise write from memory. Nothing in it is a
    recipient or an address, so it is safe in a mailto: link; what it carries is
    the list of documents the form is useless without. */
+/* The issuance e-mail's own wording, set in Settings. Blank means the built-in
+   wording, so an office that never opens the setting sees no change. Fields in
+   braces are filled from the DD-254s the e-mail covers; a field the e-mail
+   covers several different values of lists each once. An unknown field is left
+   as typed, so a typo shows in the message instead of vanishing. Two things
+   are not editable: the (CUI) marking, which is added whenever any DD-254 is
+   CUI, and the attachment list, which is added at the end of a custom body that
+   leaves {attachments} out, so a required attachment is never unmentioned. */
+const MAIL_SUBJ_KEY='dd254_mail_subject', MAIL_BODY_KEY='dd254_mail_body';
+const MAIL_SUBJ_MAX=250, MAIL_BODY_MAX=4000;
+const MAIL_FIELDS=[
+  ['template','DD-254 template (e.g. Prime A)'],
+  ['stage','Solicitation, Original, Revision n or Final'],
+  ['type','Contract type'],
+  ['title','DD-254 title'],
+  ['contract','Contract or solicitation number'],
+  ['requestor','Requestor'],
+  ['contractor','Contractor'],
+  ['count','How many DD-254s the e-mail covers'],
+  ['attachments','The attachment list (body only)']];
+function mailRaw(k){ let v=null; try{ v=localStorage.getItem(k); }catch(e){ v=null; } return (v==null)?'':String(v); }
+function mailTplGet(){ return {subject:mailRaw(MAIL_SUBJ_KEY),body:mailRaw(MAIL_BODY_KEY)}; }
+function mailTplSet(v){
+  v=(v&&typeof v==='object')?v:{};
+  const was=mailTplGet();
+  const subject=String(v.subject==null?was.subject:v.subject).replace(/[\r\n]+/g,' ').trim().slice(0,MAIL_SUBJ_MAX);
+  const body=String(v.body==null?was.body:v.body).replace(/\r\n?/g,'\n').replace(/^\s+|\s+$/g,'').slice(0,MAIL_BODY_MAX);
+  try{ localStorage.setItem(MAIL_SUBJ_KEY,subject); localStorage.setItem(MAIL_BODY_KEY,body); }catch(e){}
+  if(typeof audLog==='function'){
+    if(subject!==was.subject) audLog('','','setting-changed','Issue e-mail subject: '+(subject||'(built-in)'));
+    if(body!==was.body) audLog('','','setting-changed','Issue e-mail body: '+(body?body.length+' characters':'(built-in)'));
+  }
+  return mailTplGet();
+}
+function mailStageName(r){
+  const s=dashStageOf(r);
+  if(s==='sol') return 'Solicitation';
+  if(s==='orig') return 'Original';
+  if(s==='final') return 'Final';
+  const n=(typeof dashRevNumberOf==='function')?dashRevNumberOf(r):0;
+  return n?'Revision '+n:'Revision';
+}
+function mailContractOf(r){
+  const t=(((r||{}).workspace||{}).texts)||{};
+  const g=function(k){ return String(t[k]||'').trim(); };
+  if(dashStageOf(r)==='sol'&&g('i2c')) return g('i2c');
+  const parts=[g('i2a'),g('iEffort'),g('i2b')].filter(Boolean);
+  return parts.length?parts.join(' / '):String(((r||{}).meta||{}).contract||'').trim();
+}
+function mailFieldValues(records){
+  records=(records||[]).filter(Boolean);
+  const each=function(fn){
+    const seen={}, out=[];
+    records.forEach(function(r){
+      let v=''; try{ v=String(fn(r)||'').trim(); }catch(e){ v=''; }
+      const k=v.toLowerCase();
+      if(v&&!seen[k]){ seen[k]=1; out.push(v); }
+    });
+    return out.join(', ');
+  };
+  return {
+    template:each(function(r){ return (typeof dashCopyTplLabel==='function')?dashCopyTplLabel(r):''; }),
+    stage:each(mailStageName),
+    type:each(function(r){ return r.ctType; }),
+    title:records.length===1?(String(records[0].title||'').trim()||'DD Form 254'):records.length+' selected records',
+    contract:each(mailContractOf),
+    requestor:each(function(r){ return (typeof dashBatchWho==='function')?dashBatchWho(r):(r.requestedByName||r.requestedBy); }),
+    contractor:each(function(r){ return (r.meta||{}).contractor; }),
+    count:String(records.length)};
+}
+function mailFill(tpl,vals){
+  return String(tpl||'').replace(/\{([a-z]+)\}/gi,function(m,k){
+    k=k.toLowerCase();
+    return Object.prototype.hasOwnProperty.call(vals,k)?vals[k]:m;
+  });
+}
+function mailAttachText(n,atts){
+  if(!atts.length) return 'No further attachments are required by '+(n===1?'this DD Form 254.':'these DD Forms 254.');
+  return 'The following must travel with '+(n===1?'it':'them')+':\n'+atts.map(function(a){ return '• '+a; }).join('\n');
+}
+/* The subject without its CUI marking: the setting filled in, or the built-in. */
+function mailSubjectFor(records){
+  const tpl=mailTplGet().subject;
+  if(tpl){
+    const s=mailFill(tpl,mailFieldValues(records)).replace(/\s+/g,' ').trim();
+    if(s) return s;
+  }
+  const n=(records||[]).length;
+  const name=n===1
+    ? (String((records[0]&&records[0].title)||'DD Form 254').trim()||'DD Form 254')
+    : n+' selected records';
+  return (n===1?'Issued DD Form 254 — ':'Issued DD Forms 254 — ')+name;
+}
 function dashMailBody(records,atts){
   atts=atts||dashMailAttachments(records);
+  const tpl=mailTplGet().body;
+  if(tpl){
+    const vals=mailFieldValues(records);
+    vals.attachments=mailAttachText((records||[]).length,atts);
+    let b=mailFill(tpl,vals);
+    if(atts.length&&!/\{attachments\}/i.test(tpl)) b+='\n\n'+vals.attachments;
+    return b;
+  }
   const n=(records||[]).length;
   const head=(n===1)
     ? 'The issued DD Form 254 is attached.'
@@ -7028,10 +7130,7 @@ function dashIssueMailMany(records){
     always.concat(roles).forEach(function(k){ opt=opt.concat(em[k]||[]); });
     cc=cc.concat(claim(opt));
   });
-  const name=records.length===1
-    ? (String((records[0]&&records[0].title)||'DD Form 254').trim()||'DD Form 254')
-    : records.length+' selected records';
-  const subjectBase=records.length===1?'Issued DD Form 254 — '+name:'Issued DD Forms 254 — '+name;
+  const subjectBase=mailSubjectFor(records);
   const cui=records.some(function(rec){ return dashDistIsCUI(rec); });
   const subject=(cui?'(CUI)(CUI)(CUI) ':'')+subjectBase;
   const atts=dashMailAttachments(records);
@@ -7250,9 +7349,9 @@ function dashDistDialog(rec){
     const rows=parties.length?parties.map(function(p,i){
       return '<div class="u-flex u-g6 u-ac u-py6 u-px0 u-bb-dash">'
         +'<input type="checkbox" id="ddSent_'+i+'" checked style="width:14px;height:14px;">'
-        +'<span class="u-f1 u-fs12 u-ink">'+dashEsc(p.label)+'</span>'
-        +'<input type="text" id="ddTo_'+i+'" list="ddOpts" value="'+dashEsc(p.to||'')+'" placeholder="name / e-mail" class="u-fs12 u-py4 u-px6" style="width:230px;">'
-        +'<select id="ddM_'+i+'" class="u-fs12 u-py4 u-px6 u-wauto"><option>e-mail</option><option>portal</option><option>mail</option><option>hand</option></select>'
+        +'<label for="ddSent_'+i+'" class="u-f1 u-fs12 u-ink u-m0">'+dashEsc(p.label)+'</label>'
+        +'<input type="text" id="ddTo_'+i+'" list="ddOpts" value="'+dashEsc(p.to||'')+'" placeholder="name / e-mail" aria-label="Sent to, '+dashEsc(p.label)+'" class="u-fs12 u-py4 u-px6" style="width:230px;">'
+        +'<select id="ddM_'+i+'" aria-label="How sent, '+dashEsc(p.label)+'" class="u-fs12 u-py4 u-px6 u-wauto"><option>e-mail</option><option>portal</option><option>mail</option><option>hand</option></select>'
         +'</div>';
     }).join('') : '<div class="u-fs12 u-warn u-bg-warn u-py8 u-px10 u-r">No Item 18 boxes are checked on this DD-254, so there is no distribution list to record. Check the required recipients in Item 18 first.</div>';
     ov.innerHTML='<div class="dlg-box u-ovauto" style="max-width:660px;width:94%;max-height:82vh;">'+smWarn
@@ -7373,9 +7472,9 @@ function dashBulkDistDialog(records){
       const rows=parties.length?parties.map(function(p,pi){
         return '<div class="u-flex u-g6 u-ac u-py6 u-px0 u-bb-dash">'
           +'<input type="checkbox" id="bddSent_'+ri+'_'+pi+'" checked style="width:14px;height:14px;">'
-          +'<span class="u-f1 u-fs12 u-ink">'+dashEsc(p.label)+'</span>'
-          +'<input type="text" id="bddTo_'+ri+'_'+pi+'" list="bddOpts" value="'+dashEsc(p.to||'')+'" placeholder="name / e-mail" class="u-fs12 u-py4 u-px6" style="width:230px;">'
-          +'<select id="bddM_'+ri+'_'+pi+'" class="u-fs12 u-py4 u-px6 u-wauto"><option>e-mail</option><option>portal</option><option>mail</option><option>hand</option></select>'
+          +'<label for="bddSent_'+ri+'_'+pi+'" class="u-f1 u-fs12 u-ink u-m0">'+dashEsc(p.label)+'</label>'
+          +'<input type="text" id="bddTo_'+ri+'_'+pi+'" list="bddOpts" value="'+dashEsc(p.to||'')+'" placeholder="name / e-mail" aria-label="Sent to, '+dashEsc(p.label)+'" class="u-fs12 u-py4 u-px6" style="width:230px;">'
+          +'<select id="bddM_'+ri+'_'+pi+'" aria-label="How sent, '+dashEsc(p.label)+'" class="u-fs12 u-py4 u-px6 u-wauto"><option>e-mail</option><option>portal</option><option>mail</option><option>hand</option></select>'
           +'</div>';
       }).join(''):'<div class="u-fs12 u-warn u-bg-warn u-py8 u-px10 u-r">No Item 18 party or requestor is available to record for this DD-254.</div>';
       const attachments=at.all.length
@@ -10533,8 +10632,8 @@ async function dashRenderCards(openId){
     const tone={'Draft':'t-draft','Blocked':'t-blocked','Ready to sign':'t-ready','Issued':'t-issued','Cancelled':'t-cancelled'};
     sc.innerHTML='<div class="dash-tiles" role="group" aria-label="Filter by status">'+Object.keys(counts).map(function(k){
       const active=sf0===k;
-      return '<button class="dash-tile '+tone[k]+(active?' active':'')+'" aria-pressed="'+(active?'true':'false')+'" aria-label="'+counts[k]+' '+k+'" onclick="dashSetStatusFilter(\''+k+'\')">'
-        +'<span class="n">'+counts[k]+'</span><span class="l">'+k+'</span></button>';
+      return '<button class="dash-tile '+tone[k]+(active?' active':'')+'" aria-pressed="'+(active?'true':'false')+'" onclick="dashSetStatusFilter(\''+k+'\')">'
+        +'<span class="n">'+counts[k]+'</span> <span class="l">'+k+'</span></button>';
     }).join('')+'</div>'
     +'<div class="dash-kpis"><div class="dash-tile t-total" title="Every DD-254 in this browser"><span class="n">'+drafts.length+'</span><span class="l">Total</span></div>'
     +(function(){
@@ -10552,6 +10651,10 @@ async function dashRenderCards(openId){
   drafts.forEach(function(r){ if(r.parentId&&byId[r.parentId]){ (kids[r.parentId]=kids[r.parentId]||[]).push(r); } });
   const roots=drafts.filter(function(r){ return !r.parentId||!byId[r.parentId]; });
   function latest(r){ let m=r.updatedAt||''; (kids[r.id]||[]).forEach(function(k){ const v=latest(k); if(v>m)m=v; }); return m; }
+  /* The day a chain belongs to is the day its newest DD-254 was made: an
+     Original spawned today from last month's Solicitation is today's work,
+     and the dashboard shows it under today (owner request, 7 December 2026). */
+  function newest(r){ let m=r.createdAt||''; (kids[r.id]||[]).forEach(function(k){ const v=newest(k); if(v>m)m=v; }); return m; }
   roots.sort(function(a,b){ return latest(b).localeCompare(latest(a)); });
 
   /* SF-328's card: title line, identifiers, fields, actions, then state. Every
@@ -10565,6 +10668,15 @@ async function dashRenderCards(openId){
     const todoB=open?'<span class="dash-badge">'+open+' open item'+(open>1?'s':'')+'</span>':'';
     const solB=(depth===0&&stage!=='sol')?'<span class="dash-badge warn">⚠ no solicitation on file</span>':'';
     const when=(r.updatedAt||'').replace('T',' ').substring(0,16);
+    /* A spawned DD-254 says when it was made, and what it came from and when
+       that was issued, rather than leaving the parent's date to stand for it. */
+    const _par=r.parentId?byId[r.parentId]:null;
+    const madeB=_par?(function(){
+      const d=function(iso){ const t=String(iso||'').slice(0,10); return /^\d{4}-\d{2}-\d{2}$/.test(t)?dashBatchDate(t):''; };
+      const made=d(r.createdAt), pIss=d(_par.issuedAt), pMade=d(_par.createdAt);
+      const from=mailStageName(_par)+(pIss?' issued '+pIss:(pMade?' of '+pMade:''));
+      return '<span class="dash-card-when dash-card-made">'+(made?'created '+dashEsc(made)+' · ':'')+'from the '+dashEsc(from)+' · </span>';
+    })():'';
     const nissB=(r.niss&&r.niss.on)
       ?'<span class="dash-badge ok" title="Click to clear" onclick="dashNissToggle(\''+r.id+'\')">NISS ✓ '+dashEsc(r.niss.date||'')+(r.niss.by?' ('+dashEsc(r.niss.by)+')':'')+'</span>'
       :(r.nissPrior
@@ -10667,7 +10779,7 @@ async function dashRenderCards(openId){
         })()
       +'</div>'
       +'<div class="dash-card-badges">'+solB+errB+warnB+todoB+nissB+csB+dashHoldBadge(r)+dashAttBadge(r,openId===r.id)+dashDistBadge(r,openId===r.id)+dashReviewBadge(r)+dashRetentionBadge(r)+dashPopBadge(r,{superseded:superseded,hasFinal:dashChainHasFinal(r,drafts)})
-      +'<span class="dash-card-when">last edited '+when+'</span></div>'
+      +madeB+'<span class="dash-card-when">last edited '+when+'</span></div>'
       +((r.status==='Cancelled'&&r.cancel&&r.cancel.reason)
         ?'<div class="dash-note">'
           +'<div class="dash-note-h">✕ Cancelled '+dashEsc(r.cancel.date||'')+(r.cancel.from?' — was '+dashEsc(r.cancel.from):'')+'</div>'
@@ -10785,7 +10897,7 @@ async function dashRenderCards(openId){
        together even when they were entered over several days. */
     const groups={};
     shown.forEach(function(r){ const b=_bOf(r);
-      const k=((b&&/^\d{4}-\d{2}-\d{2}$/.test(b.at))?b.at:(r.createdAt||'').substring(0,10))||'unknown';
+      const k=((b&&/^\d{4}-\d{2}-\d{2}$/.test(b.at))?b.at:newest(r).substring(0,10))||'unknown';
       (groups[k]=groups[k]||[]).push(r); });
     const dayKeys=Object.keys(groups).sort(function(a,b){return b.localeCompare(a);});
     dayKeys.forEach(function(k){ groups[k].sort(function(a,b){return latest(b).localeCompare(latest(a));}); });
@@ -10795,7 +10907,7 @@ async function dashRenderCards(openId){
     });
   } else {
     const flat=shown.slice();
-    if(sortMode==='created') flat.sort(function(a,b){return (b.createdAt||'').localeCompare(a.createdAt||'');});
+    if(sortMode==='created') flat.sort(function(a,b){return newest(b).localeCompare(newest(a));});
     else if(sortMode==='title') flat.sort(cmpTitle);
     else if(sortMode==='status') flat.sort(function(a,b){var d=STORDER[a.status||'Draft']-STORDER[b.status||'Draft']; return d||latest(b).localeCompare(latest(a));});
     flat.forEach(function(r){ emit(r,flat); });
@@ -11638,11 +11750,12 @@ async function dashCompare(id){
   host.innerHTML='<div class="dlg-box u-my24 u-mxauto u-flex u-col" style="max-width:1040px;max-height:90vh;">'
     +'<div class="u-py12 u-px20 u-fill-ink u-flex u-g10 u-jb u-ac u-wrap" style="border-radius:8px 8px 0 0;">'
     +'<strong class="u-fs13">Revision history — '+dashEsc(rec.title||'DD-254')+' · '+model.edges.length+' step'+(model.edges.length===1?'':'s')+' · '+model.total+' change'+(model.total===1?'':'s')+'</strong>'
-    +'<span class="u-flex u-g8"><button id="dashPdfBtn" class="btn primary">Export PDF change report</button><button onclick="document.getElementById(\'dashDiff\').style.display=\'none\'" class="btn">Close</button></span></div>'
+    +'<span class="u-flex u-g8"><button id="dashPdfBtn" class="btn primary">Export PDF change report</button><button id="dashHtmlBtn" class="btn">Export HTML change report (accessible)</button><button onclick="document.getElementById(\'dashDiff\').style.display=\'none\'" class="btn">Close</button></span></div>'
     +(model.missingParent?'<div class="u-py8 u-px12 u-bg-err u-err u-fs12">Earlier parent '+dashEsc(model.missingParent)+' is missing. The report starts at the earliest retained record.</div>':'')
     +'<div class="u-ovauto u-p12">'+sections+'</div></div>';
   host.style.display='block';
   const pdfBtn=host.querySelector('#dashPdfBtn'); if(pdfBtn) pdfBtn.onclick=function(){dashComparePdf(id);};
+  const htmlBtn=host.querySelector('#dashHtmlBtn'); if(htmlBtn) htmlBtn.onclick=function(){dashCompareHtmlSave(id);};
 }
 function dashPdfWrap(font,size,text,width){
   const out=[];
@@ -11663,6 +11776,33 @@ function dashPdfWrap(font,size,text,width){
     if(line) out.push(line);
   });
   return out;
+}
+/* The change report as an accessible HTML file: the same lineage and the same
+   field-level rows as the PDF, one table per revision step. */
+function dashCompareHtml(model){
+  const rec=model.record, E=htmlEsc;
+  let b='<h1>DD Form 254 revision change report</h1>'
+    +'<p class="meta"><strong>'+E(rec.title||'Untitled DD-254')+'</strong></p>'
+    +'<p class="meta">Generated '+E(new Date().toISOString().replace('T',' ').substring(0,19))+'Z · Tool v'+E(TOOL_VERSION)+'</p>'
+    +'<p><strong>Lineage:</strong> '+model.chain.map(function(r){ return E(r.title||r.id); }).join(' → ')+'</p>';
+  if(model.missingParent) b+='<p class="warn">Warning: earlier parent '+E(model.missingParent)+' is missing; this report starts at the earliest retained record.</p>';
+  model.edges.forEach(function(edge,ei){
+    const head='Revision step '+(ei+1)+': '+(edge.from.title||'Prior')+' → '+(edge.to.title||'Revised');
+    b+='<h2>'+E(head)+' ('+edge.rows.length+' change'+(edge.rows.length===1?'':'s')+')</h2>';
+    if(!edge.rows.length){ b+='<p class="note">No differences in this revision step.</p>'; return; }
+    b+='<table><caption>Changes in revision step '+(ei+1)+'</caption><thead><tr><th scope="col">Field</th><th scope="col">Previous</th><th scope="col">Revised</th></tr></thead><tbody>'
+      +edge.rows.map(function(r){
+        return '<tr><th scope="row">'+E(r.field)+'</th><td class="was pre">'+E(String(r.was)||'(empty)')+'</td><td class="now pre">'+E(String(r.now)||'(empty)')+'</td></tr>';
+      }).join('')+'</tbody></table>';
+  });
+  return a11yReportDoc({title:'DD Form 254 Revision Change Report — '+(rec.title||'DD-254'),body:b});
+}
+async function dashCompareHtmlSave(id){
+  const model=await dashCompareModel(id), rec=model.record; if(!rec||model.chain.length<2) return alert('A revision chain is required before a change report can be exported.');
+  const html=dashCompareHtml(model);
+  a11yReportSave(html,'DD254_Revision_Changes_'+String(rec.title||rec.id).replace(/[^A-Za-z0-9._-]+/g,'_').replace(/^_+|_+$/g,'')+'.html');
+  try{audLog(rec.id,rec.title,'revision-report-exported','HTML; '+model.edges.length+' steps, '+model.total+' changes');}catch(e){}
+  return html;
 }
 async function dashComparePdf(id){
   const model=await dashCompareModel(id), rec=model.record; if(!rec||model.chain.length<2) return alert('A revision chain is required before a change report can be exported.');
@@ -17132,6 +17272,35 @@ function tplBookPlain(m){
   return out.join('\n');
 }
 
+/* The template library as an accessible HTML file: repositories are level-2
+   headings, templates level 3, a template's own sub-headings level 4, with a
+   linked contents list at the top. */
+function tplBookHtml(m){
+  const E=htmlEsc, pre=function(t){ return '<p class="pre">'+E(tplBookText(t))+'</p>'; };
+  let b='<h1>'+E(m.title)+'</h1>'
+    +'<p class="meta">Every template in the repositories listed below, laid out by Item. Generated '+E(m.generated)+' by '+E(m.release)+'.</p>'
+    +'<p class="note">'+E(m.note)+'</p>'
+    +'<nav aria-label="Contents"><h2>Contents</h2><ul>'
+    +m.sections.map(function(s,i){ return '<li><a href="#tb-s'+i+'">'+E(s.name)+'</a> — '+s.entries.length+' '+(s.entries.length===1?'entry':'entries')+'</li>'; }).join('')
+    +'</ul></nav>';
+  m.sections.forEach(function(s,i){
+    b+='<section aria-labelledby="tb-s'+i+'"><h2 id="tb-s'+i+'">'+E(s.name)+' — '+s.entries.length+'</h2>';
+    if(!s.entries.length) b+='<p class="note">Nothing is saved in this repository.</p>';
+    s.entries.forEach(function(e){
+      b+='<h3>'+E(e.title)+'</h3>';
+      if(!e.blocks.length) b+='<p class="note">Nothing recorded.</p>';
+      e.blocks.forEach(function(x){
+        if(x.t==='h3') b+='<h4>'+E(x.text)+'</h4>';
+        else if(x.t==='label') b+='<p class="lbl">'+E(x.text)+'</p>';
+        else if(x.t==='sub') b+='<p class="sub">'+E(x.text)+'</p>';
+        else if(x.t==='p') b+=pre(x.text);
+        else if(x.t==='kv') b+='<p><strong>'+E(x.k)+':</strong> '+E(x.v)+'</p>';
+      });
+    });
+    b+='</section>';
+  });
+  return a11yReportDoc({title:m.title,marking:m.marking,body:b});
+}
 async function tplBookPdfBytes(m){
   const L=PDFLib, rgb=L.rgb;
   const doc=await L.PDFDocument.create();
@@ -17365,6 +17534,7 @@ async function tplBookExport(fmt,kinds){
   let bytes, type, ext;
   try{
     if(fmt==='docx'){ bytes=tplBookDocxBytes(m); type='application/vnd.openxmlformats-officedocument.wordprocessingml.document'; ext='docx'; }
+    else if(fmt==='html'){ bytes=new TextEncoder().encode(tplBookHtml(m)); type='text/html;charset=utf-8'; ext='html'; }
     else { bytes=await tplBookPdfBytes(m); type='application/pdf'; ext='pdf'; }
   }catch(e){ uiAlert('The template library could not be exported: '+String((e&&e.message)||e)); return null; }
   const blob=new Blob([bytes],{type:type});
@@ -17394,6 +17564,7 @@ function tplBookOpen(pre){
     +'<div id="tb_err" role="alert" class="u-fs115 u-err u-my6 u-mx0" style="min-height:14px;"></div>'
     +'<div class="u-flex u-g8 u-je">'
     +'<button id="tbCancel" class="btn">Cancel</button>'
+    +'<button id="tbHtml" class="btn primary">⬇ HTML (accessible)</button>'
     +'<button id="tbDocx" class="btn primary">⬇ Word (.docx)</button>'
     +'<button id="tbPdf" class="btn primary">⬇ PDF</button>'
     +'</div></div>';
@@ -17403,12 +17574,13 @@ function tplBookOpen(pre){
   const go=async function(fmt){
     const kinds=TPLBOOK_REPOS.filter(function(r){ const c=g('tb_'+r.kind); return c&&c.checked; }).map(function(r){ return r.kind; });
     if(!kinds.length){ g('tb_err').textContent='Tick at least one repository.'; return; }
-    g('tbPdf').disabled=g('tbDocx').disabled=true;
+    g('tbPdf').disabled=g('tbDocx').disabled=g('tbHtml').disabled=true;
     close();
     window.__TPLBOOK_LAST=await tplBookExport(fmt,kinds);
   };
   g('tbPdf').onclick=function(){ return go('pdf'); };
   g('tbDocx').onclick=function(){ return go('docx'); };
+  g('tbHtml').onclick=function(){ return go('html'); };
   g('tbCancel').onclick=close;
   ov.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
   return ov;
@@ -17935,6 +18107,37 @@ async function dashTplDone(){
    previous about:blank/document.write path gave generated content a live
    handle back into the draft database. The report CSP is a second boundary;
    htmlEsc remains mandatory because non-script HTML can still alter meaning. */
+/* Accessible HTML editions of the generated reports (Section 508, WCAG 2.0 AA).
+   pdf-lib writes untagged PDFs: no structure tree, reading order or language a
+   screen reader can use. Each report the tool saves as a PDF can also be saved
+   as one self-contained HTML file built from the same model, with a language,
+   a title, real headings, and tables whose header cells are marked as such.
+   The file runs no script and loads nothing (its own policy forbids both). */
+const A11Y_REPORT_CSS='body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1a1e26;background:#fff;max-width:960px;margin:0 auto;padding:24px}'
+  +'h1{font-size:24px;color:#17293d;margin:8px 0 4px}h2{font-size:19px;color:#17293d;border-bottom:2px solid #5a6b7c;padding-bottom:3px;margin:28px 0 8px}'
+  +'h3{font-size:16px;color:#17293d;margin:20px 0 6px}h4{font-size:15px;color:#2b3440;margin:14px 0 4px}'
+  +'.marking{text-align:center;font-weight:bold;letter-spacing:.5px;border:1px solid #2b3440;padding:3px 0;margin:0 0 12px}'
+  +'.meta{color:#4a5563;font-size:13px;margin:2px 0}.note{color:#4a5563;font-style:italic}.warn{color:#8a1c12;font-weight:bold}'
+  +'table{width:100%;border-collapse:collapse;margin:6px 0 14px}caption{text-align:left;font-weight:bold;padding:4px 0}'
+  +'th,td{border:1px solid #b9c1cc;padding:6px 8px;vertical-align:top;text-align:left}thead th{background:#e9edf2}tbody th{background:#f4f6f9;width:28%}'
+  +'td.was{color:#7a1d14}td.now{color:#14532d}.pre{white-space:pre-wrap}.lbl{font-weight:bold;margin:10px 0 2px}.sub{color:#4a5563;font-style:italic;margin:0 0 4px}'
+  +'nav ul{margin:4px 0 0 18px;padding:0}a{color:#0b4f8a}'
+  +'@media print{body{font-size:11pt;padding:0}h2{break-after:avoid}tr{break-inside:avoid}}';
+function a11yReportDoc(o){
+  return '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">'
+    +'<meta name="viewport" content="width=device-width,initial-scale=1">'
+    +'<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src data:; base-uri \'none\'; form-action \'none\'">'
+    +'<title>'+htmlEsc(o.title)+'</title><style>'+A11Y_REPORT_CSS+'</style></head><body>'
+    +(o.marking?'<div class="marking">'+htmlEsc(o.marking)+'</div>':'')
+    +'<main>'+o.body+'</main>'
+    +(o.marking?'<div class="marking">'+htmlEsc(o.marking)+'</div>':'')
+    +'</body></html>';
+}
+function a11yReportSave(html,name){
+  const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); URL.revokeObjectURL(a.href); },600);
+}
 function openGeneratedReport(html){
   const blob=new Blob([html],{type:'text/html;charset=utf-8'}), url=URL.createObjectURL(blob);
   const a=document.createElement('a'); a.href=url; a.target='_blank'; a.rel='noopener noreferrer';
@@ -18382,7 +18585,7 @@ function coPackageModel(audience){
 }
 function coPackageHtml(m){
   const cell=function(v){ return v.missing?'<em>'+htmlEsc(v.text)+'</em>':htmlEsc(v.text); };
-  const row=function(r){ return '<tr><td>'+htmlEsc(r.label)+'</td><td'+(r.multiline?' style="white-space:pre-wrap;"':'')+'>'+cell(r.value)+(r.cage!==undefined?' &nbsp; CAGE: '+htmlEsc(r.cage):'')+'</td></tr>'; };
+  const row=function(r){ return '<tr><th scope="row">'+htmlEsc(r.label)+'</th><td'+(r.multiline?' style="white-space:pre-wrap;"':'')+'>'+cell(r.value)+(r.cage!==undefined?' &nbsp; CAGE: '+htmlEsc(r.cage):'')+'</td></tr>'; };
   const id=m.id, G=m.audience==='gov';
   /* This package is a review aid, not an official document, so it carries no
      signature or date lines. The certification is Item 17h, with its date in 17i,
@@ -18398,8 +18601,8 @@ function coPackageHtml(m){
   .meta{font-size:10px;color:#666;margin-bottom:16px;}
   .marking{text-align:center;font-weight:bold;font-size:11px;letter-spacing:.5px;padding:3px 0;border:1px solid #2b3440;margin-bottom:10px;}
   table{width:100%;border-collapse:collapse;margin-bottom:10px;}
-  td{padding:4px 8px;border:1px solid #c8cdd5;vertical-align:top;}
-  td:first-child{width:38%;font-weight:bold;background:#f4f6f9;color:#384558;}
+  th,td{padding:4px 8px;border:1px solid #c8cdd5;vertical-align:top;}
+  th{width:38%;font-weight:bold;background:#f4f6f9;color:#384558;text-align:left;}
   .must{background:#fdf0ef;border-left:4px solid #c0392b;padding:5px 8px;margin:4px 0;font-size:10.5px;color:#7a1008;}
   .must::before{content:"✅ ${m.pkg.action}: ";font-weight:bold;}
   .warn{background:#fef8ec;border-left:4px solid #d4840a;padding:5px 8px;margin:4px 0;font-size:10.5px;color:#7a4800;}
@@ -18416,6 +18619,7 @@ function coPackageHtml(m){
 </style>
 </head><body>
 <div class="marking">${htmlEsc(id.marking)}</div>
+<main>
 <h1>${htmlEsc(m.pkg.title)}</h1>
 <div class="subtitle">DD Form 254 — Department of Defense Contract Security Classification Specification</div>
 <div class="meta">Generated: ${htmlEsc(m.generated)} &nbsp;|&nbsp; ${htmlEsc(m.pkg.use)}</div>
@@ -18425,15 +18629,15 @@ ${G?`<h2>Item 16 &mdash; to be completed by the Government Contracting Activity<
 <table data-item16="1">
 ${[['i16a','16a GCA Name'],['i16b','16b AAC'],['i16c','16c Address (include ZIP)'],['i16d','16d POC Name'],['i16e','16e POC Phone'],['i16f','16f Email Address']].map(function(f){
   var v=gv(f[0]);
-  return '<tr><td>'+htmlEsc(f[1])+'</td><td>'+(v?htmlEsc(v):'<em>To be completed by the GCA</em>')+'</td></tr>';
+  return '<tr><th scope="row">'+htmlEsc(f[1])+'</th><td>'+(v?htmlEsc(v):'<em>To be completed by the GCA</em>')+'</td></tr>';
 }).join('')}
 </table>`:''}
 <h2>Contract authority</h2>
 <table data-trail="1">
 ${(id.trail.length?id.trail:[{label:'Contract number',value:'Not entered'}]).map(function(t){
-  return '<tr><td>'+htmlEsc(t.label)+'</td><td>'+htmlEsc(t.value)+'</td></tr>';}).join('')}
-<tr><td>Issuance stage</td><td>${htmlEsc(id.stage)}</td></tr>
-<tr><td>Security classification guides cited in Item 13</td><td>${
+  return '<tr><th scope="row">'+htmlEsc(t.label)+'</th><td>'+htmlEsc(t.value)+'</td></tr>';}).join('')}
+<tr><th scope="row">Issuance stage</th><td>${htmlEsc(id.stage)}</td></tr>
+<tr><th scope="row">Security classification guides cited in Item 13</th><td>${
   id.guides.length
     ? id.guides.map(function(g){
         return htmlEsc(g.line)+(g.stale?' <strong>&mdash; the date cited differs from the held guide; confirm which is current</strong>':'')
@@ -18480,16 +18684,17 @@ ${m.sapSub?`
 <div style="margin-top:16px;border-top:2px dashed #c0392b;padding-top:10px;">
   <div style="font-weight:bold;color:#c0392b;font-size:11px;margin-bottom:6px;">⚠ SAP SUBCONTRACT — SUBCONTRACTOR SIGNATURE REQUIRED (DoDM 5205.07 §10.1.d)</div>
   <table style="border:none;width:100%;">
-    <tr><td>Subcontractor (7a)</td><td>${cell(m.sapSub.name)}</td></tr>
-    <tr><td>Subcontractor CAGE (7b)</td><td>${cell(m.sapSub.cage)}</td></tr>
+    <tr><th scope="row">Subcontractor (7a)</th><td>${cell(m.sapSub.name)}</td></tr>
+    <tr><th scope="row">Subcontractor CAGE (7b)</th><td>${cell(m.sapSub.cage)}</td></tr>
   </table>
   <div style="font-size:10px;color:#566573;margin-top:6px;">The subcontractor's authorized representative must sign before access is granted. The DD Form 254 has no subcontractor signature block and this package is not one: capture the signature however the program accepts it, then record where it is held with Countersigned on the dashboard card.</div>
 </div>`:''}
 </div>
 
-<div style="margin-top:24px;padding-top:10px;border-top:1px solid #b0bac6;font-size:9.5px;color:#888;">
+<div style="margin-top:24px;padding-top:10px;border-top:1px solid #b0bac6;font-size:9.5px;color:#5f6670;">
 ${htmlEsc(m.footer)}
 </div>
+</main>
 <div class="marking" style="margin-top:10px;">${htmlEsc(id.marking)}</div>
 </body></html>`;
 }
@@ -18591,8 +18796,17 @@ async function coPackagePdf(audience){
     return bytes;
   }catch(e){ alert('The review package PDF could not be created: '+String((e&&e.message)||e)); return null; }
 }
+/* The review package saved as an HTML file: the accessible edition of the PDF
+   (headings, row headers, a language and a title). */
+function coPackageHtmlSave(audience){
+  const m=coPackageModel(audience||coPackageAudienceAuto()), html=coPackageHtml(m);
+  const safe=String(m.id.contract||'draft').replace(/[^A-Za-z0-9._-]+/g,'_').replace(/^_+|_+$/g,'')||'draft';
+  a11yReportSave(html,'DD254_'+m.pkg.file+'_'+safe+'.html');
+  try{ audLog(DASH.current||'',m.id.title,'co-package-exported',m.pkg.short+' HTML; '+m.id.stage+'; '+m.id.release); }catch(e){}
+  return html;
+}
 /* The menu entry. Says which audience Item 2b/7a selected and lets the preparer
-   take the other one, on screen or as a PDF. */
+   take the other one, on screen, as an accessible HTML file or as a PDF. */
 async function coPackageExport(){
   const auto=coPackageAudienceAuto();
   const why=auto==='prime'
@@ -18600,13 +18814,16 @@ async function coPackageExport(){
     :'Items 2b and 7a are blank, so the government CO / GCA review is selected.';
   const pick=await uiChoice('Contracting Officer review package\n\n'+why+' Choose the other audience if that is wrong.\n\nEither package is a review aid, not the DD Form 254.',[
     {label:'Government review — view',value:'gov:view',primary:auto==='gov'},
+    {label:'Government review — HTML file (accessible)',value:'gov:html'},
     {label:'Government review — PDF',value:'gov:pdf'},
     {label:'Prime subcontract review — view',value:'prime:view',primary:auto==='prime'},
+    {label:'Prime subcontract review — HTML file (accessible)',value:'prime:html'},
     {label:'Prime subcontract review — PDF',value:'prime:pdf'},
     {label:'Cancel',value:null}]);
   if(!pick) return null;
   const parts=String(pick).split(':');
   if(parts[1]==='pdf') return coPackagePdf(parts[0]);
+  if(parts[1]==='html') return coPackageHtmlSave(parts[0]);
   exportCOPrep(parts[0]);
   return parts[0];
 }
@@ -18836,17 +19053,191 @@ function apply508(){
     var txt=b.textContent.trim();
     if(b.title && (!txt || !/[a-zA-Z0-9]/.test(txt))) b.setAttribute('aria-label', b.title);
   });
-  /* Each Item 10/11 tile's checkbox toggles through the wrapping .cbi div's
-     onclick (tglCb/tgl11/check10c/check10f), which reads the checkbox's own
-     .checked and flips it. A real click landing on the native checkbox first
-     runs the browser's own default toggle, then the bubbled click runs the
-     handler's flip on top of it — two toggles, net no change, and no visible
-     feedback that anything happened. pointer-events:none (in the stylesheet)
-     stops the checkbox from ever being the click target, so the div's
-     handler is the only thing that ever toggles it; removing it from the tab
-     order here does the same for keyboard Space on a directly-focused
-     checkbox, which the CSS property does not reach. */
-  document.querySelectorAll('.cbi input[type="checkbox"]').forEach(function(cb){ cb.tabIndex=-1; });
+  cbiA11y();
+  /* The right panel's section titles sit under a level-2 panel heading. */
+  document.querySelectorAll('.rpanel h4:not([aria-level])').forEach(function(h){ h.setAttribute('aria-level','3'); });
+  document.querySelectorAll('.rpanel h5:not([aria-level])').forEach(function(h){ h.setAttribute('aria-level','4'); });
+  a11yClickables();
+  a11yWatch();
+}
+/* Item 3, 10 and 11 tiles (WCAG 4.1.2). Each tile's checkbox or radio is the
+   control a keyboard and a screen reader reach, so its checked state and its
+   name (the tile's .ck title) are exposed natively. The tile's onclick
+   (radioSel/tglCb/tgl11/check10c/check10f) still does the toggling: it reads
+   the input's own .checked and flips it. A pointer click on the checkbox
+   itself would toggle it twice (browser default, then the bubbled handler),
+   so the stylesheet keeps it out of the pointer path (pointer-events:none)
+   and Space or Enter on it is cancelled here and sent to the tile instead.
+   The tile itself is no longer a tab stop: a role on it would hide the date
+   fields and links nested inside it from assistive technology. */
+function cbiA11y(){
+  document.querySelectorAll('.cbi').forEach(function(tile){
+    var inp=tile.querySelector(':scope>input[type="checkbox"],:scope>input[type="radio"]');
+    if(!inp||inp.hasAttribute('data-a11y')) return;
+    inp.setAttribute('data-a11y','1');
+    var k=tile.querySelector('.ck');
+    if(k){ if(!k.id) k.id=(tile.id||inp.id)+'_lbl'; inp.setAttribute('aria-labelledby',k.id); }
+    var d=tile.querySelector('.cbl>.cd');
+    if(d){ if(!d.id) d.id=(tile.id||inp.id)+'_desc'; inp.setAttribute('aria-describedby',d.id); }
+    inp.addEventListener('keydown',function(e){
+      if(e.key!==' '&&e.key!=='Enter') return;
+      e.preventDefault(); e.stopPropagation();
+      if(!tile.classList.contains('dis')) tile.click();
+    });
+    inp.addEventListener('keyup',function(e){ if(e.key===' ') e.preventDefault(); });
+  });
+  cbiSyncDis();
+}
+/* A greyed-out tile (.dis) is skipped by Tab and announced as unavailable. */
+function cbiSyncDis(){
+  document.querySelectorAll('.cbi').forEach(function(tile){
+    var inp=tile.querySelector(':scope>input[type="checkbox"],:scope>input[type="radio"]');
+    if(!inp) return;
+    var off=tile.classList.contains('dis');
+    if(off){ inp.setAttribute('aria-disabled','true'); if(inp.type==='checkbox') inp.tabIndex=-1; }
+    else{ inp.removeAttribute('aria-disabled'); if(inp.type==='checkbox') inp.tabIndex=0; }
+  });
+}
+/* Click-only badges and chips (WCAG 2.1.1, 4.1.2): the NISS badge, the
+   distribution badge and the backup chip are spans with an onclick. They are
+   made tab stops with the button role here, and Enter or Space clicks them.
+   Overlay backdrops are left alone: each dialog has its own Cancel button and
+   Escape. Anything holding its own controls is left alone too. */
+function a11yClickables(root){
+  (root||document).querySelectorAll('span[onclick]:not([data-a11y-btn]),div.dash-badge[onclick]:not([data-a11y-btn])').forEach(function(el){
+    if(el.closest('.cbi')||el.matches('.dlg-ov,.ui-modal-ov,.rp-scrim')) return;
+    if(el.querySelector('a,button,input,select,textarea,[tabindex]')) return;
+    el.setAttribute('data-a11y-btn','1');
+    if(!el.hasAttribute('tabindex')) el.tabIndex=0;
+    if(!el.hasAttribute('role')) el.setAttribute('role','button');
+  });
+}
+document.addEventListener('keydown',function(e){
+  var el=e.target;
+  if(!el||!el.hasAttribute||!el.hasAttribute('data-a11y-btn')) return;
+  if(e.key==='Enter'||e.key===' '){ e.preventDefault(); el.click(); }
+});
+/* Skip link: go to whichever main region is showing (the form, or the
+   dashboard/templates/Settings view). */
+function a11ySkip(e){
+  var mains=[document.getElementById('mainFormContent'),document.getElementById('dashView')];
+  var m=mains.filter(function(x){ return x&&x.getClientRects().length; })[0];
+  if(!m) return;
+  e.preventDefault();
+  if(!m.hasAttribute('tabindex')) m.tabIndex=-1;
+  m.focus();
+}
+/* Dialogs (WCAG 2.4.3, 4.1.2). Every overlay the tool opens (.dlg-ov or
+   .ui-modal-ov) is announced as a modal dialog named by its title; focus
+   moves into it, Tab and Shift+Tab stay inside it while it is open, and when
+   it closes focus goes back to the control that opened it. Dialogs that
+   already do some of this (uiModal, the batch dialog) keep their own
+   handling: nothing here overrides an attribute or a key already handled. */
+var A11Y_DLG='.dlg-ov,.ui-modal-ov';
+var a11yDlgs=[];
+var a11yLastFocus=null;
+document.addEventListener('focusin',function(e){
+  var t=e.target;
+  if(t&&t.closest&&!t.closest(A11Y_DLG)) a11yLastFocus=t;
+},true);
+function a11yDlgShown(ov){
+  return ov.isConnected&&ov.style.display!=='none'&&!ov.hidden&&getComputedStyle(ov).display!=='none';
+}
+function a11yDlgBox(ov){
+  return ov.querySelector('[role="dialog"],[role="alertdialog"]')
+    ||(ov.matches('[role="dialog"],[role="alertdialog"]')?ov:null)
+    ||ov.querySelector(':scope>.dlg-box,:scope>.ui-modal-box')
+    ||ov.firstElementChild;
+}
+function a11yDlgName(box){
+  if(box.hasAttribute('aria-label')||box.hasAttribute('aria-labelledby')) return;
+  var h=Array.prototype.slice.call(box.querySelectorAll('h1,h2,h3,h4,strong,.u-b')).filter(function(x){ return x.textContent.trim(); })[0];
+  if(h){ if(!h.id) h.id='dlgT_'+Math.random().toString(36).slice(2,9); box.setAttribute('aria-labelledby',h.id); }
+  else box.setAttribute('aria-label',(box.textContent||'').trim().replace(/\s+/g,' ').slice(0,80)||'Dialog');
+}
+function a11yFocusables(box){
+  return Array.prototype.slice.call(box.querySelectorAll('a[href],button,input,select,textarea,summary,[tabindex]'))
+    .filter(function(el){ return !el.disabled&&el.tabIndex>=0&&el.type!=='hidden'&&(el.getClientRects().length>0||!a11yLayout()); });
+}
+/* jsdom (the regression suite) has no layout: treat everything as visible. */
+function a11yLayout(){ return document.body.getClientRects().length>0;
+}
+function a11yRef(el){
+  if(!el||el===document.body) return null;
+  return {el:el,id:el.id||'',tag:el.tagName,click:el.getAttribute&&el.getAttribute('onclick')||''};
+}
+function a11yRefind(r){
+  if(!r) return null;
+  if(r.el&&r.el.isConnected) return r.el;
+  if(r.id){ var byId=document.getElementById(r.id); if(byId) return byId; }
+  if(r.click){
+    var same=Array.prototype.slice.call(document.querySelectorAll(r.tag.toLowerCase()+'[onclick]')).filter(function(x){ return x.getAttribute('onclick')===r.click; });
+    if(same.length===1) return same[0];
+  }
+  return null;
+}
+function a11yDlgOpen(ov){
+  if(a11yDlgs.some(function(d){ return d.ov===ov; })) return;
+  var box=a11yDlgBox(ov); if(!box) return;
+  if(!box.hasAttribute('role')) box.setAttribute('role','dialog');
+  if(!box.hasAttribute('aria-modal')) box.setAttribute('aria-modal','true');
+  a11yDlgName(box);
+  var from=(document.activeElement&&document.activeElement!==document.body&&!ov.contains(document.activeElement))?document.activeElement:a11yLastFocus;
+  a11yDlgs.push({ov:ov,box:box,ret:a11yRef(from)});
+  if(!ov.contains(document.activeElement)){
+    /* A text field takes focus; otherwise the dialog itself does, so the
+       first Tab reaches its first button and Enter never fires one unseen. */
+    var field=a11yFocusables(box).filter(function(el){ return el.matches('input:not([type=checkbox]):not([type=radio]):not([type=button]),textarea'); })[0];
+    try{
+      if(field) field.focus();
+      else{ if(!box.hasAttribute('tabindex')) box.tabIndex=-1; box.focus(); }
+    }catch(e){}
+  }
+}
+function a11yDlgClosed(d){
+  a11yDlgs=a11yDlgs.filter(function(x){ return x!==d; });
+  var lost=!document.activeElement||document.activeElement===document.body||d.ov.contains(document.activeElement)||!document.activeElement.isConnected;
+  if(!lost) return;
+  var back=function(){
+    var a=document.activeElement;
+    if(a&&a!==document.body&&a.isConnected&&!d.ov.contains(a)) return true;
+    var el=a11yRefind(d.ret);
+    if(el&&(el.getClientRects().length||!a11yLayout())){ try{ el.focus(); }catch(e){} return document.activeElement===el; }
+    return false;
+  };
+  /* The opener is often re-rendered right after the dialog closes (a card
+     list redraw), so try now and once more after that settles. */
+  if(!back()) setTimeout(back,60); else setTimeout(function(){ if(document.activeElement===document.body) back(); },60);
+}
+function a11yDlgScan(){
+  document.querySelectorAll(A11Y_DLG).forEach(function(ov){ if(a11yDlgShown(ov)) a11yDlgOpen(ov); });
+  a11yDlgs.slice().forEach(function(d){ if(!a11yDlgShown(d.ov)) a11yDlgClosed(d); });
+}
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Tab'||e.defaultPrevented) return;
+  var open=a11yDlgs.filter(function(d){ return a11yDlgShown(d.ov); });
+  var top=open[open.length-1]; if(!top) return;
+  var f=a11yFocusables(top.box); if(!f.length){ e.preventDefault(); return; }
+  var first=f[0], last=f[f.length-1], a=document.activeElement;
+  if(!top.ov.contains(a)){ e.preventDefault(); (e.shiftKey?last:first).focus(); return; }
+  if(e.shiftKey&&(a===first||a===top.box)){ e.preventDefault(); last.focus(); }
+  else if(!e.shiftKey&&a===last){ e.preventDefault(); first.focus(); }
+});
+var a11yObs=null, a11yPend=0;
+function a11yWatch(){
+  if(a11yObs||typeof MutationObserver!=='function') return;
+  a11yObs=new MutationObserver(function(recs){
+    var dlg=false;
+    for(var i=0;i<recs.length;i++){
+      var r=recs[i];
+      if(r.type==='attributes'){ if(r.target.matches&&r.target.matches(A11Y_DLG)) dlg=true; else if(r.target.classList&&r.target.classList.contains('cbi')) cbiSyncDis(); continue; }
+      if(r.target===document.body) dlg=true;
+    }
+    if(dlg) a11yDlgScan();
+    if(!a11yPend) a11yPend=setTimeout(function(){ a11yPend=0; a11yClickables(); },30);
+  });
+  a11yObs.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class','hidden']});
+  a11yDlgScan();
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', apply508); else apply508();
 /* Which step each outstanding error belongs to. The validation panel already
@@ -19018,7 +19409,7 @@ document.addEventListener('click',function(e){
     btn.type='button';
     btn.title='Pick from calendar';
     btn.textContent='📅';
-    btn.classList.add('u-bg0','u-bd','u-r','u-ptr','u-fs125','u-py2','u-px6','u-ml4','u-vm','u-lh1');
+    btn.classList.add('u-bg0','u-bd','u-r','u-ptr','u-fs125','u-py2','u-px6','u-ml4','u-vm','u-lh1','cal-btn');
     btn.onclick=function(){
       const v=(inp.value||'').trim();
       if(/^\d{8}$/.test(v)) hid.value=v.substring(0,4)+'-'+v.substring(4,6)+'-'+v.substring(6,8);
@@ -19377,6 +19768,9 @@ const SETTINGS_DEFS=[
   { key:'distCc', label:'Who is copied on an issuance', type:'roles',
     help:'The requestor, the receiving facility\u2019s FSO, every performance-location FSO, the cognizant security office and anyone listed in Block 18f always receive the DD-254, so they are not listed here. Nor are FSOs you type in by hand, or managers you add with Add to CC: you already chose those on the form itself, and they are always copied. Below are the two the tool works out on its own. Applies to every DD-254.',
     read:distRolesGet, write:distRolesSet },
+  { key:'issueMail', label:'Issuance e-mail wording', type:'mail',
+    help:'The subject and message that Open e-mail puts into Outlook. Leave a box blank to keep the built-in wording. Fields in braces are filled from the DD-254s being issued, so a subject of “XYZ — {template} - {stage}” reads “XYZ — Prime A - Solicitation”. When one e-mail covers several DD-254s, each different value is listed once. The (CUI) marking is still added automatically, and the list of required attachments is added to the end of a message that leaves out {attachments}.',
+    read:mailTplGet, write:mailTplSet },
   { key:'caveatEngineEnabled', label:'Acquisition caveat engine', type:'choice',
     help:'Off is the classic tool: you tick Item 10 and 11 yourself and standard templates do the rest. On adds a guided questionnaire to the language banner \u2014 components, services or carte blanche, then whether the hardware is classified and whether the testing is \u2014 and works out 11c against 11d, the COMSEC and OPSEC flow-throughs, and whether a classified mailing address is required. It advises; nothing changes until you apply it.',
     choices:[['off','Off \u2014 manual selection'],['on','On \u2014 guided questions']],
@@ -19439,6 +19833,47 @@ function settingsImport(obj){
   return n;
 }
 
+/* The issuance e-mail card: subject, message, the fields, and an example
+   filled from sample values so it reads as a message, not as the open form. */
+const MAIL_SAMPLE={template:'Prime A',stage:'Solicitation',type:'Engineering services',title:'Prime A — Solicitation',
+  contract:'RFP-24-R-0033',requestor:'J Adams',contractor:'Example Corporation',count:'1'};
+function mailTplPreview(){
+  const t=mailTplGet();
+  const vals=Object.assign({},MAIL_SAMPLE,{attachments:mailAttachText(1,['Security Classification Guide (example)'])});
+  const subj=t.subject?(mailFill(t.subject,vals).replace(/\s+/g,' ').trim()||'Issued DD Form 254 — '+MAIL_SAMPLE.title):'Issued DD Form 254 — '+MAIL_SAMPLE.title;
+  let body;
+  if(t.body){ body=mailFill(t.body,vals); if(!/\{attachments\}/i.test(t.body)) body+='\n\n'+vals.attachments; }
+  else body='The issued DD Form 254 is attached.\n\n'+vals.attachments+'\n\nPlease confirm receipt.';
+  return {subject:subj,body:body};
+}
+function mailTplHtml(){
+  const t=mailTplGet(), p=mailTplPreview();
+  let h='<label class="flabel" for="mailSubj">Subject</label>'
+    +'<input type="text" id="mailSubj" class="set-text set-wide" maxlength="'+MAIL_SUBJ_MAX+'" value="'+settingsEsc(t.subject)+'"'
+    +' placeholder="Issued DD Form 254 — {title}" onchange="mailTplEdit(\'subject\',this.value)">'
+    +'<label class="flabel" for="mailBody">Message</label>'
+    +'<textarea id="mailBody" class="set-text set-wide" rows="6" maxlength="'+MAIL_BODY_MAX+'"'
+    +' placeholder="The issued DD Form 254 is attached.&#10;&#10;{attachments}&#10;&#10;Please confirm receipt." onchange="mailTplEdit(\'body\',this.value)">'
+    +settingsEsc(t.body)+'</textarea>'
+    +'<p class="flabel">Fields you can use:</p><div class="set-mail-fields">';
+  MAIL_FIELDS.forEach(function(f){ h+='<div><code>{'+f[0]+'}</code> <span class="muted small">'+settingsEsc(f[1])+'</span></div>'; });
+  h+='</div><p class="flabel">Example, for a Solicitation from the template “Prime A”:</p>'
+    +'<div class="set-mail-preview" id="mailPreview"><div><b>Subject:</b> '+settingsEsc(p.subject)+'</div>'
+    +'<pre>'+settingsEsc(p.body)+'</pre></div>'
+    +((t.subject||t.body)?'<div class="set-choices"><button type="button" class="btn small" onclick="mailTplReset()">Use the built-in wording</button></div>':'');
+  return h;
+}
+function mailTplEdit(field,val){
+  const o={}; o[field]=val;
+  mailTplSet(o);
+  settingsRender();
+}
+async function mailTplReset(){
+  const ask=(typeof uiConfirm==='function')?uiConfirm:function(m){ return Promise.resolve(confirm(m)); };
+  if(!(await ask('Go back to the built-in subject and message for issuance e-mails?'))) return;
+  mailTplSet({subject:'',body:''});
+  settingsRender();
+}
 function settingsSet(key,val){
   const d=SETTINGS_DEFS.filter(function(x){ return x.key===key; })[0];
   if(!d) return;
@@ -19536,12 +19971,14 @@ function settingsRender(){
       if(!on.length) h+='<div class="set-note warn">Nobody is copied. Issuance e-mails will carry a To line and no CC.</div>';
     } else if(d.type==='i13rules'){
       h+=i13RulesHtml();
+    } else if(d.type==='mail'){
+      h+=mailTplHtml();
     } else if(d.type==='number'){
-      h+='<input type="number" class="set-num" min="'+d.min+'" max="'+d.max+'" value="'+settingsEsc(cur)+'"'
+      h+='<input type="number" class="set-num" aria-label="'+settingsEsc(d.label)+'" min="'+d.min+'" max="'+d.max+'" value="'+settingsEsc(cur)+'"'
         +' onchange="settingsSet(\''+d.key+'\',this.value)">'
         +' <span class="muted small">'+settingsEsc(d.suffix||'')+'</span>';
     } else {
-      h+='<input type="text" class="set-text" value="'+settingsEsc(cur)+'" placeholder="'+settingsEsc(d.placeholder||'')+'"'
+      h+='<input type="text" class="set-text" aria-label="'+settingsEsc(d.label)+'" value="'+settingsEsc(cur)+'" placeholder="'+settingsEsc(d.placeholder||'')+'"'
         +' onchange="settingsSet(\''+d.key+'\',this.value)">';
     }
     h+='</section>';
@@ -19661,10 +20098,12 @@ function completionGo(target){
   const el=typeof target==='string'?document.getElementById(target):target;if(!el)return false;
   showFormView();const step=el.closest('.wizard-step');if(step)showStep(+step.id.replace('step',''));
   for(let p=el.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;
-  const focus=el.closest('.cbi')||el;
+  const tile=el.closest('.cbi');
+  const focus=(tile&&!el.matches('input[type=text],textarea,select'))?(tile.querySelector(':scope>input')||tile):el;
   if(!focus.matches('input,textarea,select,button,[tabindex]'))focus.tabIndex=-1;
   try{focus.focus({preventScroll:true});focus.scrollIntoView({block:'center',behavior:'smooth'});}catch(e){}
-  focus.classList.add('completion-target');setTimeout(()=>focus.classList.remove('completion-target'),1600);return true;
+  const mark=tile||focus;
+  mark.classList.add('completion-target');setTimeout(()=>mark.classList.remove('completion-target'),1600);return true;
 }
 function completionReviewButton(message){
   const target=completionTarget(message);if(!target)return null;
