@@ -20,7 +20,7 @@
 -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DD254 Interactive v3.2.1</title>
+<title>DD254 Interactive v3.2.2</title>
 <style id="sf328Design">
 /* ── THE STYLESHEET ── v3.0.0
    Every rule the page uses, in one place: SF-328's tokens, the base and form
@@ -2170,14 +2170,14 @@ function i13PastePlain(e){
 /* The single version of record. Section banners used to carry the release they
    were written in, which read like competing version declarations; they were
    only ever history and have been removed. */
-const TOOL_VERSION='2.186';
+const TOOL_VERSION='2.187';
 /* The release name had a second, hand-typed copy in the header markup and it
    drifted: v1.14.0 shipped announcing itself as v1.12.0 on the one line a
    reviewer compares against the download. The header now renders from this
    constant, and make_build_facts.py refuses a build whose title, filename or any
    literal release string disagrees with it. The OMB expiry belongs to the
    form's information collection, so it sits beside the OMB number instead. */
-const RELEASE_VERSION='3.2.1';
+const RELEASE_VERSION='3.2.2';
 function releaseLabel(){ return 'DD254 Interactive v'+RELEASE_VERSION; }
 document.getElementById('toolVer').textContent='Tool v'+TOOL_VERSION;
 document.getElementById('releaseVer').textContent=releaseLabel();
@@ -3460,9 +3460,13 @@ function scanItem13(rawIn){
   /* NOTE: the sub-digit group must own its own leading \s*, otherwise a bare
      "10a Access..." has its boundary space eaten and the guard below sees a
      letter and rejects a legitimate marking. */
-  const ID='1[01]\\s*\\.?\\s*[a-m](?:\\s*\\(\\s*[12]\\s*\\)|[12])?';
+  /* The letter may be written bare ("11m") or in parentheses ("11(m)",
+     "11 (m)", "10(e)(1)"): "Reference Item 11(m):" is how many offices head the
+     paragraph, and it used to go unseen, leaving the box-without-Item-13
+     warning lit (owner, 11 December 2026). */
+  const ID='1[01]\\s*\\.?\\s*(?:\\(\\s*[a-m]\\s*\\)|[a-m])(?:\\s*\\(\\s*[12]\\s*\\)|[12])?';
   const HEAD=new RegExp('^\\s*'+PFX+'((?:'+ID+')(?:\\s*(?:[\\/,&]|and)\\s*(?:'+ID+'))*)','i');
-  const ONE=new RegExp('(1[01])\\s*\\.?\\s*([a-m])(?:\\s*\\(\\s*([12])\\s*\\)|([12]))?','ig');
+  const ONE=new RegExp('(1[01])\\s*\\.?\\s*(?:\\(\\s*([a-m])\\s*\\)|([a-m]))(?:\\s*\\(\\s*([12])\\s*\\)|([12]))?','ig');
   /* Semicolon is a delimiter. Without it "10a; Access to COMSEC..." failed the
      delimiter test and was read as prose, while "10a ; Access..." passed on the
      whitespace path — so the spelling people actually type was the one that
@@ -3486,8 +3490,8 @@ function scanItem13(rawIn){
   function register(idList,label){
     let one; ONE.lastIndex=0;
     while((one=ONE.exec(idList))!==null){
-      let key=one[1]+String(one[2]).toLowerCase();
-      const sub=one[3]||one[4];
+      let key=one[1]+String(one[2]||one[3]).toLowerCase();
+      const sub=one[4]||one[5];
       if(key==='10e') key='10e'+(sub||'1');
       else if(sub) continue; /* e.g. "11c2" is not a real item id */
       if(I13_ITEMS[key]&&!found[key]) found[key]={how:'heading',term:label};
@@ -7085,7 +7089,8 @@ const MAIL_FIELDS=[
   ['stage','Solicitation, Original, Revision n or Final'],
   ['type','Contract type'],
   ['title','DD-254 title'],
-  ['contract','Item 2a number, then 2b or 2c: 1234 - 5678 (several joined with AND)'],
+  ['contract','Item 2a number, then 2b or 2c: 1234 - 5678'],
+  ['contract-order','Contract number, then the task order: 1234 - TO-0007'],
   ['order','Task order, BPA call or delivery order number'],
   ['requestor','Requestor'],
   ['contractor','Contractor'],
@@ -7125,6 +7130,31 @@ function mailContractOf(r){
   return parts.length?parts.join(' - '):String(((r||{}).meta||{}).contract||'').trim();
 }
 function mailOrderOf(r){ return String(((((r||{}).workspace||{}).texts)||{}).iEffort||'').trim(); }
+/* Owner, 11 December 2026: "it should allow for contract number - task order
+   number". Each DD-254 gives its contract number (Item 2a; 2b, then 2c, when
+   there is no 2a) and its task order as one pair, so a batch keeps every
+   order beside its own contract: "C1 - TO1, C2 - TO2, C3 - TO3". A DD-254
+   with no task order gives its contract number alone. */
+function mailContractOrderOf(r){
+  const t=(((r||{}).workspace||{}).texts)||{};
+  const g=function(k){ return String(t[k]||'').trim(); };
+  const c=g('i2a')||g('i2b')||g('i2c')||String(((r||{}).meta||{}).contract||'').trim();
+  return [c,mailOrderOf(r)].filter(Boolean).join(' - ');
+}
+/* How several DD-254s' numbers are joined in one e-mail: AND (the v3.2.1
+   wording) or commas, "contract 1, contract 2, contract 3" (owner, 11 December
+   2026). Applies to {contract} and {contract-order}. */
+const MAIL_JOIN_KEY='dd254_mail_join';
+function mailJoinGet(){ let v=''; try{ v=localStorage.getItem(MAIL_JOIN_KEY)||''; }catch(e){} return v==='comma'?'comma':'and'; }
+function mailJoinSet(v){
+  const want=(v==='comma')?'comma':'and';
+  if(want!==mailJoinGet()){
+    try{ localStorage.setItem(MAIL_JOIN_KEY,want); }catch(e){}
+    if(typeof audLog==='function') audLog('','','setting-changed','Several numbers in one issuance e-mail: '+(want==='comma'?'separated by commas':'joined with AND'));
+  }
+  return mailJoinGet();
+}
+function mailJoinSep(){ return mailJoinGet()==='comma'?', ':' AND '; }
 function mailFieldValues(records){
   records=(records||[]).filter(Boolean);
   const each=function(fn,sep){
@@ -7141,14 +7171,15 @@ function mailFieldValues(records){
     stage:each(mailStageName),
     type:each(function(r){ return r.ctType; }),
     title:records.length===1?(String(records[0].title||'').trim()||'DD Form 254'):records.length+' selected records',
-    contract:each(mailContractOf,' AND '),
+    contract:each(mailContractOf,mailJoinSep()),
+    'contract-order':each(mailContractOrderOf,mailJoinSep()),
     order:each(mailOrderOf),
     requestor:each(function(r){ return (typeof dashBatchWho==='function')?dashBatchWho(r):(r.requestedByName||r.requestedBy); }),
     contractor:each(function(r){ return (r.meta||{}).contractor; }),
     count:String(records.length)};
 }
 function mailFill(tpl,vals){
-  return String(tpl||'').replace(/\{([a-z]+)\}/gi,function(m,k){
+  return String(tpl||'').replace(/\{([a-z][a-z-]*)\}/gi,function(m,k){
     k=k.toLowerCase();
     return Object.prototype.hasOwnProperty.call(vals,k)?vals[k]:m;
   });
@@ -11484,14 +11515,13 @@ async function dashDuplicate(id){
   rec.workspace.texts.iEffort=cpOrder;
   rec.workspace.checks.iStandalone=cpOrder?dd254OrderStandalone((ans.party||{}).prime,cpOrder):false;
   if(rec.workspace.texts.item13!=null) rec.workspace.texts.item13=supText(rec.workspace.texts.item13,supWant(cpOrder,rec.workspace.checks.iStandalone));
-  /* Owner, 8 December 2026: "stop 18f from copying when a contract is copied in
-     the workflow". v2.26.0 took the original's 18f off but let the template the
-     copy is rebuilt from supply its own; a template captured from a form
-     carries that form's 18f, so it still arrived on the copy. A copy now starts
-     with no 18f whatever it was built from. Items 18a to 18e stay. A Revision
-     is not a copy and keeps its 18f, and a new DD-254 made from a template is
-     not a copy either. */
-  rec.workspace.checks.dist18f=false; rec.workspace.texts.dist18fOther='';
+  /* Owner, 11 December 2026, correcting v3.2.1 (which cleared 18f on every
+     copy): "it's not a matter of 18f should never copy over" - an 18f the
+     template names reaches the copy; an 18f left over on the DD-254 being
+     copied never does. The original's 18f was taken off above, before the
+     template was applied, so what is ticked here can only have come from the
+     template the copy was rebuilt from. Items 18a to 18e stay. A Revision is
+     not a copy and keeps its 18f. */
   /* Item 3 records when THIS DD-254 was issued and revised. None of that has
      happened to the copy, so it starts with those dates empty rather than
      inheriting the original's. */
@@ -11783,8 +11813,12 @@ function dashFieldLabel(kind,key){
   return String(key||'Field').replace(/_/g,' ');
 }
 function dashItem13Parts(text){
-  const s=String(text||''), out={}, hits=[], rx=/(^|\n)(?:reference|refs?\.?)\s*([0-9]{1,2}[a-z](?:\(\d\))?)\s*:/ig; let m;
-  while((m=rx.exec(s))){ hits.push({start:m.index+(m[1]?m[1].length:0),bodyAt:m.index+m[0].length,id:m[2]}); if(rx.lastIndex===m.index) rx.lastIndex++; }
+  /* "Reference 11m:", "Ref. Item 11(m):" and "Reference Item 10e(1):" all head
+     a section; the id is folded to "11m" / "10e(1)" so one item keeps one key
+     across revisions however its heading was spelled. */
+  const s=String(text||''), out={}, hits=[], rx=/(^|\n)(?:reference|refs?\.?)\s*(?:items?\.?\s*)?([0-9]{1,2}\s*\.?\s*(?:\(\s*[a-z]\s*\)|[a-z])(?:\s*\(\s*\d\s*\))?)\s*:/ig; let m;
+  const idOf=function(x){ return String(x).replace(/[\s.]/g,'').replace(/^(\d+)\(([a-z])\)/i,'$1$2'); };
+  while((m=rx.exec(s))){ hits.push({start:m.index+(m[1]?m[1].length:0),bodyAt:m.index+m[0].length,id:idOf(m[2])}); if(rx.lastIndex===m.index) rx.lastIndex++; }
   if(!hits.length){ out['Item 13 — Full Text']=s.trim(); return out; }
   const intro=s.slice(0,hits[0].start).trim(); if(intro) out['Item 13 — Introductory / Standard Language']=intro;
   hits.forEach(function(h,i){
@@ -19685,6 +19719,8 @@ function reasonAudit(r){ return r===REASON_NONE?REASON_NONE+' (reasons optional 
    written rule never raises a finding nobody can explain. */
 const I13_RULES_KEY='dd254_i13_rules';
 const I13_RULE_MAX=100;
+const I13_RULE_FCL=[['','any level'],['C','Confidential'],['S','Secret'],['TS','Top Secret']];
+function i13RuleFclName(k){ const p=I13_RULE_FCL.filter(function(x){ return x[0]===k; })[0]; return p?p[1]:''; }
 const I13_RULE_STAGES=[['sol','Solicitation','a Solicitation'],['orig','Original','an Original'],
                        ['rev','Revision','a Revision'],['final','Final','a Final']];
 function i13RuleUid(){ return 'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
@@ -19700,7 +19736,13 @@ function i13RuleClean(r){
     kind:(r.kind==='mustnot')?'mustnot':'must',
     text:String(r.text==null?'':r.text).slice(0,500),
     stages:I13_RULE_STAGES.map(function(p){ return p[0]; }).filter(function(k){ return want.indexOf(k)>=0; }),
-    severity:(r.severity==='block')?'block':'warn'
+    severity:(r.severity==='block')?'block':'warn',
+    /* Owner, 11 December 2026: "if block 1a is secret, then confidential or top
+       secret shouldn't appear in block 13". A rule may apply only when Item 1a
+       is one level ('' = any level), and may match whole words only, so
+       "Secret" is not found inside "Secretary". */
+    fcl:I13_RULE_FCL.some(function(p){ return p[0]===r.fcl; })?String(r.fcl):'',
+    whole:r.whole===true
   };
 }
 function i13RulesGet(){
@@ -19739,21 +19781,30 @@ function i13RuleMessage(r,stage){
   const who=i13RuleStageInfo(stage)[2];
   const phrase=String(r.text||'').trim();
   const name=String(r.label||'').trim();
-  return 'Item 13'+(name?' ('+name+')':'')+': '+who+' must '
+  return 'Item 13'+(name?' ('+name+')':'')+': '+(r.fcl?'with Item 1a at '+i13RuleFclName(r.fcl)+', ':'')+who+' must '
     +(r.kind==='mustnot'?'not contain':'contain')+' “'+phrase+'”'
     +(r.kind==='mustnot'?', and this Item 13 does.':', and this Item 13 does not.')
     +(r.severity==='block'?' Correct the wording, or set this finding aside with a reason.':'')
     +' (Item 13 rule in Settings.)';
 }
-function i13RuleFindings(text,stage){
+/* Whole-word search: the phrase must not run on into a letter or digit at
+   either end, so "secret" is not found in "secretary" but is in "TOP SECRET". */
+function i13RuleHas(body,r){
+  const ph=i13RuleNorm(r.text);
+  if(!r.whole) return body.indexOf(ph)>=0;
+  return new RegExp('(^|[^a-z0-9])'+ph.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![a-z0-9])').test(body);
+}
+function i13RuleFindings(text,stage,fcl){
   const out={block:[],warn:[]};
   const rules=i13RulesGet(); if(!rules.length) return out;
   if(text==null){ const el=document.getElementById('item13'); text=el?el.value:''; }
+  if(fcl==null){ const f=document.getElementById('fcl1a'); fcl=f?f.value:''; }
   const body=i13RuleNorm(text);
   const st=stage||i13RuleStageForForm();
   rules.forEach(function(r){
     if(!i13RuleActive(r)||r.stages.indexOf(st)<0) return;
-    const has=body.indexOf(i13RuleNorm(r.text))>=0;
+    if(r.fcl&&r.fcl!==String(fcl||'')) return;
+    const has=i13RuleHas(body,r);
     if((r.kind==='must')===has) return;
     const m=i13RuleMessage(r,st);
     if(out[r.severity].indexOf(m)<0) out[r.severity].push(m);
@@ -19771,6 +19822,30 @@ function i13RuleAdd(){
   if(typeof audLog==='function') audLog('','','setting-changed','Item 13 rule added');
   if(typeof settingsRender==='function') settingsRender();
 }
+/* The ready-made classification-level set: wording above or beside the Item
+   1a level, as warnings, on every stage, whole words. Adding it twice adds
+   nothing twice. Each rule is an ordinary rule afterwards: edit or remove it. */
+const I13_RULE_LEVEL_SET=[
+  {fcl:'S',text:'Top Secret',label:'Item 1a Secret: no Top Secret'},
+  {fcl:'S',text:'Confidential',label:'Item 1a Secret: no Confidential'},
+  {fcl:'C',text:'Top Secret',label:'Item 1a Confidential: no Top Secret'},
+  {fcl:'C',text:'Secret',label:'Item 1a Confidential: no Secret'}];
+function i13RuleAddLevelSet(){
+  const a=i13RulesGet();
+  const seen=function(x){ return a.some(function(r){ return r.kind==='mustnot'&&r.fcl===x.fcl&&i13RuleNorm(r.text)===i13RuleNorm(x.text); }); };
+  let n=0;
+  I13_RULE_LEVEL_SET.forEach(function(x){
+    if(seen(x)||a.length>=I13_RULE_MAX) return;
+    a.push(i13RuleClean({label:x.label,kind:'mustnot',text:x.text,fcl:x.fcl,whole:true,severity:'warn',
+      stages:I13_RULE_STAGES.map(function(p){ return p[0]; })})); n++;
+  });
+  if(n){
+    i13RulesSet(a);
+    if(typeof audLog==='function') audLog('','','setting-changed','Item 13 classification-level rules added ('+n+')');
+  }
+  if(typeof settingsRender==='function') settingsRender();
+  return n;
+}
 async function i13RuleDrop(i){
   const a=i13RulesGet(); const r=a[i]; if(!r) return;
   const ask=(typeof uiConfirm==='function')?uiConfirm:function(m){ return Promise.resolve(confirm(m)); };
@@ -19787,14 +19862,18 @@ function i13RuleEdit(i,field,val){
   if(field==='stage'){
     const k=String(val);
     r.stages=(r.stages.indexOf(k)>=0)?r.stages.filter(function(x){ return x!==k; }):r.stages.concat([k]);
-  } else if(field==='label'||field==='text'||field==='kind'||field==='severity'){
+  } else if(field==='label'||field==='text'||field==='kind'||field==='severity'||field==='fcl'){
     r[field]=val;
+  } else if(field==='whole'){
+    r.whole=!!val;
   } else return;
   const out=i13RulesSet(a)[i];
   if(typeof audLog==='function'){
     const what=field==='stage'?('stages '+(out.stages.map(function(k){ return i13RuleStageInfo(k)[1]; }).join(', ')||'none'))
       :field==='kind'?(out.kind==='mustnot'?'must not contain':'must contain')
       :field==='severity'?(out.severity==='block'?'blocking':'warning')
+      :field==='fcl'?('when Item 1a is '+i13RuleFclName(out.fcl))
+      :field==='whole'?(out.whole?'whole words only':'any match, inside words too')
       :(field+' → “'+String(out[field]).trim()+'”');
     audLog('','','setting-changed','Item 13 rule '+i13RuleDescribe(out)+': '+what);
   }
@@ -19808,8 +19887,8 @@ function i13RuleStatusHtml(r){
       +(i13RuleNorm(r.text)?'tick at least one stage.':'enter the wording to look for.')+'</span>';
   }
   const stages=r.stages.map(function(k){ return i13RuleStageInfo(k)[1]; }).join(', ');
-  return '<span class="u-ink">On '+htmlEsc(stages)+': Item 13 must '
-    +(r.kind==='mustnot'?'<b>not</b> contain':'contain')+' “'+htmlEsc(String(r.text).trim())+'”. '
+  return '<span class="u-ink">On '+htmlEsc(stages)+(r.fcl?', when Item 1a is '+htmlEsc(i13RuleFclName(r.fcl)):'')+': Item 13 must '
+    +(r.kind==='mustnot'?'<b>not</b> contain':'contain')+' “'+htmlEsc(String(r.text).trim())+'”'+(r.whole?' as whole words':'')+'. '
     +(r.severity==='block'?'<b class="u-err">Blocking</b>: holds the DD-254 at Draft until it is fixed or set aside with a reason.'
                           :'<b class="u-warn">Warning</b>: shown as a recommendation; it does not hold the DD-254.')+'</span>';
 }
@@ -19838,6 +19917,13 @@ function i13RulesHtml(){
       +' class="u-wauto u-f2 u-fs125 u-py6 u-px8 u-bd u-r" style="min-width:200px;">'
       +'</div>'
       +'<div class="u-flex u-g12 u-wrap u-ac u-mb6">'
+      +'<label class="u-fs12 u-ink u-iflex u-ac u-g4" for="i13rFcl_'+i+'">When Item 1a is</label>'
+      +'<select id="i13rFcl_'+i+'" onchange="i13RuleEdit('+i+',\'fcl\',this.value)" class="'+sel+'">'
+      +I13_RULE_FCL.map(function(p){ return '<option value="'+p[0]+'"'+(r.fcl===p[0]?' selected':'')+'>'+settingsEsc(p[1])+'</option>'; }).join('')+'</select>'
+      +'<label class="u-fs12 u-ink u-iflex u-ac u-g4 u-ptr"><input type="checkbox" id="i13rWhole_'+i+'"'+(r.whole?' checked':'')
+      +' onchange="i13RuleEdit('+i+',\'whole\',this.checked)" style="width:13px;height:13px;">Whole words only</label>'
+      +'</div>'
+      +'<div class="u-flex u-g12 u-wrap u-ac u-mb6">'
       +'<span class="u-fs12 u-muted">On:</span>';
     I13_RULE_STAGES.forEach(function(p){
       h+='<label class="u-fs12 u-ink u-iflex u-ac u-g4 u-ptr">'
@@ -19852,7 +19938,8 @@ function i13RulesHtml(){
       +'<div id="i13rSt_'+i+'" class="u-fs115 u-lh">'+i13RuleStatusHtml(r)+'</div>'
       +'</div>';
   });
-  h+='<button type="button" onclick="i13RuleAdd()" class="btn">+ Add rule</button>';
+  h+='<div class="u-flex u-g8 u-wrap"><button type="button" onclick="i13RuleAdd()" class="btn">+ Add rule</button>'
+    +'<button type="button" onclick="i13RuleAddLevelSet()" class="btn" title="With Item 1a at Secret, warn on Top Secret or Confidential in Item 13; at Confidential, warn on Top Secret or Secret">+ Add classification-level rules</button></div>';
   return h;
 }
 const SETTINGS_DEFS=[
@@ -19878,7 +19965,7 @@ const SETTINGS_DEFS=[
     choices:[['off','Optional'],['on','Mandatory']],
     read:ctRequiredModeGet, write:ctRequiredModeSet },
   { key:'i13Rules', label:'Item 13 rules', type:'i13rules',
-    help:'Your own checks on Item 13 wording, by stage. Each rule names some wording and says whether Item 13 must contain it or must not, on Solicitations, Originals, Revisions or Finals. A Warning shows with the recommendations and holds nothing. Blocking holds the DD-254 at Draft until the wording is fixed or the finding is set aside with a reason. Capital letters, extra spaces and curly quotes don’t matter. Every change is written to the audit log, and the rules travel in a Full Backup.',
+    help:'Your own checks on Item 13 wording, by stage, and if you choose only when Item 1a is a given level.  Each rule names some wording and says whether Item 13 must contain it or must not, on Solicitations, Originals, Revisions or Finals. A Warning shows with the recommendations and holds nothing. Blocking holds the DD-254 at Draft until the wording is fixed or the finding is set aside with a reason. Capital letters, extra spaces and curly quotes don’t matter. Every change is written to the audit log, and the rules travel in a Full Backup.',
     read:i13RulesGet, write:i13RulesSet },
   { key:'distCc', label:'Who is copied on an issuance', type:'roles',
     help:'The requestor, the receiving facility\u2019s FSO, every performance-location FSO, the cognizant security office and anyone listed in Block 18f always receive the DD-254, so they are not listed here. Nor are FSOs you type in by hand, or managers you add with Add to CC: you already chose those on the form itself, and they are always copied. Below are the two the tool works out on its own. Applies to every DD-254.',
@@ -19886,6 +19973,10 @@ const SETTINGS_DEFS=[
   { key:'issueMail', label:'Issuance e-mail wording', type:'mail',
     help:'The subject and message that Open e-mail puts into Outlook. Leave a box blank to keep the built-in wording. Fields in braces are filled from the DD-254s being issued, so a subject of “XYZ — {template} - {stage}” reads “XYZ — Prime A - Solicitation”. When one e-mail covers several DD-254s, each different value is listed once. The (CUI) marking is still added automatically, and the list of required attachments is added to the end of a message that leaves out {attachments}.',
     read:mailTplGet, write:mailTplSet },
+  { key:'mailJoin', label:'Several numbers in one issuance e-mail', type:'choice',
+    help:'When one e-mail covers several DD-254s, {contract} and {contract-order} list each DD-254\u2019s numbers once. AND gives \u201c1234 - 5678 AND 2345 - 6789\u201d; commas give \u201c1234 - 5678, 2345 - 6789\u201d.',
+    choices:[['and','Joined with AND'],['comma','Separated by commas']],
+    read:mailJoinGet, write:mailJoinSet },
   { key:'caveatEngineEnabled', label:'Acquisition caveat engine', type:'choice',
     help:'Off is the classic tool: you tick Item 10 and 11 yourself and standard templates do the rest. On adds a guided questionnaire to the language banner \u2014 components, services or carte blanche, then whether the hardware is classified and whether the testing is \u2014 and works out 11c against 11d, the COMSEC and OPSEC flow-throughs, and whether a classified mailing address is required. It advises; nothing changes until you apply it.',
     choices:[['off','Off \u2014 manual selection'],['on','On \u2014 guided questions']],
@@ -19951,7 +20042,7 @@ function settingsImport(obj){
 /* The issuance e-mail card: subject, message, the fields, and an example
    filled from sample values so it reads as a message, not as the open form. */
 const MAIL_SAMPLE={template:'Prime A',stage:'Solicitation',type:'Engineering services',title:'Prime A — Solicitation',
-  contract:'RFP-24-R-0033',requestor:'J Adams',contractor:'Example Corporation',count:'1'};
+  contract:'RFP-24-R-0033','contract-order':'RFP-24-R-0033',requestor:'J Adams',contractor:'Example Corporation',count:'1'};
 function mailTplPreview(){
   const t=mailTplGet();
   const vals=Object.assign({},MAIL_SAMPLE,{attachments:mailAttachText(1,['Security Classification Guide (example)'])});
