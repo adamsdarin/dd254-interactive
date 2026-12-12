@@ -20,7 +20,7 @@
 -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DD254 Interactive v3.2.2</title>
+<title>DD254 Interactive v3.2.3</title>
 <style id="sf328Design">
 /* ── THE STYLESHEET ── v3.0.0
    Every rule the page uses, in one place: SF-328's tokens, the base and form
@@ -2170,14 +2170,14 @@ function i13PastePlain(e){
 /* The single version of record. Section banners used to carry the release they
    were written in, which read like competing version declarations; they were
    only ever history and have been removed. */
-const TOOL_VERSION='2.187';
+const TOOL_VERSION='2.188';
 /* The release name had a second, hand-typed copy in the header markup and it
    drifted: v1.14.0 shipped announcing itself as v1.12.0 on the one line a
    reviewer compares against the download. The header now renders from this
    constant, and make_build_facts.py refuses a build whose title, filename or any
    literal release string disagrees with it. The OMB expiry belongs to the
    form's information collection, so it sits beside the OMB number instead. */
-const RELEASE_VERSION='3.2.2';
+const RELEASE_VERSION='3.2.3';
 function releaseLabel(){ return 'DD254 Interactive v'+RELEASE_VERSION; }
 document.getElementById('toolVer').textContent='Tool v'+TOOL_VERSION;
 document.getElementById('releaseVer').textContent=releaseLabel();
@@ -12750,8 +12750,24 @@ async function tplPersist(key,value){
   }
   return tplSaveLS(key,value);
 }
+/* The template editor keeps its copy of a library after it closes, and several
+   routes save that copy again: opening another library, the template book, the
+   two exports. Once anything else has written the library (a location kept
+   from a form, a Full Backup restore, a colleague pack), the copy is out of
+   date, and saving it deleted what had just been added, with no message. So a
+   write from outside discards the copy. It is kept while the editor is on
+   screen or holds an edit not yet saved: those still save exactly as before. */
+function tplEditDropStale(key,arr){
+  if(!window.TPL_EDIT||!window.TPL_EDIT_KIND||arr===window.TPL_EDIT) return;
+  if(key!==tplKeyOf(window.TPL_EDIT_KIND)) return;
+  if(TPL_DIRTY||TPL_TOUCH_T) return;
+  const view=document.getElementById('tplView');
+  if(view&&view.style.display!=='none') return;
+  window.TPL_EDIT=null; window.TPL_EDIT_KIND='';
+}
 function tplSave(key,arr){
   if(window.DD254_READONLY) return Promise.resolve(false);   /* read-only tab: never write a whole-array template store */
+  tplEditDropStale(key,arr);
   const value=JSON.parse(JSON.stringify(arr));
   TPL_CACHE[key]=value;
   /* IndexedDB commits after this call returns. Journal the newest value for
