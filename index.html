@@ -20,7 +20,7 @@
 -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DD254 Interactive v3.3.0</title>
+<title>DD254 Interactive v3.3.1</title>
 <style id="sf328Design">
 /* ── THE STYLESHEET ── v3.0.0
    Every rule the page uses, in one place: SF-328's tokens, the base and form
@@ -2183,14 +2183,14 @@ function i13PastePlain(e){
 /* The single version of record. Section banners used to carry the release they
    were written in, which read like competing version declarations; they were
    only ever history and have been removed. */
-const TOOL_VERSION='2.189';
+const TOOL_VERSION='2.190';
 /* The release name had a second, hand-typed copy in the header markup and it
    drifted: v1.14.0 shipped announcing itself as v1.12.0 on the one line a
    reviewer compares against the download. The header now renders from this
    constant, and make_build_facts.py refuses a build whose title, filename or any
    literal release string disagrees with it. The OMB expiry belongs to the
    form's information collection, so it sits beside the OMB number instead. */
-const RELEASE_VERSION='3.3.0';
+const RELEASE_VERSION='3.3.1';
 function releaseLabel(){ return 'DD254 Interactive v'+RELEASE_VERSION; }
 document.getElementById('toolVer').textContent='Tool v'+TOOL_VERSION;
 document.getElementById('releaseVer').textContent=releaseLabel();
@@ -14323,6 +14323,12 @@ function ctCaptureData(){
   CT_10.forEach(function(k){ d.c10[k]=ctCk('c'+k); });
   CT_11.forEach(function(k){ d.c11[k]=ctCk('c'+k); });
   CT_18.forEach(function(k){ d.c18[k]=ctCk('dist'+k); });
+  /* Owner, 13 December 2026: a template saved or captured from a form records
+     the form's Item 1b as well as its Item 1a, so it is saved as the variant
+     for that pair. A 1b with no 1a, or above it, is not a pair: left blank. */
+  const lv=ctLvNorm(d.level); let sf=ctSafeNorm(ctGv('sfg1b'));
+  if(!lv||(sf&&CT_LV_RANK[sf]>CT_LV_RANK[lv])) sf='';
+  d.safe=sf;
   return d;
 }
 function ctSummary(t){
@@ -14355,6 +14361,11 @@ async function dashCtCapture(i){
   window.TPL_EDIT[i].data.l10=_oldD.l10||{};
   window.TPL_EDIT[i].data.l11=_oldD.l11||{};
   window.TPL_EDIT[i].data.attText=(typeof _oldD.attText==='string')?_oldD.attText:'';
+  /* A row with its own Item 1a is a variant: capturing new wording into it
+     keeps its pair, so it is not silently turned into another pair's variant.
+     A plain row takes the form's pair, as it has always taken its Item 1a. */
+  const _ownLv=ctLvNorm(window.TPL_EDIT[i].level);
+  if(_ownLv){ window.TPL_EDIT[i].data.level=_ownLv; window.TPL_EDIT[i].data.safe=ctSafeNorm(window.TPL_EDIT[i].safe)||ctSafeNorm(_oldD.safe); }
   window.TPL_EDIT[i].updatedAt=new Date().toISOString();
   await tplSave(TPL_CT,window.TPL_EDIT);
   dashTplEdit('ct');
