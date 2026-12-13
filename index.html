@@ -20,7 +20,7 @@
 -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DD254 Interactive v3.2.3</title>
+<title>DD254 Interactive v3.3.0</title>
 <style id="sf328Design">
 /* ── THE STYLESHEET ── v3.0.0
    Every rule the page uses, in one place: SF-328's tokens, the base and form
@@ -181,6 +181,19 @@ body:not(.dash-mode) #dashView { display:none !important; }
 .tplpick-tag-note{background:var(--bg);color:var(--muted);}
 .tplpick-hint,.tplpick-empty{font-size:9.5px;color:var(--muted);padding:3px 8px;}
 .tplpick-empty{font-size:11px;padding:8px;}
+/* Item 1a variants (owner, 12 December 2026), in the cover-sheet colours:
+   Confidential blue (SF 705), Secret red (SF 704), Top Secret orange (SF 703).
+   A tint and a bar, never colour alone: the level is always written as well. */
+:root{--lv-c:#0b5cad;--lv-c-bg:#e8f1fb;--lv-s:#b3261e;--lv-s-bg:#fcebea;--lv-ts:#9a4700;--lv-ts-bg:#fff0e0;}
+[data-theme="dark"]{--lv-c:#8cc2ff;--lv-c-bg:#13263b;--lv-s:#ff9a92;--lv-s-bg:#3a1a19;--lv-ts:#ffb46b;--lv-ts-bg:#3a2511;}
+.lv-row-C{background:var(--lv-c-bg);box-shadow:inset 5px 0 0 var(--lv-c);}
+.lv-row-S{background:var(--lv-s-bg);box-shadow:inset 5px 0 0 var(--lv-s);}
+.lv-row-TS{background:var(--lv-ts-bg);box-shadow:inset 5px 0 0 var(--lv-ts);}
+.tplpick-opt.lv-row-C,.tplpick-opt.lv-row-S,.tplpick-opt.lv-row-TS{padding-left:22px;}
+.lv-tag{display:inline-block;font-size:10px;font-weight:bold;border-radius:8px;padding:0 6px;margin-left:5px;white-space:nowrap;border:1px solid currentColor;}
+.lv-tag-C,.tplpick-tag-lvC{color:var(--lv-c);background:var(--lv-c-bg);border:1px solid var(--lv-c);font-weight:bold;}
+.lv-tag-S,.tplpick-tag-lvS{color:var(--lv-s);background:var(--lv-s-bg);border:1px solid var(--lv-s);font-weight:bold;}
+.lv-tag-TS,.tplpick-tag-lvTS{color:var(--lv-ts);background:var(--lv-ts-bg);border:1px solid var(--lv-ts);font-weight:bold;}
 
 /* Dialog sizing (moved from the theme sheet in v3.0.0; screen only, as it was there). */
 @media screen{
@@ -2170,14 +2183,14 @@ function i13PastePlain(e){
 /* The single version of record. Section banners used to carry the release they
    were written in, which read like competing version declarations; they were
    only ever history and have been removed. */
-const TOOL_VERSION='2.188';
+const TOOL_VERSION='2.189';
 /* The release name had a second, hand-typed copy in the header markup and it
    drifted: v1.14.0 shipped announcing itself as v1.12.0 on the one line a
    reviewer compares against the download. The header now renders from this
    constant, and make_build_facts.py refuses a build whose title, filename or any
    literal release string disagrees with it. The OMB expiry belongs to the
    form's information collection, so it sits beside the OMB number instead. */
-const RELEASE_VERSION='3.2.3';
+const RELEASE_VERSION='3.3.0';
 function releaseLabel(){ return 'DD254 Interactive v'+RELEASE_VERSION; }
 document.getElementById('toolVer').textContent='Tool v'+TOOL_VERSION;
 document.getElementById('releaseVer').textContent=releaseLabel();
@@ -4078,12 +4091,24 @@ function buildAttachmentReminder(){
    Contract Type can now record required attachments, so a list that read only
    the side panel would quietly swallow half of them. */
 function ctAppliedContractType(){ return ctTypeByLabel(window.DD254_CT_APPLIED||''); }
-function ctTypeByLabel(lbl){
+/* Item 1a / 1b variants of a Contract Type share its name (owner, 12 December
+   2026), so the name alone no longer says which one a DD-254 was built from.
+   vk is the variant the record says it used ('' for the plain one); a record
+   made before variants has none, and the form's own Items 1a and 1b choose. */
+function ctTypeByLabel(lbl,vk){
   lbl=String(lbl||'').trim();
   if(!lbl||typeof tplLoad!=='function') return null;
   const arr=tplLoad(TPL_B13)||[];
-  for(let i=0;i<arr.length;i++){ if(String(arr[i].label||'')===lbl) return arr[i]; }
-  return null;
+  const same=arr.filter(function(t){ return String(t.label||'')===lbl; });
+  if(same.length<=1||typeof ctVarKey!=='function') return same[0]||null;
+  if(vk===undefined&&lbl===String(window.DD254_CT_APPLIED||'').trim()) vk=window.DD254_CT_APPLIED_VAR;
+  if(vk!=null){
+    const hit=same.filter(function(t){ return ctVarKey(t)===vk; })[0];
+    if(hit) return hit;
+  }
+  const p=ctVarPick(same,ctGv('fcl1a'),ctGv('sfg1b'));
+  if(p&&p.t) return p.t;
+  return same.filter(function(t){ return !ctVarKey(t); })[0]||same[0];
 }
 /* One derivation, two callers. The form reads the live selection and the
    dashboard reads the stored draft, but both have to answer with the same
@@ -4673,9 +4698,12 @@ function tplPackPlan(kind,incoming,owner,when){
   const mine=tplLoad(tplKeyOf(kind))||[];
   if(kind==='orders')return ctOrderImportPlan(mine,incoming);
   const byId={}, byName={};
+  /* Item 1a / 1b variants share a name, so the pair is part of the name here:
+     a pack's Secret variant is not a clash with the Confidential one on file. */
+  const nameKey=function(t){ let n=packName(t).toLowerCase(); if(n&&(kind==='ct'||kind==='b13')&&typeof ctVarKey==='function'){ const v=ctVarKey(t); if(v) n+='|'+v; } return n; };
   mine.forEach(function(t,i){
     if(t.ioId) byId[t.ioId]=i;
-    const n=packName(t).toLowerCase();
+    const n=nameKey(t);
     if(n && !(n in byName)) byName[n]=i;
   });
   const plan={update:[],add:[],rename:[],same:[],duplicates:[]};
@@ -4687,7 +4715,7 @@ function tplPackPlan(kind,incoming,owner,when){
       else plan.update.push({idx:idx,row:t});
       return;
     }
-    const n=packName(t).toLowerCase();
+    const n=nameKey(t);
     if(n && (n in byName)){
       if(packBody(mine[byName[n]])===packBody(t)){ plan.same.push(packName(t)); return; }
       /* Same name, different lineage, different content: keep both. */
@@ -6975,7 +7003,8 @@ function dashSecurityManager(rec){
   if(snap&&(snap.name||snap.email)) return Object.assign({source:'draft'},snap);
   const ident=(typeof dashIdentity==='function')?dashIdentity(rec):{};
   if(typeof dashIntakeMatch==='function'){
-    const m=dashIntakeMatch(ident.prime,ident.order);
+    const sel=((rec&&rec.workspace)||{}).selects||{};
+    const m=dashIntakeMatch(ident.prime,ident.order,sel.fcl1a,sel.sfg1b);
     if(m.one&&m.one.t&&(m.one.t.smName||m.one.t.smEmail)){
       const t=m.one.t;
       return {name:t.smName||'',email:t.smEmail||'',program:t.smProgram||'',
@@ -8193,7 +8222,7 @@ async function dashNewDraft(stage){
   if(!sm0&&mt&&(mt.smName||mt.smEmail)){
     sm0={name:mt.smName||'',email:mt.smEmail||'',program:mt.smProgram||'',sourceTemplateId:mt.ioId||mt.label||''};
   }
-  const rec={id:dashId(),title:t,stage:stage,ctType:isType?(mt.label||''):'',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'Draft',todos:[],notes:'',workspace:null,
+  const rec={id:dashId(),title:t,stage:stage,ctType:isType?(mt.label||''):'',ctTypeVar:isType?ctVarKey(mt):'',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),status:'Draft',todos:[],notes:'',workspace:null,
     requestedBy:ans.email,requestedByName:ans.person,
     requester:{firstName:ans.first||'',lastName:ans.last||'',email:ans.email||''},
     securityManager:sm0,
@@ -8203,6 +8232,7 @@ async function dashNewDraft(stage){
   audLog(rec.id,rec.title,'created',stage+(isType?' (contract type: '+(mt.label||'unnamed')+')':''));
   resetFormFields();
   window.DD254_CT_APPLIED=isType?(mt.label||''):'';
+  window.DD254_CT_APPLIED_VAR=isType?ctVarKey(mt):'';
   window.CURRENT_REQUESTOR_EMAIL=ans.email;
   DASH.current=rec.id;
   showFormView();
@@ -8214,6 +8244,10 @@ async function dashNewDraft(stage){
      applied BEFORE the typed identifiers are written, so what was typed wins
      over what the template carries: a template must not quietly replace the
      contract number somebody entered. */
+  /* Items 1a and 1b given in the dialog are what the preparer said. Written
+     BEFORE the template, which fills them only where empty, so they win over
+     it - and a template for a higher pair cannot leave a 1b above this 1a. */
+  ['fcl1a','sfg1b'].forEach(function(id){ const e=document.getElementById(id), v=ans[id]; if(e&&v) e.value=v; });
   if(mt){
     ctApplyWsToForm(ctApplyDataToWorkspace(mt.data,null,mt));
     /* The form has to go on knowing WHICH template it was built from, not just
@@ -8246,6 +8280,9 @@ async function dashNewDraft(stage){
   const _i2a=document.getElementById('i2a'); if(_i2a) _i2a.value=ans.prime;
   const _i2b=document.getElementById('i2b'); if(_i2b) _i2b.value=ans.sub;
   _put('iEffort',ans.order); _put('i2c',ans.solicitation); _put('i2c_due',ans.due);
+  /* With Item 1a now known, mandatory standard language need not wait for the
+     preparer to touch the field (slAutoAfterEdit's job on an edit). */
+  if(String(ctGv('fcl1a')||'').trim()&&typeof slAutoApply==='function'){ try{ slAutoApply(); }catch(e){} }
   /* Having a task order is not the same as that order having its own DD-254.
      The box follows the order's coverage, both on the record and on screen. */
   if(ans.order){
@@ -8448,6 +8485,7 @@ async function dashOpen(id){
   if(typeof dismissLoad==='function') dismissLoad(rec);
   window.CURRENT_REQUESTOR_EMAIL=(rec.requestedBy||'').trim();
   window.DD254_CT_APPLIED=(rec.ctType||'').trim();
+  window.DD254_CT_APPLIED_VAR=(rec.ctTypeVar!=null)?String(rec.ctTypeVar):null;
   /* Cache the parent's workspace so the flow-down ceiling can be checked
      synchronously against the live form on every run(). */
   window.DD254_PARENT=null;
@@ -8601,7 +8639,7 @@ function dashPrimaryIdent(rec){
    from a template that merely looked similar is worse than one built from
    nothing, because nobody reviews what they believe was already decided. */
 function dashIdentNorm(v){ return String(v==null?'':v).trim().replace(/\s+/g,' ').toLowerCase(); }
-function dashIntakeMatch(prime,order){
+function dashIntakeMatch(prime,order,lv,sf){
   const p=dashIdentNorm(prime), o=dashIdentNorm(order);
   const pool=[];
   (typeof ctEnsureIds==='function'?ctEnsureIds():[]).forEach(function(t){ pool.push({t:t,kind:'ct'}); });
@@ -8625,16 +8663,46 @@ function dashIntakeMatch(prime,order){
   /* ...but only when every one records its government source and the latest
      is strictly ahead: two templates at the same revision, or any without a
      source recorded, are still not chosen between. */
-  if(hits.length>1&&hits.every(function(e){ return e.kind==='ct'&&tplChainTyped(e.t); })){
-    const k=tplChainKey(hits[0].t);
-    if(k&&hits.every(function(e){ return tplChainKey(e.t)===k; })){
-      const ord=hits.map(function(e){ return e.t; }).sort(tplChainCmp);
-      const L=ord[ord.length-1];
-      if(tplChainCmp(L,ord[ord.length-2])>0){ chain=hits.length; hits=hits.filter(function(e){ return e.t===L; }); }
+  const latest=function(list){
+    if(list.length>1&&list.every(function(e){ return e.kind==='ct'&&tplChainTyped(e.t); })){
+      const k=tplChainKey(list[0].t);
+      if(k&&list.every(function(e){ return tplChainKey(e.t)===k; })){
+        const ord=list.map(function(e){ return e.t; }).sort(tplChainCmp);
+        const L=ord[ord.length-1];
+        if(tplChainCmp(L,ord[ord.length-2])>0) return {list:list.filter(function(e){ return e.t===L; }),chain:list.length};
+      }
+    }
+    return {list:list,chain:0};
+  };
+  /* Item 1a / 1b variants (owner, 12 December 2026). Each pair is its own
+     chain, so the revisions are settled within a pair first; then the pair is
+     chosen from the 1a and 1b given. With no 1a given, the plain template is
+     the one a contract means, when it has exactly one. */
+  const parts={}, keys=[];
+  hits.forEach(function(e){ const k=e.kind+'|'+ctVarKey(e.t); if(!parts[k]){ parts[k]=[]; keys.push(k); } parts[k].push(e); });
+  let variant=null;
+  if(keys.length<=1&&!ctLvNorm(lv)){
+    const r=latest(hits); hits=r.list; chain=r.chain;
+  } else {
+    const reduced={}, reps=[];
+    keys.forEach(function(k){ reduced[k]=latest(parts[k]); reduced[k].list.forEach(function(e){ reps.push(e); }); });
+    const pick=ctLvNorm(lv)?ctVarPick(reps.map(function(e){ return e.t; }),lv,sf):null;
+    const repOf=function(t){ return reps.filter(function(e){ return e.t===t; })[0]||null; };
+    const chainOf=function(e){ const k=e.kind+'|'+ctVarKey(e.t); return reduced[k]?reduced[k].chain:0; };
+    if(pick&&pick.t){
+      const e=repOf(pick.t); hits=[e]; chain=chainOf(e);
+      variant={how:pick.how,lv:ctLvNorm(lv),sf:ctSafeNorm(sf),others:reps.length-1};
+    } else if(!pick){
+      const plain=reps.filter(function(e){ return !ctVarKey(e.t); });
+      if(plain.length===1&&reps.length>1){ hits=plain; chain=chainOf(plain[0]); variant={how:'unasked',others:reps.length-1}; }
+      else { hits=reps; if(reps.length===1) chain=chainOf(reps[0]); }
+    } else {
+      hits=reps; variant={how:pick.how,lv:ctLvNorm(lv),sf:ctSafeNorm(sf),others:reps.length};
+      if(pick.how==='none') hits=[];
     }
   }
   return {hits:hits,level:exactOrder.length?'order':(exactPrime.length?'prime':''),
-          partial:partial,one:hits.length===1?hits[0]:null,many:hits.length>1,chain:chain};
+          partial:partial,one:hits.length===1?hits[0]:null,many:hits.length>1,chain:chain,variant:variant};
 }
 /* ── WHICH TEMPLATE A DD-254 IS BUILT FROM ────────────────────
    Asked in the dialog that creates a DD-254 and in the one that copies one
@@ -8716,7 +8784,8 @@ function dashTplVer(t,n){
   if(t.srcType==='rev'){ const r=String(t.srcRev||'').trim(); return {tag:v+'Gov Rev'+(r?' '+r:''),kind:'ver',say:s+'Government Revision'+(r?' '+r:'')}; }
   return {tag:'no source recorded',kind:'note',say:'no source recorded'};
 }
-function dashTplModel(prime,order){
+function dashTplModel(prime,order,want){
+  want=want||{};
   const arr=(typeof ctEnsureIds==='function'?ctEnsureIds():[])||[];
   let records=[], orders=[];
   try{ records=ctOrderStore(); orders=ctOrderRows(records); }catch(e){ records=[]; orders=[]; }
@@ -8728,7 +8797,10 @@ function dashTplModel(prime,order){
   const chainOf=function(t){ return tplChainTyped(t)?(chain[tplChainKey(t)]||null):null; };
   const verOf=function(t){ const c=chainOf(t); return dashTplVer(t,c?c.indexOf(t)+1:0); };
   const isCurrent=function(t){ const c=chainOf(t); return !c||c[c.length-1]===t; };
-  const tagsOf=function(t){ const v=verOf(t), out=[]; if(v.tag) out.push({t:v.tag,k:v.kind}); if(t.closed) out.push({t:'closed',k:'closed'}); return out; };
+  const tagsOf=function(t){ const v=verOf(t), out=[]; const vt=ctVarText(t); if(vt) out.push({t:vt,k:'lv'+ctVarOf(t).lv}); if(v.tag) out.push({t:v.tag,k:v.kind}); if(t.closed) out.push({t:'closed',k:'closed'}); return out; };
+  /* Plain template first, then the variants from Confidential up, each pair's
+     current revision newest first within it. */
+  const varRank=function(t){ const v=ctVarOf(t); return v.lv?(CT_LV_RANK[v.lv]*10+(v.sf?CT_LV_RANK[v.sf]+1:0)):-1; };
 
   const groups={}, keys=[];
   const G=function(raw){ const k=ctContractKey(raw); if(!groups[k]){ groups[k]={key:k,prime:String(raw||'').trim(),primes:[],own:{},follow:[]}; keys.push(k); } return groups[k]; };
@@ -8754,24 +8826,30 @@ function dashTplModel(prime,order){
   /* What the closed button shows for a line: the line itself, with the
      contract in front when it is not the contract typed in the dialog. */
   const optT=function(g,matched,t,cls,text,aria,ord){
-    const v=verOf(t);
-    return {type:'opt',key:dashTplKey({t:t,kind:'ct'}),cls:cls,text:text,tags:tagsOf(t),
-      aria:aria+', '+v.say+(t.closed?', closed':''),t:t,kind:'ct',order:ord||null,
+    const v=verOf(t), vt=ctVarText(t);
+    return {type:'opt',key:dashTplKey({t:t,kind:'ct'}),cls:cls,text:text,tags:tagsOf(t),lv:ctVarOf(t).lv,
+      aria:aria+(vt?', '+vt.replace(/·/g,','):'')+', '+v.say+(t.closed?', closed':''),t:t,kind:'ct',order:ord||null,
       shown:((g&&g.key&&!matched)?g.prime+' · ':'')+text,shownTags:tagsOf(t)};
   };
   const emit=function(g,matched){
     rows.push({type:'head',text:g.prime,matched:!!matched,closed:closedGroup(g)});
-    const byNewest=function(a,b){ return -tplChainCmp(a,b); };
+    const byNewest=function(a,b){ return (varRank(a)-varRank(b))||-tplChainCmp(a,b); };
     const primes=g.primes.slice().sort(byNewest);
-    const res=ctLatestSource(g.primes);
+    /* An order that follows its prime uses the prime's template for this
+       DD-254's Items 1a and 1b, else the plain one, as a new DD-254 does. */
+    const vp=ctLvNorm(want.lv)?ctVarPick(g.primes.filter(function(t){ return t.srcType!=='final'; }),want.lv,want.sf):null;
+    const plainP=g.primes.filter(function(t){ return !ctVarKey(t); });
+    const res=(vp&&vp.t)?vp.t:ctLatestSource(plainP.length?plainP:g.primes);
     const followers=g.follow.slice().sort(function(a,b){ return cmpNum(a.number,b.number); }).map(function(o){
       const type=ctOrderType(o.orderType), num=String(o.number||'').trim();
       const ord={number:num,type:type,follows:true,prime:g.prime};
       const lead=type+' '+num+' — follows prime contract';
       if(!res) return {type:'opt',key:'x:'+ctOrderKey(g.prime,num),cls:'follow',text:lead,tags:[{t:'no prime template saved yet',k:'note'}],
         aria:g.prime+', '+type+' '+num+', follows prime contract, not available: no prime template saved yet',t:null,kind:'ct',order:ord,disabled:true,why:'no prime template saved yet'};
-      return {type:'opt',key:'ord:'+ctOrderKey(g.prime,num),cls:'follow',text:lead+', uses this DD-254',tags:res.closed?[{t:'closed',k:'closed'}]:[],
-        aria:g.prime+', '+type+' '+num+', follows prime contract, uses '+name(res)+', '+verOf(res).say+(res.closed?', closed':''),t:res,kind:'ct',order:ord,
+      const rvt=ctVarText(res);
+      return {type:'opt',key:'ord:'+ctOrderKey(g.prime,num),cls:'follow',text:lead+', uses this DD-254',lv:ctVarOf(res).lv,
+        tags:(rvt?[{t:rvt,k:'lv'+ctVarOf(res).lv}]:[]).concat(res.closed?[{t:'closed',k:'closed'}]:[]),
+        aria:g.prime+', '+type+' '+num+', follows prime contract, uses '+name(res)+(rvt?', '+rvt.replace(/·/g,','):'')+', '+verOf(res).say+(res.closed?', closed':''),t:res,kind:'ct',order:ord,
         shown:(matched?'':g.prime+' · ')+lead+' · '+name(res),shownTags:tagsOf(res)};
     });
     let placed=false;
@@ -8837,13 +8915,36 @@ function dashTplChooser(g,p,o){
     const d=e.t.data||{};
     return [e.t.label||'(unnamed)',d.primeContract,d.taskOrder].map(function(x){ return String(x||'').trim(); }).filter(Boolean).join(' · ');
   };
+  /* The Items 1a and 1b the dialog has been given, which decide the variant. */
+  const want=function(){ const w=(typeof o.want==='function')?(o.want()||{}):{}; return {lv:ctLvNorm(w.lv),sf:ctSafeNorm(w.sf)}; };
+  let wantWas=JSON.stringify(want());
   const build=function(){
-    if(mode==='ct') rows=dashTplModel(typed.prime,typed.order).rows;
+    if(mode==='ct') rows=dashTplModel(typed.prime,typed.order,want()).rows;
     else if(mode==='b13'){
       const none=b13.length?'— choose a Contract Type —':'— no Contract Types are saved —';
       rows=[{type:'opt',key:'',cls:'none',text:none,tags:[],aria:b13.length?'No Contract Type':'No Contract Types are saved',t:null,kind:'b13',order:null}]
-        .concat(b13.map(function(e){ const l=b13Label(e); return {type:'opt',key:dashTplKey(e),cls:'flat',text:l,tags:[],aria:l,t:e.t,kind:'b13',idx:e.idx,order:null}; }));
+        .concat(b13.map(function(e){
+          const l=b13Label(e), vt=ctVarText(e.t), lv=ctVarOf(e.t).lv;
+          return {type:'opt',key:dashTplKey(e),cls:'flat',text:l,tags:vt?[{t:vt,k:'lv'+lv}]:[],lv:lv,
+            aria:l+(vt?', '+vt.replace(/·/g,','):''),t:e.t,kind:'b13',idx:e.idx,order:null}; }));
     } else rows=[];
+  };
+  /* A line chosen by hand is a choice of template, not of pair: when Items 1a
+     and 1b change afterwards, the same template's variant for the new pair is
+     what the preparer means - or its plain template when it has none. */
+  const relevel=function(){
+    const w=JSON.stringify(want());
+    if(w===wantWas) return;
+    wantWas=w;
+    if(!manual) return;
+    const cur=rowOf(selKey); if(!cur||!cur.t||cur.cls==='follow') return;
+    const fk=ctFamKey(cur.t,cur.kind);
+    const fam=rows.filter(function(r){ return r.type==='opt'&&!r.disabled&&r.t&&r.kind===cur.kind&&r.cls!=='follow'&&ctFamKey(r.t,r.kind)===fk; });
+    if(fam.length<2) return;
+    const wv=want(), pick=ctVarPick(fam.map(function(r){ return r.t; }),wv.lv,wv.sf);
+    if(!pick||!pick.t) return;
+    const r=fam.filter(function(x){ return x.t===pick.t; })[0];
+    if(r) selKey=r.key;
   };
   const rowOf=function(key){
     for(let i=0;i<rows.length;i++){ const r=rows[i]; if(r.type==='opt'&&!r.disabled&&r.key===key) return r; }
@@ -8900,7 +9001,7 @@ function dashTplChooser(g,p,o){
       }
       if(r.type==='sub'){ html+='<div class="tplpick-sub" role="presentation">'+dashEsc(r.text)+'</div>'; return; }
       const n=shown.length, on=(!r.disabled&&r.key===selKey);
-      html+='<div role="option" id="'+p+'_tplo_'+n+'" class="tplpick-opt tplpick-'+r.cls+'" data-n="'+n+'" data-key="'+dashEsc(r.key)+'" aria-selected="'+(on?'true':'false')+'"'
+      html+='<div role="option" id="'+p+'_tplo_'+n+'" class="tplpick-opt tplpick-'+r.cls+(r.lv?' lv-row-'+r.lv:'')+'" data-n="'+n+'" data-key="'+dashEsc(r.key)+'" aria-selected="'+(on?'true':'false')+'"'
         +(r.disabled?' aria-disabled="true"':'')+' aria-label="'+dashEsc(r.aria||r.text)+'">'+lineHtml(r)+(on?'<span aria-hidden="true"> ✓</span>':'')+'</div>';
       shown.push(r);
     });
@@ -9006,9 +9107,10 @@ function dashTplChooser(g,p,o){
       auto=m||null;
       typed={prime:String(prime==null?'':prime).trim(),order:String(order==null?'':order).trim()};
       if(manual||o.keep){
-        if(mode==='ct'){ build(); if(isOpen){ render(); actFromSel(); } }
+        if(mode==='ct'||mode==='b13'){ build(); relevel(); if(isOpen){ render(); actFromSel(); } }
         paint(); return;
       }
+      wantWas=JSON.stringify(want());
       mode=(auto&&auto.one)?auto.one.kind:'ct';
       build(); selKey=autoKey();
       if(isOpen){ render(); actFromSel(); }
@@ -9026,6 +9128,20 @@ function dashTplFollowNote(v){
   const o=v&&v.order;
   if(!o||!o.follows) return '';
   return o.type+' '+o.number+' follows prime contract '+o.prime+'.';
+}
+/* What the automatic match did about Items 1a and 1b, in a sentence. */
+function dashTplVarSay(m){
+  const v=m&&m.variant; if(!v) return '';
+  if(v.how==='plain') return ' No template for '+ctVarWantText(v.lv,v.sf)+' is saved for it, so its plain template is used.';
+  if(v.how==='unasked') return ' '+v.others+' Item 1a / 1b variant'+(v.others===1?' is':'s are')+' saved for it too: give Items 1a and 1b above to use one.';
+  return '';
+}
+/* A template chosen by hand for a pair other than the one given. */
+function dashTplVarNote(t,a,b){
+  const v=ctVarOf(t), lv=ctLvNorm(a), sf=ctSafeNorm(b);
+  if(!v.lv||!lv) return '';
+  if(v.lv===lv&&(!v.sf||!sf||v.sf===sf)) return '';
+  return ' It is written for '+ctVarText(t)+', not the Items 1a and 1b given above.';
 }
 function dashTplFiledNote(v,prime){
   if(!v||v.kind!=='ct') return '';
@@ -9068,6 +9184,18 @@ function dashPartyPrompt(o){
       +(stage==='sol'?row('np_sol','Block 2c \u2014 solicitation number',o.solicitation,'',locked)
                       +row('np_due','Solicitation due date',o.due,'The unnumbered date beside Block 2c.',locked,'date'):'')
       +(stage!=='orig'&&stage!=='sol'?row('np_sub','Subcontract number (Item 2b) \u2014 optional',o.sub,'',locked):'')
+      /* Items 1a and 1b, optional, asked before the template so the template
+         can be the one written for them (owner, 12 December 2026). */
+      +(stage?'<div class="u-flex u-g8">'
+        +'<label class="u-f1 u-fs115 u-muted u-mb4" style="display:block;">Item 1a — FCL level required (optional)'
+          +'<select id="np_1a" class="u-w100 u-fs125 u-py6 u-px8 u-bd u-r u-mt2" style="display:block;">'
+          +'<option value="">— not yet —</option>'+['C','S','TS'].map(function(k){ return '<option value="'+k+'">'+CT_LV_NAME[k]+'</option>'; }).join('')
+          +'</select></label>'
+        +'<label class="u-f1 u-fs115 u-muted u-mb4" style="display:block;">Item 1b — safeguarding level (optional)'
+          +'<select id="np_1b" class="u-w100 u-fs125 u-py6 u-px8 u-bd u-r u-mt2" style="display:block;" disabled>'
+          +'<option value="">— choose Item 1a first —</option></select></label>'
+        +'</div>'
+        +'<div class="u-fs11 u-muted u-mb8">Give both and the template variant written for them is picked for you. Item 1b can never be above Item 1a.</div>':'')
       /* Only where a DD-254 is being created. The pencil renames one that
          already exists, and a template is not applied by renaming. */
       +(stage?dashTplChooserHtml('np',{noteId:'np_match'}):'')
@@ -9205,9 +9333,10 @@ function dashPartyPrompt(o){
         const v=chooser.value();
         if(v){
           const filed=dashTplFiledNote(v,val('np_prime'));
-          uTone(host,filed?'warn':'ok');
+          const off=dashTplVarNote(v.t,val('np_1a'),val('np_1b'));
+          uTone(host,(filed||off)?'warn':'ok');
           const fol=dashTplFollowNote(v);
-          host.textContent='\u2713 \u201c'+((v.t.label)||'unnamed')+'\u201d will be applied \u2014 chosen here.'+(fol?' '+fol:'')+filed;
+          host.textContent='\u2713 \u201c'+((v.t.label)||'unnamed')+'\u201d'+(ctVarText(v.t)?' ('+ctVarText(v.t)+')':'')+' will be applied \u2014 chosen here.'+(fol?' '+fol:'')+filed+off;
           smFollow(v.t);
         } else {
           uTone(host,'muted');
@@ -9216,17 +9345,22 @@ function dashPartyPrompt(o){
         return;
       }
       if(m.one){
-        uTone(host,'ok');
+        uTone(host,(m.variant&&m.variant.how==='plain')?'warn':'ok');
         /* v2.26.0: a typed order that follows its prime is said as that, with
            the prime's template named - "matches this contract" would not say
            why a contract's template is going onto an order. */
         const fol=chooser?dashTplFollowNote(chooser.value()):'';
         const ver=tplChainVersion(m.one.t).label;
-        host.textContent=fol
-          ?'\u2713 '+fol+' \u201c'+((m.one.t.label)||'unnamed')+'\u201d'+(ver?' ('+ver+')':'')+' will be applied.'
-          :'\u2713 Template \u201c'+((m.one.t.label)||'unnamed')+'\u201d matches this '+(m.level==='order'?'task order':'contract')+' and will be applied.'
-            +(m.chain>1?' It is the latest of '+m.chain+' revisions saved for it ('+ver+').':'');
+        const vt=ctVarText(m.one.t);
+        host.textContent=(fol
+          ?'\u2713 '+fol+' \u201c'+((m.one.t.label)||'unnamed')+'\u201d'+(vt?' ('+vt+')':'')+(ver?' ('+ver+')':'')+' will be applied.'
+          :'\u2713 Template \u201c'+((m.one.t.label)||'unnamed')+'\u201d'+(vt?' ('+vt+')':'')+' matches this '+(m.level==='order'?'task order':'contract')+' and will be applied.'
+            +(m.chain>1?' It is the latest of '+m.chain+' revisions saved for it ('+ver+').':''))
+          +dashTplVarSay(m);
         smFollow(m.one.t);
+      } else if(m.variant&&m.variant.how==='none'){
+        uTone(host,'warn');
+        host.textContent='No template for '+ctVarWantText(m.variant.lv,m.variant.sf)+' is saved for this '+(m.level==='order'?'task order':'contract')+', and it has no plain template. None is applied \u2014 choose one above if another fits.';
       } else if(m.many){
         uTone(host,'warn');
         host.textContent=m.hits.length+' templates match. None is applied \u2014 '+(chooser?'choose the one you want above, or apply it from the form.':'apply the one you want from the form.');
@@ -9237,12 +9371,25 @@ function dashPartyPrompt(o){
     };
     const matchNow=function(){
       const host=g('np_match'); if(!host||typeof dashIntakeMatch!=='function') return;
-      const m=dashIntakeMatch(val('np_prime'),val('np_order'));
+      const m=dashIntakeMatch(val('np_prime'),val('np_order'),val('np_1a'),val('np_1b'));
       matched.hit=m.one||null; matched.m=m;
       if(chooser) chooser.match(m,val('np_prime'),val('np_order'));
       tell();
     };
-    chooser=stage?dashTplChooser(g,'np',{onchange:tell}):null;
+    chooser=stage?dashTplChooser(g,'np',{onchange:tell,want:function(){ return {lv:val('np_1a'),sf:val('np_1b')}; }}):null;
+    /* Item 1b offers nothing above Item 1a, and is cleared when 1a falls below it. */
+    const lv1b=function(){
+      const a=g('np_1a'), b=g('np_1b'); if(!a||!b) return;
+      const was=b.value, lv=ctLvNorm(a.value);
+      b.innerHTML=lv
+        ?'<option value="">— not yet —</option><option value="NONE">None (access elsewhere only)</option><option value="NA">N/A</option>'
+          +['C','S','TS'].filter(function(k){ return CT_LV_RANK[k]<=CT_LV_RANK[lv]; }).map(function(k){ return '<option value="'+k+'">'+CT_LV_NAME[k]+'</option>'; }).join('')
+        :'<option value="">— choose Item 1a first —</option>';
+      b.disabled=!lv;
+      b.value=was; if(b.value!==was) b.value='';
+    };
+    if(g('np_1a')) g('np_1a').onchange=function(){ lv1b(); matchNow(); };
+    if(g('np_1b')) g('np_1b').onchange=function(){ matchNow(); };
     /* REQ-13 at intake: the architecture's hybrid. Asked here so a DD-254 is
        born consistent, and still adjustable afterwards in the banner. Absent
        when the engine is off, which is the default. */
@@ -9358,6 +9505,8 @@ function dashPartyPrompt(o){
               program:((typeof smPrograms==='function'&&smPrograms(sm).length===1)?smPrograms(sm)[0]:''),
               sourceTemplateId:sm.ioId||sm.label||''}:null,
             engine:engine,
+            fcl1a:ctLvNorm(val('np_1a')),
+            sfg1b:(ctLvNorm(val('np_1a'))&&val('np_1b'))?String(val('np_1b')).toUpperCase():'',
             template:chooser?chooser.value():(matched.hit||null)});
     };
     g('np_ok').onclick=submit;
@@ -9537,6 +9686,17 @@ function ctApplyDataToWorkspace(d,ws,template){
      DD-254. A template that records no choice no longer makes one. */
   [['t10k','i10k'],['t11m','i11m'],['i12','i12'],['i12specify','i12specify'],['i14text','i14text'],['i15text','i15text']].forEach(function(p){if(has(p[0])) put(p[1],d[p[0]]);});
   if(has('cls')) ws.selects.clsSel=d.cls||'';
+  /* An Item 1a / 1b variant fills Items 1a and 1b only where the form has
+     none (owner, 12 December 2026): what the preparer entered stands, as the
+     contract number does. A 1b is never written above the form's 1a. */
+  (function(){
+    if(typeof ctVarOf!=='function') return;
+    const vt=ctVarOf(template||{data:d}); if(!vt.lv) return;
+    const cur=function(id){ return String(ws.selects[id]!=null?ws.selects[id]:(live?ctGv(id):'')).trim(); };
+    if(!cur('fcl1a')) ws.selects.fcl1a=vt.lv;
+    const lv=ctLvNorm(cur('fcl1a'));
+    if(vt.sf&&!cur('sfg1b')&&lv&&CT_LV_RANK[vt.sf]<=CT_LV_RANK[lv]) ws.selects.sfg1b=vt.sf;
+  })();
   ['i12route','i14','i15'].forEach(function(k){if(has(k)) ws.radios[k]=d[k]||'';});
   const b13=[];
   if(String(d.i13||'').trim()) b13.push(String(d.i13).trim());
@@ -9653,13 +9813,14 @@ async function dashApplyB13(id,idx,opts){
   if(!opts.confirmed && String(cur).trim() && !(await uiConfirm('This DD-254 already has Block 13 text.\n\nApply Contract Type "'+(t.label||'unnamed')+'" over it?'))) return;
   if(DASH.current===id){
     window.DD254_CT_APPLIED=t.label||'';
+    window.DD254_CT_APPLIED_VAR=ctVarKey(t);
     ctApplyWsToForm(ctApplyDataToWorkspace(d,null,t));
     if(typeof run==='function') run();
     await dashSaveNow();
-    const r2=await draftGet(id); if(r2){ r2.ctType=t.label||''; await draftPut(r2); }
+    const r2=await draftGet(id); if(r2){ r2.ctType=t.label||''; r2.ctTypeVar=ctVarKey(t); await draftPut(r2); }
   } else {
     rec.workspace=ctApplyDataToWorkspace(d,rec.workspace,t);
-    rec.ctType=t.label||'';
+    rec.ctType=t.label||''; rec.ctTypeVar=ctVarKey(t);
     rec.updatedAt=new Date().toISOString();
     await draftPut(rec);
   }
@@ -11346,7 +11507,12 @@ function dashCopyPrompt(src){
         const fol=chooser?dashTplFollowNote(chooser.value()):'';
         host.textContent=(fol?'\u2713 '+fol+' Blocks 10 to 16 will be rebuilt from \u201c'+((m.one.t.label)||'unnamed')+'\u201d, the prime contract\u2019s template.'
             :'\u2713 Blocks 10 to 16 will be rebuilt from \u201c'+((m.one.t.label)||'unnamed')+'\u201d, the template saved for this '+(m.level==='order'?'task order':'contract')+'.')
-          +(m.chain>1?' It is the latest of '+m.chain+' revisions ('+tplChainVersion(m.one.t).label+').':'');
+          +(m.chain>1?' It is the latest of '+m.chain+' revisions ('+tplChainVersion(m.one.t).label+').':'')
+          +(ctVarText(m.one.t)?' It is the '+ctVarText(m.one.t)+' template.':'')+dashTplVarSay(m);
+        if(m.variant&&m.variant.how==='plain') uTone(host,'warn');
+      } else if(m.variant&&m.variant.how==='none'){
+        uTone(host,'warn');
+        host.textContent='No template for '+ctVarWantText(m.variant.lv,m.variant.sf)+' (the Items 1a and 1b being copied) is saved for this contract, and it has no plain template. Blocks 10 to 16 start blank \u2014 or choose one above.';
       } else if(m.many){
         uTone(host,'warn');
         host.textContent=m.hits.length+' templates are saved for this contract. Blocks 10 to 16 start blank \u2014 choose the one you want above, or apply it from the form.';
@@ -11355,12 +11521,16 @@ function dashCopyPrompt(src){
         host.textContent='No template is saved for this contract. Blocks 10 to 16 start blank \u2014 or choose one above to build from it anyway.';
       }
     };
+    /* A copy carries the original's Items 1a and 1b, so a template rebuilt for
+       it is the variant written for them (owner, 12 December 2026). */
+    const srcSel=((src&&src.workspace)||{}).selects||{};
+    const cpWant={lv:ctLvNorm(srcSel.fcl1a),sf:ctSafeNorm(srcSel.sfg1b)};
     const matchNow=function(){
-      matched.m=(typeof dashIntakeMatch==='function')?dashIntakeMatch(val('cp_prime'),val('cp_order')):{};
+      matched.m=(typeof dashIntakeMatch==='function')?dashIntakeMatch(val('cp_prime'),val('cp_order'),cpWant.lv,cpWant.sf):{};
       if(chooser) chooser.match(matched.m,val('cp_prime'),val('cp_order'));
       tell();
     };
-    chooser=dashTplChooser(g,'cp',{keep:!reset,onchange:tell});
+    chooser=dashTplChooser(g,'cp',{keep:!reset,onchange:tell,want:function(){ return cpWant; }});
     ['cp_first','cp_last','cp_prime','cp_order','cp_sub','cp_sol'].forEach(function(id){
       const e=g(id); if(!e) return;
       e.oninput=function(){
@@ -11485,14 +11655,14 @@ async function dashDuplicate(id){
   let rebuilt='';
   if(ans.resetBlocks){
     rec.workspace=dashCopyResetBlocks(rec.workspace||{texts:{},checks:{},radios:{},selects:{},perf:[]});
-    rec.ctType='';
+    rec.ctType=''; rec.ctTypeVar='';
     rec.workspace.texts.i2a=String((ans.party||{}).prime||'');
     rec.workspace.texts.iEffort=String((ans.party||{}).order||'');
     const hit=ans.template, mt=hit&&hit.t;
     if(mt&&mt.data&&typeof ctApplyDataToWorkspace==='function'){
       rec.workspace=ctApplyDataToWorkspace(mt.data,rec.workspace,mt);
       rec.workspace.selects=rec.workspace.selects||{};
-      if(hit.kind==='b13') rec.ctType=mt.label||'';
+      if(hit.kind==='b13'){ rec.ctType=mt.label||''; rec.ctTypeVar=ctVarKey(mt); }
       else rec.workspace.selects.ctTplSel=String(mt.ioId||mt.label||'');
       rebuilt='; Blocks 10\u201316 rebuilt from \u201c'+(mt.label||'unnamed')+'\u201d'+(hit.chosen?' (chosen in the copy dialog)':'');
     } else {
@@ -11771,7 +11941,7 @@ async function dashSpawn(id,kind){
     rec.workspace=ctApplyDataToWorkspace(tch.t.data,rec.workspace,tch.t);
     rec.workspace.selects=rec.workspace.selects||{};
     if(tch.kind==='ct'){ rec.workspace.selects.ctTplSel=String(tch.t.ioId||''); }
-    else { rec.ctType=tch.t.label||''; }
+    else { rec.ctType=tch.t.label||''; rec.ctTypeVar=ctVarKey(tch.t); }
     tplNote='; built from the current template “'+tch.label+'”';
   } else if(tch&&!tch.missing&&tplUse==='carry'){
     tplNote='; kept the earlier wording of “'+tch.label+'”';
@@ -13412,7 +13582,8 @@ function ctDuplicatePairs(arr){
   const pairs=[],identities=new Map(),signatures=[];
   (arr||[]).forEach(function(t,i){
     const d=t.data||{},prime=ctContractKey(d.primeContract);if(!prime)return;
-    const key=ctOrderKey(prime,d.taskOrder),sig=ctDupContent(t),j=identities.get(key);
+    /* Variants of one contract for different Item 1a / 1b pairs are not duplicates. */
+    const key=ctOrderKey(prime,d.taskOrder)+'|'+ctVarKey(t),sig=ctDupContent(t),j=identities.get(key);
     if(j!=null){const a=arr[j],ar=(a.dupReviewedAgainst||{})[t.ioId],tr=(t.dupReviewedAgainst||{})[a.ioId];
       const reviewed=!!(a.ioId&&t.ioId&&((ar&&ar===JSON.stringify([a.ioId,t.ioId,signatures[j],sig]))||(tr&&tr===JSON.stringify([t.ioId,a.ioId,sig,signatures[j]]))));
       pairs.push({a:j,b:i,kind:'duplicate',reviewed:reviewed});
@@ -14693,7 +14864,12 @@ function tplFingerprint(t){
    was never recorded sorts below an Original, so it never supersedes one. */
 function tplChainKey(t){
   const d=(t&&t.data)||{}, p=ctContractKey(d.primeContract);
-  return p?(p+'|'+ctContractKey(d.taskOrder)):'';
+  if(!p) return '';
+  /* Each Item 1a / 1b variant is revised on its own: the Secret template of a
+     contract is not a later revision of its Confidential one. The plain
+     template keeps the key it always had. */
+  const v=(typeof ctVarKey==='function')?ctVarKey(t):'';
+  return p+'|'+ctContractKey(d.taskOrder)+(v?'|'+v:'');
 }
 function tplChainRank(t){
   if(!t) return -2;
@@ -14753,7 +14929,7 @@ function tplChangeLegacy(s){
   const sel=String((document.getElementById('ctTplSel')||{}).value||'').trim();
   if(sel){ const f=tplChangeFind('ct',sel); if(f) return {kind:'ct',id:f.t.ioId,t:f.t}; }
   const ty=String(window.DD254_CT_APPLIED||'').trim();
-  if(ty){ const f=tplChangeFind('b13',ty); if(f) return {kind:'b13',id:f.t.ioId||f.t.label,t:f.t}; }
+  if(ty){ const vt=ctTypeByLabel(ty); const f=vt?{t:vt}:tplChangeFind('b13',ty); if(f) return {kind:'b13',id:f.t.ioId||f.t.label,t:f.t}; }
   const name=String((s&&s.srcLabel)||'').trim(); if(!name) return null;
   const ct=(tplLoad(TPL_CT)||[]).filter(function(x){ return String(x.label||'')===name; });
   if(ct.length===1&&ct[0].ioId) return {kind:'ct',id:ct[0].ioId,t:ct[0]};
@@ -15304,13 +15480,188 @@ function ctLevelOf(t){
   if(own) return own;
   return String((t&&t.data&&t.data.level)||'').trim();
 }
+/* ── ITEM 1a / 1b VARIANTS ────────────────────────────────────────────────
+   The owner, 12 December 2026: "multiple iterations of the various templates
+   predicated on safeguarding and predicated on the classification", one per
+   Item 1a / Item 1b pair, colour-coded, and picked for a new DD-254 from the
+   1a and 1b given when it is created. Settled with the owner:
+     - every valid pair: Item 1b is never above Item 1a (nine in all);
+     - None and N/A in Item 1b are one "no safeguarding" variant;
+     - the colour follows Item 1a, in the cover-sheet colours;
+     - a template with no level is the plain one, uncoloured, and is what a
+       DD-254 falls back to - saying so - when no variant fits;
+     - a variant fills the form's 1a and 1b only where they are empty.
+   A variant is the same contract (or the same Contract Type name) written for
+   another pair, so each pair keeps its own revision chain (tplChainKey). */
+const CT_LV_RANK={'':0,NONE:0,C:1,S:2,TS:3};
+const CT_LV_NAME={C:'Confidential',S:'Secret',TS:'Top Secret'};
+function ctLvNorm(v){ v=String(v==null?'':v).trim().toUpperCase(); return (v==='C'||v==='S'||v==='TS')?v:''; }
+function ctSafeNorm(v){
+  v=String(v==null?'':v).trim().toUpperCase().replace(/[^A-Z]/g,'');
+  if(v==='NONE'||v==='NA') return 'NONE';
+  return (v==='C'||v==='S'||v==='TS')?v:'';
+}
+function ctSafeOf(t){
+  const own=ctSafeNorm(t&&t.safe); if(own) return own;
+  return ctSafeNorm(t&&t.data&&t.data.safe);
+}
+/* The pair a template is written for. A 1b above its 1a is not a pair the form
+   can carry, so it reads as "any 1b" rather than as something to match. */
+function ctVarOf(t){
+  const lv=ctLvNorm(ctLevelOf(t));
+  let sf=lv?ctSafeOf(t):'';
+  if(sf&&CT_LV_RANK[sf]>CT_LV_RANK[lv]) sf='';
+  return {lv:lv,sf:sf};
+}
+function ctVarKey(t){ const v=ctVarOf(t); return v.lv?(v.lv+'/'+(v.sf||'*')):''; }
+function ctSafeLabel(sf){ return sf==='NONE'?'None':(CT_LV_NAME[sf]||'any'); }
+function ctVarText(t){
+  const v=ctVarOf(t); if(!v.lv) return '';
+  return '1a '+CT_LV_NAME[v.lv]+' · 1b '+ctSafeLabel(v.sf);
+}
+function ctVarWantText(a,b){
+  a=ctLvNorm(a); b=ctSafeNorm(b); if(!a) return '';
+  return '1a '+CT_LV_NAME[a]+(b?' · 1b '+ctSafeLabel(b):'');
+}
+function ctVarTag(t){
+  const v=ctVarOf(t); if(!v.lv) return '';
+  return '<span class="lv-tag lv-tag-'+v.lv+'">'+tplEsc(ctVarText(t))+'</span>';
+}
+/* The templates that are variants of one another: the same contract and order
+   for a DD-254 template, the same name for a Contract Type. */
+function ctFamKey(t,kind){
+  const d=(t&&t.data)||{}, p=ctContractKey(d.primeContract);
+  if(kind!=='b13'&&p) return 'C:'+p+'|'+ctContractKey(d.taskOrder);
+  return 'L:'+String((t&&t.label)||'').trim().toLowerCase();
+}
+/* Which of one family's templates a DD-254 with Items 1a = a and 1b = b is
+   built from. how: 'exact' (written for this pair, or for this 1a and any 1b),
+   'plain' (no variant fits, so the uncoloured template), 'none' (nothing fits),
+   'many' (two fit equally and the tool does not choose). null when no 1a is
+   given: there is nothing to choose on. */
+function ctVarPick(list,a,b){
+  a=ctLvNorm(a); b=ctSafeNorm(b);
+  if(!a) return null;
+  const L=(list||[]).filter(Boolean);
+  const same=L.filter(function(t){ return ctVarOf(t).lv===a; });
+  const hit=b?same.filter(function(t){ return ctVarOf(t).sf===b; }):[];
+  if(hit.length===1) return {t:hit[0],how:'exact'};
+  if(hit.length>1) return {t:null,how:'many',hits:hit};
+  const any=same.filter(function(t){ return !ctVarOf(t).sf; });
+  if(any.length===1) return {t:any[0],how:'exact'};
+  if(!b&&same.length===1) return {t:same[0],how:'exact'};
+  const plain=L.filter(function(t){ return !ctVarOf(t).lv; });
+  if(plain.length===1) return {t:plain[0],how:'plain'};
+  return {t:null,how:plain.length>1?'many':'none',hits:plain};
+}
+/* Item 1b choices for a given Item 1a: nothing above it. */
+function ctSafeChoices(lv){
+  lv=ctLvNorm(lv);
+  return [['NONE','None / N/A']].concat(['C','S','TS'].filter(function(k){ return lv&&CT_LV_RANK[k]<=CT_LV_RANK[lv]; })
+    .map(function(k){ return [k,CT_LV_NAME[k]]; }));
+}
+function ctSafeOpts(lv,cur){
+  lv=ctLvNorm(lv); cur=ctSafeNorm(cur);
+  return '<option value="">'+(lv?'Any Item 1b level':'Item 1b — choose Item 1a first')+'</option>'
+    +(lv?ctSafeChoices(lv).map(function(o){ return '<option value="'+o[0]+'"'+(cur===o[0]?' selected':'')+'>'+o[1]+'</option>'; }).join(''):'');
+}
+/* The row's colour, its 1b list and its tag follow the pair without redrawing
+   the editor, which would take the caret out of whatever is being typed. */
+function ctVarPaint(i){
+  const t=window.TPL_EDIT&&window.TPL_EDIT[i]; if(!t) return;
+  const row=document.getElementById('ctRow_'+i);
+  const v=ctVarOf(t);
+  if(row){
+    row.classList.remove('lv-row-C','lv-row-S','lv-row-TS','u-bg-card');
+    row.classList.add(v.lv?'lv-row-'+v.lv:'u-bg-card');
+    const sel=row.querySelector('select.ct-safe');
+    if(sel){ sel.innerHTML=ctSafeOpts(v.lv,v.sf); sel.disabled=!v.lv; }
+    const tag=row.querySelector('.ct-var-tag');
+    if(tag) tag.innerHTML=ctVarTag(t);
+  }
+}
 /* One writer each, so the editor and a captured template cannot disagree. */
 function ctLevelSet(i,v){
   const t=window.TPL_EDIT&&window.TPL_EDIT[i]; if(!t) return;
   t.level=String(v||'');
   if(t.data) t.data.level=t.level;
+  /* A 1b the new 1a cannot carry is dropped, not kept out of sight. */
+  const sf=ctSafeOf(t), lv=ctLvNorm(t.level);
+  if(sf&&(!lv||CT_LV_RANK[sf]>CT_LV_RANK[lv])){ t.safe=''; if(t.data) t.data.safe=''; }
+  ctVarPaint(i);
   if(typeof ctMgrSum==='function') ctMgrSum(i);
   if(typeof lbRender==='function') lbRender();
+  if(typeof dashTplTouch==='function') dashTplTouch();
+}
+function ctSafeSet(i,v){
+  const t=window.TPL_EDIT&&window.TPL_EDIT[i]; if(!t) return;
+  const lv=ctLvNorm(ctLevelOf(t));
+  let sf=lv?ctSafeNorm(v):'';
+  if(sf&&CT_LV_RANK[sf]>CT_LV_RANK[lv]) sf='';
+  t.safe=sf; if(t.data) t.data.safe=sf;
+  ctVarPaint(i);
+  if(typeof ctMgrSum==='function') ctMgrSum(i);
+  if(typeof lbRender==='function') lbRender();
+  if(typeof dashTplTouch==='function') dashTplTouch();
+}
+/* Make a variant: a copy of this template written for another pair. Refused
+   when the family already has that pair - there would be two answers to the
+   one question the picker asks. */
+function ctVarDialog(t){
+  return new Promise(function(resolve){
+    const ov=document.createElement('div'); ov.id='ctVarDlg'; ov.classList.add('dlg-ov');
+    const lvOpts='<option value="">— Item 1a —</option>'+['C','S','TS'].map(function(k){ return '<option value="'+k+'">'+CT_LV_NAME[k]+'</option>'; }).join('');
+    ov.innerHTML='<div class="dlg-box u-w100" role="dialog" aria-modal="true" aria-labelledby="ctVarHd" style="max-width:460px;">'
+      +'<div id="ctVarHd" class="u-fs13 u-b u-ink u-mb4">Make a variant of “'+tplEsc(t.label||'unnamed')+'”</div>'
+      +'<div class="u-fs12 u-muted u-mb10 u-lh">A copy of this template, written for another Item 1a / 1b pair. Change only what differs; the original is left as it is.</div>'
+      +'<div class="u-flex u-g8 u-mb6">'
+      +'<label class="u-f1 u-fs115 u-muted">Item 1a — FCL level required<select id="ctVar1a" class="u-w100 u-fs125 u-py6 u-px8 u-bd u-r u-mt2" style="display:block;">'+lvOpts+'</select></label>'
+      +'<label class="u-f1 u-fs115 u-muted">Item 1b — safeguarding level<select id="ctVar1b" class="u-w100 u-fs125 u-py6 u-px8 u-bd u-r u-mt2" style="display:block;" disabled>'+ctSafeOpts('','')+'</select></label>'
+      +'</div>'
+      +'<div id="ctVarErr" role="alert" class="u-fs115 u-err u-mb6" style="min-height:14px;"></div>'
+      +'<div class="u-flex u-g8 u-je"><button id="ctVarCancel" class="btn">Cancel</button><button id="ctVarOk" class="btn primary">Make variant</button></div></div>';
+    document.body.appendChild(ov);
+    const a=ov.querySelector('#ctVar1a'), b=ov.querySelector('#ctVar1b'), err=ov.querySelector('#ctVarErr');
+    const done=function(v){ try{ ov.remove(); }catch(e){} resolve(v); };
+    a.onchange=function(){ const keep=b.value; b.innerHTML=ctSafeOpts(a.value,keep); b.disabled=!a.value; };
+    ov.querySelector('#ctVarCancel').onclick=function(){ done(null); };
+    ov.querySelector('#ctVarOk').onclick=function(){
+      if(!a.value){ err.textContent='Choose the Item 1a level this variant is for.'; a.focus(); return; }
+      if(!b.value){ err.textContent='Choose the Item 1b safeguarding level, or None.'; b.focus(); return; }
+      done({lv:a.value,sf:b.value});
+    };
+    ov.addEventListener('keydown',function(e){ if(e.key==='Escape') done(null); });
+    try{ a.focus(); }catch(e){}
+  });
+}
+async function ctVarMake(i,pair){
+  if(window.DD254_READONLY) return null;
+  const kind=window.TPL_EDIT_KIND, arr=window.TPL_EDIT;
+  if((kind!=='ct'&&kind!=='b13')||!arr||!arr[i]) return null;
+  const src=arr[i];
+  const want=pair||(await ctVarDialog(src));
+  if(!want) return null;
+  const lv=ctLvNorm(want.lv), sf=ctSafeNorm(want.sf);
+  if(!lv||!sf||CT_LV_RANK[sf]>CT_LV_RANK[lv]){ await uiAlert('Item 1b cannot be above Item 1a.'); return null; }
+  const fam=ctFamKey(src,kind);
+  const clash=arr.filter(function(x){ return x!==src&&ctFamKey(x,kind)===fam&&ctVarKey(x)===lv+'/'+sf; })[0]
+    ||(ctVarKey(src)===lv+'/'+sf?src:null);
+  if(clash){
+    await uiAlert('“'+(clash.label||'unnamed')+'” is already the '+ctVarWantText(lv,sf)+' template here. Edit that one instead.');
+    return null;
+  }
+  try{ if(typeof ioSetUndo==='function') ioSetUndo(kind,{ts:new Date().toISOString(),data:JSON.parse(JSON.stringify(arr))}); }catch(e){}
+  const copy=JSON.parse(JSON.stringify(src)), now=new Date().toISOString();
+  if(kind==='ct'||copy.ioId) copy.ioId=ioNewId();
+  copy.level=lv; copy.safe=sf; copy.data=copy.data||ctBlankData(); copy.data.level=lv; copy.data.safe=sf;
+  copy.createdAt=now; copy.updatedAt=now;
+  delete copy.dupReviewedAgainst;
+  arr.splice(i+1,0,copy);
+  await tplSave(tplKeyOf(kind),arr);
+  try{ audLog(DASH.current||'','','template-variant-made',(src.label||'unnamed')+' — '+ctVarText(copy)); }catch(e){}
+  await dashTplEdit(kind);
+  if(kind==='ct'&&typeof ctRepoGo==='function') ctRepoGo(i+1);
+  return copy;
 }
 function ctScenarioSet(i,v){
   const t=window.TPL_EDIT&&window.TPL_EDIT[i]; if(!t) return;
@@ -15321,19 +15672,26 @@ function ctScenarioSet(i,v){
 /* Same three keys as slMatches, in the same order, so the two libraries answer
    "does this fit?" the same way. Blank on the template means any; blank on the
    form means we do not know yet, so everything stays eligible. */
-function ctMatchesForm(t,program,level,scenario){
+function ctMatchesForm(t,program,level,scenario,safe){
   if(!dd254ScenarioFits(ctScenarioOf(t),scenario)) return false;
   const tp=(typeof ctProgram==='function')?ctProgram(t):'', tl=ctLevelOf(t);
   if(tp&&program&&tp!==program) return false;
   if(tl&&level&&tl!==level) return false;
+  /* Item 1b on the same terms: blank on either side means any. */
+  const ts=ctVarOf(t).sf, fs=ctSafeNorm(safe);
+  if(ts&&fs&&ts!==fs) return false;
   return true;
 }
-function ctCandidates(program,level,arr,scenario){
+function ctSafeForForm(){
+  const el=document.getElementById('sfg1b');
+  return el?ctSafeNorm(el.value):'';
+}
+function ctCandidates(program,level,arr,scenario,safe){
   const all=arr||((typeof tplLoad==='function')?(tplLoad(TPL_CT)||[]):[]);
   return all.filter(function(t){
     /* A template with no label is not something anybody can choose from a
        list, and order rows live in their own store. */
-    return t && t.label && ctMatchesForm(t,program,level,scenario);
+    return t && t.label && ctMatchesForm(t,program,level,scenario,safe);
   });
 }
 /* Mirrors slPanelState, including its honesty about narrowing: with no
@@ -15344,7 +15702,7 @@ function ctPanelState(){
   const level=(typeof slLevelForForm==='function')?slLevelForForm():'';
   const scenario=(typeof slScenarioForForm==='function')?slScenarioForForm():'purchase';
   const can=!!(program||level);
-  const match=ctCandidates(program,level,all,scenario);
+  const match=ctCandidates(program,level,all,scenario,ctSafeForForm());
   return {all:all,program:program,level:level,scenario:scenario,narrowed:can,
           match:match,others:all.filter(function(t){ return match.indexOf(t)<0; })};
 }
@@ -16069,10 +16427,11 @@ function lbContractBody(){
   const row=function(t){
     const id=String(t.ioId||t.label||'');
     const bits=[(typeof ctProgram==='function'&&ctProgram(t))||'any programme',
-                ctLevelOf(t)?('Item 1a '+ctLevelOf(t)):'any level',
+                ctVarText(t)||'any level',
                 dd254ScenarioLabel(ctScenarioOf(t))];
     const prev=String((t.data&&t.data.i13)||'').replace(/\s+/g,' ').slice(0,90);
-    return '<div class="u-bd u-r u-py6 u-px8 u-mb4 u-bg-card">'
+    const lvv=ctVarOf(t).lv;
+    return '<div class="u-bd u-r u-py6 u-px8 u-mb4 '+(lvv?'lv-row-'+lvv:'u-bg-card')+'">'
       +'<div class="u-flex u-g6 u-ac">'
       +'<b class="ct-name u-f1 u-fs115 u-ink">'+lbEsc(t.label)+'</b>'
       +'<button class="dash-btn" onclick="ctInsertAll('+JSON.stringify(id).split('"').join("'")+')">\u2b07 Apply</button>'
@@ -16975,7 +17334,8 @@ const TPL_IO=(function(){
         });
         t.programs=out; t.program=out[0]||'';
       })]};
-  const b13={key:function(t){var l=ioS(t.label); return l?('L:'+l.toLowerCase()):'';},
+  /* Variants share a name; the pair keeps them apart. A plain template's key is unchanged. */
+  const b13={key:function(t){var l=ioS(t.label), v=ctVarKey(t); return l?('L:'+l.toLowerCase()+(v?'|'+v:'')):'';},
     blank:function(){return {label:'',data:ctBlankData()};},
     lbl:function(t){return t.label||'(unnamed)';},
     /* Contract Type now carries the same structure as DD-254 Template Language,
@@ -16984,6 +17344,10 @@ const TPL_IO=(function(){
     cols:null};
   const ctC=[col('Template Name',function(t){return t.label||'';},function(t,v){t.label=ioS(v);}),
     col('Program',function(t){return ctProgram(t);},function(t,v){t.program=ioS(v);}),
+    /* The Item 1a / 1b pair a variant is written for (owner, 12 December 2026).
+       Blank Item 1a is the plain template. */
+    col('Item 1a Level',function(t){return ctVarOf(t).lv;},function(t,v){var x=ctLvNorm(ioS(v)); t.level=x; ioDD(t).level=x;}),
+    col('Item 1b Level',function(t){return ctVarOf(t).sf;},function(t,v){var x=ctSafeNorm(ioS(v)); t.safe=x; ioDD(t).safe=x;}),
     col('Form Classification',function(t){return ioDD(t).cls||'';},function(t,v){ var x=ioS(v).toUpperCase(); ioDD(t).cls=(x==='CUI')?'CUI':''; }),
     col('Prime Contract',function(t){return ioDD(t).primeContract||'';},function(t,v){ioDD(t).primeContract=ioS(v);}),
     col('Task Order',function(t){return ioDD(t).taskOrder||'';},function(t,v){ioDD(t).taskOrder=ioS(v);}),
@@ -17055,7 +17419,7 @@ const TPL_IO=(function(){
       col('17e CAGE',function(t){return t.cage||'';},function(t,v){t.cage=ioS(v).toUpperCase();}),
       col('17f Phone',function(t){return t.phone||'';},function(t,v){t.phone=ioS(v);}),
       col('17g E-mail',function(t){return t.email||'';},function(t,v){t.email=ioS(v);})]};
-  const ct={key:function(t){var l=ioS(t.label); return l?('L:'+l.toLowerCase()):'';},
+  const ct={key:function(t){var l=ioS(t.label), v=ctVarKey(t); return l?('L:'+l.toLowerCase()+(v?'|'+v:'')):'';},
     blank:function(){return {label:'',data:ctBlankData()};},
     lbl:function(t){return t.label||'(unnamed)';},
     stamp:true, cols:ctC};
@@ -17310,6 +17674,7 @@ function tplBookCtEntry(t){
   if(tplBookText(d.taskOrder)) kv(ctOrderType(d.orderType),d.taskOrder);
   kv('Written for',dd254ScenarioLabel(ctScenarioOf(t)));
   kv('Item 1a level',slLevelName(ctLevelOf(t))||'Any');
+  if(ctVarOf(t).lv) kv('Item 1b level',ctSafeLabel(ctVarOf(t).sf));
   kv('Form marking',d.cls==='CUI'?'CUI':'Unclassified');
   kv('Source',[ctSrcLabel(t),t&&t.srcDate].map(tplBookText).filter(Boolean).join(' · '));
   kv('Security manager',[t&&t.smName,t&&t.smEmail,t&&t.smProgram].map(tplBookText).filter(Boolean).join(' · '));
@@ -17958,7 +18323,8 @@ async function dashTplEdit(kind){
       +'<button class="dash-btn dash-btn-danger" onclick="dashTplDel('+i+')">✕</button></div>';
     }
     if(kind==='ct'||kind==='b13'){
-      return '<div class="u-bg-card u-bd u-r u-p8 u-mb6">'
+      const vv=ctVarOf(t);
+      return '<div id="ctRow_'+i+'" class="'+(vv.lv?'lv-row-'+vv.lv:'u-bg-card')+' u-bd u-r u-p8 u-mb6">'
       +'<div class="u-flex u-g8 u-as u-wrap">'
       +mv(i)
       /* The same four controls, in the same order, as a standard-language row:
@@ -17979,7 +18345,11 @@ async function dashTplEdit(kind){
       +'<select class="ct-level u-fs12" title="Item 1a level this template is written for. Any means it fits every level. This is not the form\u2019s own UNCLASSIFIED/CUI marking, which is set inside Edit blocks." style="width:210px;" onchange="ctLevelSet('+i+',this.value)">'
       +[['','Any Item 1a level'],['C','Confidential'],['S','Secret'],['TS','Top Secret']].map(function(o){ return '<option value="'+o[0]+'"'+((ctLevelOf(t)===o[0])?' selected':'')+'>'+o[1]+'</option>'; }).join('')
       +'</select>'
-      +'<div class="u-fs11 u-muted u-lh" style="width:210px;">Any and Either decide which DD-254s this template is offered for. They never change what it writes.</div>'
+      +'<select class="ct-safe u-fs12" data-row="'+i+'" title="Item 1b safeguarding level this template is written for. It can never be above Item 1a. Any means it fits every Item 1b at this Item 1a level." style="width:210px;"'+(vv.lv?'':' disabled')+' onchange="ctSafeSet('+i+',this.value)">'
+      +ctSafeOpts(vv.lv,vv.sf)
+      +'</select>'
+      +'<span class="ct-var-tag">'+ctVarTag(t)+'</span>'
+      +'<div class="u-fs11 u-muted u-lh" style="width:210px;">Any and Either decide which DD-254s this template is offered for. They never change what it writes. A template with no Item 1a level is the plain one, used when no variant fits.</div>'
       +'</div>'
       +'<div class="u-flex u-col u-g4 u-as">'
       +'<span id="ctSrc_'+i+'">'+ctSrcBadge(t)+(kind==='ct'?ctSrcFacts(t):'')+'</span>'
@@ -18005,6 +18375,7 @@ async function dashTplEdit(kind){
       +'</div>'
       +'<div class="u-f1" style="min-width:170px;"><div id="ctSum_'+i+'" class="u-fs115 u-muted u-lh">'+ctSummary(t)+'</div><div id="ctUpd_'+i+'" class="u-fs11 u-muted u-mt2 u-i">'+ctUpdText(t)+'</div></div>'
       +'<button class="dash-btn" title="Write or edit this template&#39;s block content by hand" onclick="ctMgrToggle('+i+')">✎ Edit blocks</button>'
+      +'<button class="dash-btn ct-var-make" title="Copy this template as a variant for another Item 1a / Item 1b pair" onclick="ctVarMake('+i+')">⧉ Make variant</button>'
       +'<button class="dash-btn" title="Snapshot Blocks 2a, 10, 11, 12, 13, 14, 15, 16 and 18 from the form as it is right now (required attachments are kept, not overwritten)" onclick="dashCtCapture('+i+')">⇪ Capture from form</button>'
       +'<button class="dash-btn dash-btn-danger" onclick="dashTplDel('+i+')">\u2715</button></div>'
       +(kind==='ct'?ctEditorShell(i):ctEditorHtml(t,i))+'</div>';
@@ -20508,11 +20879,13 @@ document.addEventListener('DOMContentLoaded',()=>{
       {label:'Visit authorisation', text:'Reference 11a:\n\nThe host will verify each visitor\'s personnel clearance through a CSA-designated database or a visit authorization letter (32 CFR 117.16(a)(4)). Visit requests shall cite this contract number.'},
       {label:'Return or destruction', text:'Reference 13:\n\nUpon completion of the contract, the contractor must return all USG-provided or deliverable information to USG custody; unless the GCA advises otherwise, copies may be retained for two years (32 CFR 117.13(d)(5)). Destruction records are required for TOP SECRET material (32 CFR 117.15(e)(2)(vii)).'}
     ]);
+    /* v3.3.0: each carries the Item 1a / 1b pair its name states, so the
+       library shows the cover-sheet colours. */
     seed(TPL_B13, [
-      {label:'CPFF Research — SECRET (demo)', data:ctData({cls:'',c10:{'10a':true,'10b':true},c11:{'11a':true,'11c':true},i14:'no',i15:'yes',i15text:'Inspections by the cognizant security office.'})},
-      {label:'FFP Services — CONFIDENTIAL (demo)', data:ctData({c11:{'11e':true},i14:'no',i15:'no'})},
-      {label:'IDIQ Task Order — SECRET/CUI (demo)', data:ctData({cls:'CUI',c10:{'10b':true},c11:{'11c':true,'11l':true},i14:'yes',i14text:'CUI handling per 32 CFR Part 2002 and the CUI designation block in Item 13.'})},
-      {label:'Subcontract flow-down — SECRET (demo)', data:ctData({c10:{'10a':true},c11:{'11b':true,'11c':true},i14:'no',i15:'yes',i15text:'Prime retains inspection responsibility.'})}
+      {label:'CPFF Research — SECRET (demo)', level:'S', safe:'S', data:ctData({cls:'',level:'S',safe:'S',c10:{'10a':true,'10b':true},c11:{'11a':true,'11c':true},i14:'no',i15:'yes',i15text:'Inspections by the cognizant security office.'})},
+      {label:'FFP Services — CONFIDENTIAL (demo)', level:'C', safe:'NONE', data:ctData({level:'C',safe:'NONE',c11:{'11e':true},i14:'no',i15:'no'})},
+      {label:'IDIQ Task Order — SECRET/CUI (demo)', level:'S', safe:'S', data:ctData({cls:'CUI',level:'S',safe:'S',c10:{'10b':true},c11:{'11c':true,'11l':true},i14:'yes',i14text:'CUI handling per 32 CFR Part 2002 and the CUI designation block in Item 13.'})},
+      {label:'Subcontract flow-down — SECRET (demo)', level:'S', safe:'S', data:ctData({level:'S',safe:'S',c10:{'10a':true},c11:{'11b':true,'11c':true},i14:'no',i15:'yes',i15text:'Prime retains inspection responsibility.'})}
     ]);
     seed(TPL_CT, [
       {label:'Aurora Dynamics — Programme ALDER (demo)', srcDate:'2026-02-02', smName:'R. Vance', smEmail:'r.vance@example.com', smProgram:'Programme ALDER (demo)',
@@ -20525,6 +20898,13 @@ document.addEventListener('DOMContentLoaded',()=>{
        data:ctData({primeContract:'HQ0034-25-D-0101', taskOrder:'0042', c11:{'11c':true}, always:{'11c':true}, l11:{'11c':'Reference 11c:\n\nThe contractor will reference the applicable security classification guide when generating or deriving classified material.','11d':'Reference 11d:\n\nClassified hardware fabricated, modified or stored under this task order shall be marked in accordance with the applicable security classification guide and stored in approved security equipment at the cleared facility named in Item 8a.'}, attText:'SCG-0042 Security Classification Guide, dated 14 Mar 2026 (demo).\nProgramme BIRCH access roster (demo).'})},
       {label:'Calder Aerospace — Programme CEDAR (demo)', srcDate:'2026-04-01', smName:'M. Lindqvist', smEmail:'m.lindqvist@example.com', smProgram:'Programme CEDAR (demo)',
        data:ctData({primeContract:'N00178-25-D-2204', c11:{'11l':true}, always:{'11l':true}, l11:{'11l':'Reference 11l:\n\nControlled Unclassified Information generated under this contract shall be marked and safeguarded per 32 CFR Part 2002 and the CUI designation block below. CUI requirements are outside the scope of 32 CFR Part 117 (32 CFR 117.7(h)(1)(iii)).'}})},
+      /* v3.3.0: the same contract written for two Item 1a / 1b pairs. Create a
+         DD-254 for N00178-25-D-2204 with Items 1a and 1b, and the variant for
+         them is picked; any other pair falls back to the plain template above. */
+      {label:'Calder Aerospace — Programme CEDAR (demo)', level:'S', safe:'S', srcDate:'2026-04-01', smName:'M. Lindqvist', smEmail:'m.lindqvist@example.com', smProgram:'Programme CEDAR (demo)',
+       data:ctData({primeContract:'N00178-25-D-2204', level:'S', safe:'S', c11:{'11c':true,'11l':true}, always:{'11l':true}, l11:{'11c':'Reference 11c:\n\nThe contractor will reference the applicable security classification guide when generating or deriving classified material at the SECRET level.','11l':'Reference 11l:\n\nControlled Unclassified Information generated under this contract shall be marked and safeguarded per 32 CFR Part 2002 and the CUI designation block below. CUI requirements are outside the scope of 32 CFR Part 117 (32 CFR 117.7(h)(1)(iii)).'}})},
+      {label:'Calder Aerospace — Programme CEDAR (demo)', level:'TS', safe:'TS', srcDate:'2026-04-01', smName:'M. Lindqvist', smEmail:'m.lindqvist@example.com', smProgram:'Programme CEDAR (demo)',
+       data:ctData({primeContract:'N00178-25-D-2204', level:'TS', safe:'TS', c11:{'11c':true,'11l':true}, always:{'11l':true}, l11:{'11c':'Reference 11c:\n\nThe contractor will reference the applicable security classification guide when generating or deriving classified material at the TOP SECRET level.','11l':'Reference 11l:\n\nControlled Unclassified Information generated under this contract shall be marked and safeguarded per 32 CFR Part 2002 and the CUI designation block below. CUI requirements are outside the scope of 32 CFR Part 117 (32 CFR 117.7(h)(1)(iii)).'}})},
       {label:'Northwind Defense — Programme DAMSON (demo)', srcDate:'2026-05-20', smName:'J. Serrano', smEmail:'j.serrano@example.com', smProgram:'Programme DAMSON (demo)',
        data:ctData({primeContract:'SP4701-25-C-3310', taskOrder:'0007', c10:{'10b':true}, always:{'10b':true}, l10:{'10b':'Reference 10b:\n\nRestricted Data access is limited to personnel briefed under the applicable programme access requirements.'}})}
     ]);
