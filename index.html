@@ -20,7 +20,7 @@
 -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DD254 Interactive v3.4.0</title>
+<title>DD254 Interactive v3.5.0</title>
 <style id="sf328Design">
 /* ── THE STYLESHEET ── v3.0.0
    Every rule the page uses, in one place: SF-328's tokens, the base and form
@@ -345,6 +345,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--blue)}
 .chip,.dash-badge{display:inline-block;border-radius:10px;padding:1px 8px;font-size:11.5px;font-weight:600;line-height:1.5;border:1px solid var(--line);background:var(--bg);color:var(--ink);white-space:nowrap;letter-spacing:0;vertical-align:1px}
 .dash-badge{margin:0 4px 4px 0}
 .chip.err,.dash-badge.err{color:var(--err);background:var(--err-bg);border-color:transparent}
+.dash-ov-badge{font-family:inherit;cursor:pointer}
 .chip.warn,.dash-badge.warn{color:var(--warn);background:var(--warn-bg);border-color:transparent}
 .chip.ok,.dash-badge.ok{color:var(--ok);background:var(--ok-bg);border-color:transparent}
 .chip.info,.dash-badge.info{color:var(--info);background:var(--info-bg);border-color:transparent}
@@ -2192,14 +2193,14 @@ function i13PastePlain(e){
 /* The single version of record. Section banners used to carry the release they
    were written in, which read like competing version declarations; they were
    only ever history and have been removed. */
-const TOOL_VERSION='2.191';
+const TOOL_VERSION='2.192';
 /* The release name had a second, hand-typed copy in the header markup and it
    drifted: v1.14.0 shipped announcing itself as v1.12.0 on the one line a
    reviewer compares against the download. The header now renders from this
    constant, and make_build_facts.py refuses a build whose title, filename or any
    literal release string disagrees with it. The OMB expiry belongs to the
    form's information collection, so it sits beside the OMB number instead. */
-const RELEASE_VERSION='3.4.0';
+const RELEASE_VERSION='3.5.0';
 function releaseLabel(){ return 'DD254 Interactive v'+RELEASE_VERSION; }
 document.getElementById('toolVer').textContent='Tool v'+TOOL_VERSION;
 document.getElementById('releaseVer').textContent=releaseLabel();
@@ -2854,6 +2855,65 @@ function validationAlertReferencesApply(){
 /* Validation messages can include operator text (phone numbers and parent
    draft titles). Build these rows as DOM nodes so imported data is always text
    and can never become active markup in the local application. */
+/* ── THE ACTION DATE MUST BE TODAY'S ─────────────────────────────────────────
+   Owner, 18 December 2026: a DD-254 "sits in draft for a week or two, there
+   needs to be a stop that comes out if, the current day is October 18th, but
+   the original date in that workflow is like September 26th." Chosen the same
+   day: check the date of this action (3a on an Original or Solicitation, 3b's
+   date on a Revision, 3c on a Final; a Revision's 3a is the Original's and
+   rightly stays old); stop on any earlier day; block Ready to sign and Issued
+   until it is updated, with "set to today" beside the finding, or set aside
+   with a reason where the earlier date is deliberate.
+   One function writes the finding, and the form, the status list, bulk issue
+   and the dashboard card all read it, so a set-aside recorded in the form is
+   honoured everywhere. The text names the date in the field, never today's
+   date, so a set-aside still matches tomorrow. */
+const DD254_ACTION_DATE={'3a':['i3a_date','Item 3a','original date'],
+                         '3b':['i3b_date','Item 3b','revision date'],
+                         '3c':['i3c_date','Item 3c','final date']};
+/* The browser's local day, YYYYMMDD: the day the preparer is issuing on. */
+function adTodayYmd(){
+  const d=new Date(), p=function(n){ return (n<10?'0':'')+n; };
+  return ''+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate());
+}
+function dd254ActionDateFinding(spec,raw,today){
+  const m=DD254_ACTION_DATE[spec]; if(!m) return null;
+  const v=String(raw||'').replace(/\D/g,''); if(v.length!==8) return null;
+  if(v>=(today||adTodayYmd())) return null;
+  const show=v.slice(0,4)+'-'+v.slice(4,6)+'-'+v.slice(6,8);
+  return {id:m[0],label:m[1],show:show,
+    text:m[1]+': the '+m[2]+' is '+show+', an earlier day. A DD-254 goes out with the date it is issued \u2014 set it to today, or set this finding aside with a reason if the earlier date is deliberate.'};
+}
+/* The same finding from a stored record, for the dashboard. Nothing to say
+   once the DD-254 is Issued, Cancelled or Skipped, or when it was set aside. */
+function dashActionDateStale(rec){
+  if(!rec) return null;
+  if(I13_FINAL_STATUS.indexOf(String(rec.status||'Draft'))>=0) return null;
+  const ws=rec.workspace||{}, spec=(ws.radios||{}).spec, m=DD254_ACTION_DATE[spec];
+  if(!m) return null;
+  const f=dd254ActionDateFinding(spec,(ws.texts||{})[m[0]]);
+  if(!f) return null;
+  const d=rec.dismissed||{};
+  if(typeof dismissKey==='function'&&(d[dismissKey(f.text)]||d[dismissLegacyKey(f.text)])) return null;
+  return f;
+}
+/* "set to today" beside the finding in Checks. */
+function actionDateFixButton(message){
+  const spec=Object.keys(DD254_ACTION_DATE).filter(function(k){
+    const m=DD254_ACTION_DATE[k]; return String(message).indexOf(m[1]+': the '+m[2]+' is ')===0&&/an earlier day\./.test(message); })[0];
+  if(!spec) return null;
+  const b=document.createElement('button'); b.type='button'; b.className='dash-btn ad-today';
+  b.textContent='set to today';
+  b.title='Change '+DD254_ACTION_DATE[spec][1]+' to today\u2019s date';
+  b.addEventListener('click',function(){
+    const el=document.getElementById(DD254_ACTION_DATE[spec][0]); if(!el) return;
+    el.value=adTodayYmd();
+    el.dispatchEvent(new Event('input',{bubbles:true}));
+    el.dispatchEvent(new Event('change',{bubbles:true}));
+    if(typeof run==='function') run();
+  });
+  return b;
+}
 function validationFindingsRender(panel,items,level,emptyText,canDismiss){
   if(!panel) return;
   panel.replaceChildren();
@@ -2873,6 +2933,7 @@ function validationFindingsRender(panel,items,level,emptyText,canDismiss){
       button.addEventListener('click',function(){ dismissAdd(message); });
       body.appendChild(button);
     }
+    if(items.length&&level==='error'&&typeof actionDateFixButton==='function'){ const fix=actionDateFixButton(message); if(fix) body.appendChild(fix); }
     if(items.length&&typeof completionReviewButton==='function'){const jump=completionReviewButton(message);if(jump)body.appendChild(jump);}
     row.appendChild(icon); row.appendChild(body); panel.appendChild(row);
   });
@@ -3865,6 +3926,19 @@ function dd254TodayYmd(){
   el.classList.add('req-missing');
   const show=v.slice(0,4)+'-'+v.slice(4,6)+'-'+v.slice(6,8);
   errors.push('Item 2c: bids were due '+show+', which has passed. A solicitation cannot be issued with a response date in the past \u2014 update the date, or set this finding aside with a reason if it is deliberate.');
+})();
+/* The date of this action is today's (owner, 18 December 2026): see
+   dd254ActionDateFinding. Not raised once the DD-254 is Issued, Cancelled
+   or Skipped, for the same reason as the bid date above. */
+(function(){
+  if(typeof dd254ActionDateFinding!=='function') return;
+  if(typeof I13_FINAL_STATUS!=='undefined'
+     && I13_FINAL_STATUS.indexOf(String(window.DD254_STATUS||''))>=0) return;
+  const m=DD254_ACTION_DATE[S.spec]; if(!m) return;
+  const el=ck(m[0]); if(!el) return;
+  const f=dd254ActionDateFinding(S.spec,el.value); if(!f) return;
+  el.classList.add('req-missing');
+  errors.push(f.text);
 })();
 /* Items 14 and 15 marked YES without the narrative the YES promises. Whether
    the box was YES was already enforced; whether it was explained never was —
@@ -9952,6 +10026,8 @@ async function dashBulkIssue(ids){
     if(st==='Issued') why.push('already Issued');
     if(DASH_TERMINAL[st]) why.push('status is '+st);
     if(rec.meta&&rec.meta.errors>0&&!rec.statusOverride) why.push(rec.meta.errors+' unresolved validation error'+(rec.meta.errors===1?'':'s'));
+    const ad=rec.statusOverride?null:dashActionDateStale(rec);
+    if(ad) why.push(ad.label+' is dated '+ad.show+', before today');
     const co=dashComplianceOpen(rec);
     if(co.length) why.push(co.length+' open approval hold'+(co.length===1?'':'s'));
     /* Same rule as a single issuance, read from the same function, so a record
@@ -10019,6 +10095,22 @@ async function dashSetStatus(id,val){
   /* Cancelling or skipping must work on an incomplete form — that is precisely
      when you do it — so the validation gate does not apply to them. */
   if(!DASH_TERMINAL[rec.status] && (rec.meta&&rec.meta.errors>0) && !rec.statusOverride) rec.status='Draft';
+  /* An old action date is read from the record now, not from the count saved
+     with it: a draft saved clean on the 26th of one month is not clean on the
+     18th of the next. (Owner, 18 December 2026.) */
+  if((rec.status==='Ready to sign'||rec.status==='Issued')&&!rec.statusOverride){
+    /* Read as the record stood before this change: the new status is already
+       on it, and an Issued record has nothing to answer for. */
+    const _ad=dashActionDateStale(Object.assign({},rec,{status:prev}));
+    if(_ad){
+      rec.status=(prev==='Ready to sign'||prev==='Issued')?'Draft':prev;
+      if(rec.status!==prev){ audLog(id,rec.title,'status',prev+' \u2192 '+rec.status+' (old '+_ad.label+' date)'); rec.updatedAt=new Date().toISOString(); await draftPut(rec); }
+      audLog(id,rec.title,'blocked-by-date',_ad.label+' '+_ad.show+' is before today');
+      const _msg='\u2715 '+_ad.text+'\n\nOpen the DD-254 and press \u201cset to today\u201d beside the finding in Checks, then set the status again.';
+      if(typeof uiAlert==='function') await uiAlert(_msg); else alert(_msg);
+      await dashRenderCards(); return;
+    }
+  }
   /* A compliance hold is a question for somebody outside this tool. Until it is
      answered and written down, the DD-254 is not ready to sign and not issuable.
      Deliberately checked before statusOverride: an override that could wave away
@@ -10395,6 +10487,186 @@ async function dashBatchSelected(){
   DASH.selected.clear();
   if(target&&DASH.batchClosed) DASH.batchClosed.delete(target.id);
   await dashRenderCards();
+  /* One DD-254 per prime (owner, 18 December 2026): checked as the batch is
+     made, and offered again from the batch header for as long as it holds. */
+  if(target) await dashBatchOverlapCheck(target.id,true);
+}
+/* ── ONE DD-254 PER PRIME: THE BATCH CHECK ─────────────────────────────────
+   Owner, 18 December 2026: "when I batch a batch of 254s, it would be nice if
+   there was a way that it would validate if the task order's reference flow up
+   to the same prime contract. So that way I only issue 1 254 instead of 2."
+   Chosen the same day: warn, and offer to cancel the extra requests; follow
+   each task order's coverage (an order set to have its own DD-254 is listed
+   but never flagged); and look beyond the batch at the prime's Issued DD-254.
+
+   Within one batch, grouped by prime contract (Item 2a, compared the way the
+   template screen compares contract numbers): a prime-level request, and every
+   task order that runs under the prime's DD-254 or whose coverage was never
+   recorded, could all be covered by one DD-254. Two or more of them in the
+   batch is one too many; so is any of them when the prime already has an
+   Issued DD-254 outside the batch. Only a request that can still change
+   (Draft, Blocked, Ready to sign) is offered for cancelling, and nothing is
+   cancelled until the preparer presses the button. */
+const DASH_OVERLAP_OPEN={'Draft':1,'Blocked':1,'Ready to sign':1};
+function dashOrderCoverage(prime,order){
+  try{
+    if(typeof ctOrderRows!=='function'||typeof ctOrderKey!=='function') return '';
+    const key=ctOrderKey(prime,order);
+    const o=ctOrderRows().filter(function(x){ return ctOrderKey(x.primeContract,x.number)===key; })[0];
+    return o?ctOrderCoverage(o):'';
+  }catch(e){ return ''; }
+}
+function dashKidsOf(drafts){
+  const kids={};
+  (drafts||[]).forEach(function(d){ if(d&&d.parentId) (kids[d.parentId]=kids[d.parentId]||[]).push(d); });
+  return kids;
+}
+/* members: the batch's requests (chain roots). Returns one entry per prime
+   contract that has something to say, or [] when every request needs its own. */
+function dashBatchOverlap(members,drafts,kids){
+  kids=kids||dashKidsOf(drafts);
+  const inBatch={}, groups={}, order=[];
+  (members||[]).forEach(function(root){ dashBatchChain(root,kids,function(x){ inBatch[x.id]=1; }); });
+  (members||[]).forEach(function(root){
+    const r=dashBatchLive(root,kids), st=r.status||'Draft';
+    if(st==='Cancelled'||st==='Skipped') return;
+    const idn=dashIdentity(r), pk=ctContractKey(idn.prime);
+    if(!pk) return;
+    if(!groups[pk]){ groups[pk]={prime:idn.prime,items:[]}; order.push(pk); }
+    const cov=idn.order?dashOrderCoverage(idn.prime,idn.order):'';
+    groups[pk].items.push({id:r.id,title:String(r.title||'Untitled draft'),order:idn.order,status:st,
+      open:!!DASH_OVERLAP_OPEN[st],cov:cov,flag:!idn.order||cov!=='order'});
+  });
+  const out=[];
+  order.forEach(function(pk){
+    const g=groups[pk];
+    const flagged=g.items.filter(function(i){ return i.flag; });
+    /* The prime's newest Issued prime-level DD-254 outside the batch, not a
+       solicitation and not a Final (a Final closes the contract out). */
+    const issued=(drafts||[]).filter(function(d){
+      if(!d||inBatch[d.id]||d.status!=='Issued') return false;
+      const st=dashStageOf(d); if(st==='sol'||st==='final') return false;
+      const i=dashIdentity(d); return !i.order&&ctContractKey(i.prime)===pk;
+    }).sort(function(a,b){ return String(b.createdAt||'')<String(a.createdAt||'')?-1:1; })[0]||null;
+    if(flagged.length>=2||(issued&&flagged.length)){
+      out.push({prime:g.prime,key:pk,items:g.items,flagged:flagged,
+        issued:issued?{id:issued.id,title:String(issued.title||'Issued DD-254')}:null});
+    }
+  });
+  return out;
+}
+function dashOverlapCovNote(i){
+  if(!i.order) return 'the prime contract itself';
+  if(i.cov==='order') return 'task order '+i.order+' \u2014 set to have its own DD-254';
+  if(i.cov==='prime') return 'task order '+i.order+' \u2014 runs under the prime\u2019s DD-254';
+  return 'task order '+i.order+' \u2014 coverage not recorded';
+}
+/* The dialog. Resolves [{id,reason}] to cancel, or null. */
+function dashOverlapDialog(found){
+  return new Promise(function(resolve){
+    const triggerEl=document.activeElement;
+    const ov=document.createElement('div');
+    ov.id='dashOverlapDlg'; ov.className='ui-modal-ov';
+    let h='<div class="ui-modal-box" role="dialog" aria-modal="true" aria-labelledby="ovTitle" aria-describedby="ovLead" style="max-width:640px;">'
+      +'<div id="ovTitle" class="u-fs14 u-b u-ink u-mb2">\u26a0 One DD-254 may cover more than one of these requests</div>'
+      +'<div id="ovLead" class="u-fs12 u-muted u-mb10">These requests flow up to the same prime contract. Choose the one to keep; the others ticked below are cancelled, with the reason recorded. Nothing changes if you leave them.</div>';
+    found.forEach(function(g,gi){
+      h+='<fieldset class="u-bd u-r u-py6 u-px10 u-mb10"><legend class="u-fs125 u-b u-ink u-px4">Prime contract '+dashEsc(g.prime)+'</legend>';
+      if(g.issued){
+        h+='<div class="u-fs12 u-ok u-mb6">Already covered by the Issued DD-254 <b>'+dashEsc(g.issued.title)+'</b>.</div>';
+      }
+      const keepable=g.flagged.filter(function(i){ return i.open||!g.issued; });
+      const dflt=g.issued?null:(g.flagged.filter(function(i){ return !i.order; })[0]||g.flagged.filter(function(i){ return !i.open; })[0]||g.flagged[0]);
+      g.items.forEach(function(it,ii){
+        const rid='ov_'+gi+'_'+ii;
+        const keep=!g.issued&&it.flag;
+        const canCancel=it.flag&&it.open;
+        h+='<div class="u-flex u-g8 u-as u-py4 u-bb-dash">'
+          +(keep?'<input type="radio" name="ovKeep_'+gi+'" id="'+rid+'_k" value="'+ii+'"'+(it===dflt?' checked':'')+' aria-label="Keep '+dashEsc(it.title)+'" class="u-mt4">'
+                :'<span style="width:13px;display:inline-block;"></span>')
+          +'<label for="'+(keep?rid+'_k':rid+'_c')+'" class="u-f1 u-fs125 u-ink">'+dashEsc(it.title)
+          +'<span class="u-fs12 u-muted" style="display:block;">'+dashEsc(dashOverlapCovNote(it))+' \u00b7 '+dashEsc(it.status)+'</span></label>'
+          +(canCancel?'<label class="u-fs12 u-flex u-g4 u-as"><input type="checkbox" id="'+rid+'_c" data-g="'+gi+'" data-i="'+ii+'" class="ov-cancel u-mt2"'+(it===dflt?'':' checked')+'>Cancel</label>'
+                     :'<span class="u-fs12 u-muted">'+(it.flag?'cannot be cancelled here':'needs its own')+'</span>')
+          +'</div>';
+      });
+      h+='</fieldset>';
+    });
+    h+='<div class="u-flex u-je u-g8 u-mt12">'
+      +'<button id="ovLeave" class="pbtn pbtn-tertiary">Leave them</button>'
+      +'<button id="ovOk" class="pbtn dash-btn-danger">Cancel the ticked requests</button></div></div>';
+    ov.innerHTML=h;
+    document.body.appendChild(ov);
+    /* The request kept is never also cancelled. */
+    const sync=function(){
+      found.forEach(function(g,gi){
+        const k=ov.querySelector('input[name="ovKeep_'+gi+'"]:checked');
+        g.items.forEach(function(it,ii){
+          const c=ov.querySelector('#ov_'+gi+'_'+ii+'_c'); if(!c) return;
+          const kept=!!k&&+k.value===ii;
+          /* The one kept until now is ticked once it is not: switching which
+             request to keep swaps the two, rather than keeping both. */
+          if(c.disabled&&!kept) c.checked=true;
+          if(kept) c.checked=false;
+          c.disabled=kept;
+        });
+      });
+    };
+    ov.addEventListener('change',function(e){ if(e.target&&/^ovKeep_/.test(e.target.name||'')) sync(); });
+    sync();
+    const close=function(v){ if(ov.parentNode) ov.parentNode.removeChild(ov); if(triggerEl&&triggerEl.focus) triggerEl.focus(); resolve(v); };
+    ov.querySelector('#ovLeave').onclick=function(){ close(null); };
+    ov.querySelector('#ovOk').onclick=function(){
+      const picks=[];
+      found.forEach(function(g,gi){
+        const k=ov.querySelector('input[name="ovKeep_'+gi+'"]:checked');
+        const keptTitle=g.issued?g.issued.title:(k?g.items[+k.value].title:'');
+        g.items.forEach(function(it,ii){
+          const c=ov.querySelector('#ov_'+gi+'_'+ii+'_c');
+          if(!c||!c.checked||c.disabled) return;
+          picks.push({id:it.id,reason:'Not needed: covered by \u201c'+keptTitle+'\u201d, the DD-254 for prime contract '+g.prime
+            +(it.order?' (task order '+it.order+' runs under it)':'')+'. Found by the batch check: one DD-254 per prime contract.'});
+        });
+      });
+      close(picks);
+    };
+    ov.addEventListener('keydown',function(e){ if(e.key==='Escape') close(null); });
+    const first=ov.querySelector('#ovLeave'); if(first&&first.focus) first.focus();
+  });
+}
+/* Cancel each request with its reason, the way the card's status list does,
+   but without asking again for the reason the check has written. A request
+   that is no longer open is left alone. */
+async function dashOverlapCancel(picks){
+  let n=0;
+  for(const p of (picks||[])){
+    const rec=await draftGet(p.id); if(!rec) continue;
+    const prev=rec.status||'Draft';
+    if(!DASH_OVERLAP_OPEN[prev]) continue;
+    rec.status='Cancelled';
+    rec.cancel={reason:p.reason,date:new Date().toISOString().split('T')[0],from:prev};
+    rec.updatedAt=new Date().toISOString();
+    audLog(rec.id,rec.title,'cancelled',reasonAudit(p.reason));
+    audLog(rec.id,rec.title,'status',prev+' \u2192 Cancelled');
+    await draftPut(rec); n++;
+  }
+  return n;
+}
+/* Run the check on one batch: from the Batch button, and from the batch
+   header's warning. quiet: say nothing when there is nothing to say. */
+async function dashBatchOverlapCheck(batchId,quiet){
+  const got=await dashBatchAll(batchId); if(!got) return null;
+  const found=dashBatchOverlap(got.batch.members,got.drafts);
+  if(!found.length){
+    if(!quiet&&typeof uiAlert==='function') await uiAlert('Every request in this batch needs its own DD-254: no two of them flow up to the same prime contract, and none is covered by a prime contract\u2019s Issued DD-254.');
+    return 0;
+  }
+  const picks=await dashOverlapDialog(found);
+  if(!picks||!picks.length) return 0;
+  const n=await dashOverlapCancel(picks);
+  await dashRenderCards();
+  if(n&&typeof uiAlert==='function') uiAlert(n+' request'+(n===1?'':'s')+' cancelled as covered by another DD-254. Each one\u2019s reason is on its card and in the audit log.');
+  return n;
 }
 async function dashBatchRename(id){
   const got=await dashBatchAll(id); if(!got) return;
@@ -10552,7 +10824,7 @@ async function dashBatchSelect(id){
 }
 /* The header and its cards. members are the batch's requests that pass the
    dashboard's filters, in dashboard order; all is every request in it. */
-function dashBatchHtml(b,members,all,kids,walkHtml){
+function dashBatchHtml(b,members,all,kids,walkHtml,drafts){
   const id=b.id, closed=!!(DASH.batchClosed&&DASH.batchClosed.has(id));
   const label=dashBatchLabel(b,all[0]||b.lead);
   const held=dashBatchHasHold(all);
@@ -10563,6 +10835,9 @@ function dashBatchHtml(b,members,all,kids,walkHtml){
     +'<span class="title">🗂 '+dashEsc(label)+'</span>'
     +'<span class="meta">'+all.length+' request'+(all.length===1?'':'s')+' · '+dashEsc(dashBatchCounts(all,kids))+shown+'</span>'
     +(held?'<span class="dash-badge err">✋ batch on hold</span>':'')
+    +(function(){ const ov=drafts?dashBatchOverlap(all,drafts,kids):[]; if(!ov.length) return '';
+        return '<button type="button" class="dash-badge warn dash-ov-badge" onclick="dashBatchOverlapCheck(\''+id+'\')" title="Some requests in this batch flow up to the same prime contract, so one DD-254 may cover them. Review them">⚠ '
+          +ov.length+' prime contract'+(ov.length===1?'':'s')+' may need only one DD-254</button>'; })()
     +'<span class="sp"></span>'
     +'<button class="dash-btn" onclick="dashBatchSelect(\''+id+'\')" title="Select every request in this batch, to move, issue or export them">Select</button>'
     +'<button class="dash-btn" onclick="dashBatchRename(\''+id+'\')">Rename</button>'
@@ -10967,7 +11242,9 @@ async function dashRenderCards(openId){
   function cardHtml(r,depth){
     const m=r.meta||{}; const stage=dashStageOf(r);
     const open=(r.todos||[]).filter(function(t){return !t.done;}).length;
-    const errB=m.errors?'<span class="dash-badge err">✕ '+m.errors+' errors</span>':'<span class="dash-badge ok">✓ validation clean</span>';
+    const _ad=dashActionDateStale(r);
+    const errB=(m.errors?'<span class="dash-badge err">✕ '+m.errors+' errors</span>':(_ad?'':'<span class="dash-badge ok">✓ validation clean</span>'))
+      +(_ad?'<span class="dash-badge err dash-date-old" title="'+dashEsc(_ad.text)+'">✕ '+_ad.label+' dated '+_ad.show+', before today</span>':'');
     const warnB=m.warns?'<span class="dash-badge warn">! '+m.warns+' warnings</span>':'';
     const todoB=open?'<span class="dash-badge">'+open+' open item'+(open>1?'s':'')+'</span>':'';
     const solB=(depth===0&&stage!=='sol')?'<span class="dash-badge warn">⚠ no solicitation on file</span>':'';
@@ -11193,7 +11470,7 @@ async function dashRenderCards(openId){
     if(_bDone[b.id]) return;
     _bDone[b.id]=1;
     const members=list.filter(function(x){ const xb=_bOf(x); return xb&&xb.id===b.id; });
-    html+=dashBatchHtml(b,members,b.members,kids,walkHtml);
+    html+=dashBatchHtml(b,members,b.members,kids,walkHtml,drafts);
   };
   if(!shown.length){ html='<div class="dash-empty">No drafts match these filters.<br><button class="dash-btn" onclick="dashClearFilters()">Clear filters</button></div>'; }
   else if(sortMode==='edited'){
