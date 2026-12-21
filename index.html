@@ -20,7 +20,7 @@
 -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DD254 Interactive v3.5.0</title>
+<title>DD254 Interactive v3.5.1</title>
 <style id="sf328Design">
 /* ── THE STYLESHEET ── v3.0.0
    Every rule the page uses, in one place: SF-328's tokens, the base and form
@@ -1664,7 +1664,7 @@ button.dash-tile{cursor:pointer}
 <label class="sub-lbl u-mt6" for="i7c"><span class="sub-ltr">7c</span> CSO</label>
 <select class="cso-tpl-sel u-mb4 u-fs115 u-bg-info" onchange="applyCsoTpl(this,'i7c',false)"><option value="">— apply CSO template… —</option></select>
 <textarea id="i7c" placeholder="DCSA [Field Office Name]&#10;Address, ZIP&#10;Phone: (xxx) xxx-xxxx&#10;E-mail: name@dcsa.mil" style="min-height:52px;"></textarea>
-<div class="sub-lbl u-mt8"><span class="sub-ltr">FSO</span> Subcontractor FSO e-mail <span class="req">*</span></div><input type="text" id="i7fsoEmail" placeholder="fso@subcontractor.com" oninput="if(typeof run==='function')run()"><div class="hint">Workflow only &#8212; never printed on the DD Form 254. Feeds the FSO send list and the distribution record.</div><div class="sub-lbl u-mt8"><span class="sub-ltr">CMA</span> Classified mailing address <span class="u-n u-muted">(optional)</span></div><textarea id="i7cma" placeholder="PO Box 0000&#10;Anytown, ST 00000" style="min-height:44px;" oninput="cmaSync()"></textarea><div class="hint">Optional. Only if the contractor holds a separate classified mailing address. Appears at the bottom of Item 13.</div><div class="alert alert-r" id="a7email"><strong>REQUIRED:</strong> A subcontractor is identified, so the subcontractor FSO e-mail must be recorded — the DD Form 254 has to reach them.</div><button type="button" class="pbtn btn small u-mt4" onclick="saveBlock7ToTpl(this)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-save"/></svg>Save this sub-contractor to Performance/Sub templates</button>
+<div class="sub-lbl u-mt8"><span class="sub-ltr">FSO</span> Subcontractor FSO e-mail <span class="req" id="i7fsoReq">*</span></div><input type="text" id="i7fsoEmail" placeholder="fso@subcontractor.com" oninput="if(typeof run==='function')run()"><div class="hint">Workflow only &#8212; never printed on the DD Form 254. Feeds the FSO send list and the distribution record.</div><div class="sub-lbl u-mt8"><span class="sub-ltr">CMA</span> Classified mailing address <span class="u-n u-muted">(optional)</span></div><textarea id="i7cma" placeholder="PO Box 0000&#10;Anytown, ST 00000" style="min-height:44px;" oninput="cmaSync()"></textarea><div class="hint">Optional. Only if the contractor holds a separate classified mailing address. Appears at the bottom of Item 13.</div><div class="alert alert-r" id="a7email"><strong>REQUIRED:</strong> A subcontractor is identified, so the subcontractor FSO e-mail must be recorded — the DD Form 254 has to reach them.</div><button type="button" class="pbtn btn small u-mt4" onclick="saveBlock7ToTpl(this)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-save"/></svg>Save this sub-contractor to Performance/Sub templates</button>
 </div>
 </div>
 <div class="alert alert-i show u-mt6">ℹ️ Item 7 is the subcontractor this DD Form 254 is issued to. A second subcontractor needs its own DD Form 254 from the prime.</div>
@@ -2193,14 +2193,14 @@ function i13PastePlain(e){
 /* The single version of record. Section banners used to carry the release they
    were written in, which read like competing version declarations; they were
    only ever history and have been removed. */
-const TOOL_VERSION='2.192';
+const TOOL_VERSION='2.193';
 /* The release name had a second, hand-typed copy in the header markup and it
    drifted: v1.14.0 shipped announcing itself as v1.12.0 on the one line a
    reviewer compares against the download. The header now renders from this
    constant, and make_build_facts.py refuses a build whose title, filename or any
    literal release string disagrees with it. The OMB expiry belongs to the
    form's information collection, so it sits beside the OMB number instead. */
-const RELEASE_VERSION='3.5.0';
+const RELEASE_VERSION='3.5.1';
 function releaseLabel(){ return 'DD254 Interactive v'+RELEASE_VERSION; }
 document.getElementById('toolVer').textContent='Tool v'+TOOL_VERSION;
 document.getElementById('releaseVer').textContent=releaseLabel();
@@ -2779,7 +2779,7 @@ d.innerHTML =
 "<textarea class=\"cso-8c\" placeholder='&quot;Same as Item 6a&quot; or the applicable DCSA field office, address, phone and e-mail' style=\"min-height:52px;\"></textarea>" +
 "<div class=\"sub-lbl u-mt6\"><span class=\"sub-ltr\">FSO</span> Location FSO e-mail <span class=\"u-n u-muted\">(optional)</span></div>" +
 "<input type=\"text\" class=\"fso-8\" placeholder=\"fso@location.com\" oninput=\"if(typeof run==='function')run()\">" +
-"<div class=\"hint\">Workflow only &#8212; never printed on the form.</div>" +
+"<div class=\"hint\">Workflow only &#8212; never printed on the form. Needed before issuing only if Settings requires it.</div>" +
 "<div class=\"sub-lbl u-mt6\"><span class=\"sub-ltr\">CMA</span> Classified mailing address <span class=\"u-n u-muted\">(optional)</span></div>" +
 "<textarea class=\"cma-loc\" placeholder=\"PO Box 0000&#10;Anytown, ST 00000\" style=\"min-height:40px;\" oninput=\"cmaSync()\"></textarea>" +
 "<div class=\"hint\">Optional. Appears at the bottom of Item 13.</div>" +
@@ -3769,8 +3769,16 @@ if(S.c['10a']&&!S.c['11h']&&!S.c['11a']) warns.push('10a COMSEC: If accountable 
 (function(){
   const hasSub=!!(S.i2b||(ck('i7a')?.value||'').trim());
   const raw=(ck('i7fsoEmail')?.value||'').trim();
-  const al=ck('a7email'); if(al) al.classList.toggle('show',hasSub&&!raw);
-  if(hasSub&&!raw) errors.push('Item 7: Subcontractor FSO e-mail is required — the DD Form 254 has to reach them.');
+  /* Follows the office's own list of required contacts: a contact it does not
+     require is a recommendation here, or the DD-254 would be held at Draft by
+     the form for something Settings says it does not need. */
+  const need=reqContactOn('fsoSub');
+  const al=ck('a7email'); if(al) al.classList.toggle('show',need&&hasSub&&!raw);
+  const star=ck('i7fsoReq'); if(star) star.style.display=need?'':'none';
+  if(hasSub&&!raw){
+    if(need) errors.push('Item 7: Subcontractor FSO e-mail is required — the DD Form 254 has to reach them.');
+    else warns.push('Item 7: no Subcontractor FSO e-mail is recorded. Your settings don’t require it, but the issuance e-mail won’t reach them.');
+  }
 })();
 /* The template this DD-254 was built from has changed since (tplChangeInfo).
    A warning, not a block: the DD-254 may be right as it stands, and the
@@ -7132,18 +7140,23 @@ function dashDistEmails(rec){
    rather than two. Applicability is the whole reason this is a function: Item 7
    is empty on a DD-254 that is not a subcontract, and demanding an address the
    form never asks for would make every prime DD-254 unissuable. A row that does
-   not apply is not a gap; a row that applies with nothing in it is. */
+   not apply is not a gap; a row that applies with nothing in it is.
+
+   Whether a gap STOPS an issue is the office's choice (reqContactsGet, owner
+   request, 21 December 2026). `missing` is the gaps that stop it; `noted` is
+   the gaps that are only mentioned. Every recorded address still goes on To,
+   whatever the setting says. */
 function dashDistRequired(rec){
   rec=rec||{};
   const ws=rec.workspace||{}, tx=ws.texts||{};
   const em=dashDistEmails(rec);
   const has=function(v){ return !!String(v==null?'':v).trim(); };
   const rows=[];
-  rows.push({key:'requestor',label:'Requestor',applies:true,addrs:em.requestor||[]});
+  rows.push({key:'requestor',contact:'requestor',label:'Requestor',applies:true,addrs:em.requestor||[]});
   /* Item 7 identifies the subcontractor the DD-254 is issued to. Naming the
      facility is what makes its FSO address required; an unnamed Item 7 means
      this is not a subcontract DD-254 and there is nobody there to reach. */
-  rows.push({key:'fsoSub',label:'Item 7 FSO \u2014 receiving facility',
+  rows.push({key:'fsoSub',contact:'fsoSub',label:'Item 7 FSO \u2014 receiving facility',
              applies:(has(tx.i7a)||has(tx.i7b)||has(tx.i7fsoEmail)),addrs:em.fsoSub||[]});
   /* Every performance location gets its own row rather than one combined one:
      "an Item 8 FSO is missing" is not actionable, "Building 400 Patuxent has no
@@ -7151,21 +7164,34 @@ function dashDistRequired(rec){
   (ws.perf||[]).forEach(function(p,i){
     if(!p) return;
     if(!(has(p.loc)||has(p.cage)||has(p.email)||has(p.cso))) return;
-    rows.push({key:'fsoPerf'+i,
+    rows.push({key:'fsoPerf'+i,contact:'fsoPerf',
                label:'Item 8 FSO \u2014 '+(String(p.loc||'').trim()||('performance location '+(i+1))),
                applies:true,addrs:emailsIn(p.email)});
   });
-  rows.push({key:'cso',label:'Cognizant security office (DCSA)',applies:true,addrs:em.cso||[]});
+  rows.push({key:'cso',contact:'cso',label:'Cognizant security office (DCSA)',applies:true,addrs:em.cso||[]});
   /* 18f is required when it is ticked: somebody is written in that box because
      they need the form. Ticked and empty is therefore a gap, not a blank row. */
-  rows.push({key:'other18f',label:'Block 18f \u2014 other as necessary',
+  rows.push({key:'other18f',contact:'other18f',label:'Block 18f \u2014 other as necessary',
              applies:!!dd254WsChecked(ws,'dist18f'),addrs:em.other18f||[]});
   const applies=rows.filter(function(r){ return r.applies; });
   let addrs=[];
   applies.forEach(function(r){ addrs=addrs.concat(r.addrs||[]); });
+  const need=reqContactsGet();
+  const gaps=applies.filter(function(r){ return !(r.addrs&&r.addrs.length); });
   return {rows:rows,applies:applies,
-          missing:applies.filter(function(r){ return !(r.addrs&&r.addrs.length); }),
+          missing:gaps.filter(function(r){ return need.indexOf(r.contact)>=0; }),
+          noted:gaps.filter(function(r){ return need.indexOf(r.contact)<0; }),
           addrs:addrs};
+}
+function dashContactLabels(rows){ return (rows||[]).map(function(r){ return r.label; }); }
+/* A gap the office does not require is still said out loud, once, in the window
+   where the DD-254 goes out: the e-mail will not reach that person. */
+function dashContactNote(rec){
+  const n=dashContactLabels(dashDistRequired(rec).noted);
+  if(!n.length) return '';
+  return '<div class="dist-noted u-fs115 u-info u-bg-info u-bd u-r u-py6 u-px8 u-mt8 u-lh"><b>No address recorded:</b> '
+    +dashEsc(n.join('; '))+'. Your settings don\u2019t require '+(n.length===1?'it':'them')
+    +', so this doesn\u2019t stop the issue, but the prepared e-mail won\u2019t include '+(n.length===1?'this contact':'these contacts')+'.</div>';
 }
 
 /* Everything that has to travel with this e-mail, across every record it
@@ -7608,6 +7634,7 @@ function dashDistDialog(rec){
          it. Item 10j/11l still raises its warning on the form, where the
          preparer can act on it by writing Item 13. */
       +rows
+      +dashContactNote(rec)
       +(function(){ const at=dashDistAttachments(rec);
         if(!at.all.length) return parties.length
           ? '<div class="u-mt12 u-bt-dash u-pt8 u-fs115 u-muted">📎 No attachments are triggered by this DD-254\u2019s selections and none are recorded on it.</div>'
@@ -7627,7 +7654,7 @@ function dashDistDialog(rec){
           +'</div>'; })()
       +'<datalist id="ddOpts">'+((dashDistEmails(rec).all)||[]).map(function(e){return '<option value="'+dashEsc(e)+'">';}).join('')+'</datalist>'
       +(parties.length?'<div class="u-fs115 u-muted u-mt8 u-lh">Addresses pulled from 6c / 7c / 8c, the FSO list, Item 13, Block 18f and the requestor field. Every box is a free-text field with a picker — edit anything that is wrong.</div>':'')
-      +'<div class="u-fs115 u-info u-bg-info u-bd u-r u-py8 u-px10 u-mt10 u-lh"><b>Open e-mail</b> uses the saved DD-254 to place everyone this form has to reach on <b>To</b>: the requestor, the Item 7 FSO of the receiving facility, every Item 8 performance-location FSO, the cognizant security office, and any Block 18f address. <b>CC</b> carries whoever your office has chosen to copy \u2014 '+(distCcNames()||'nobody yet, which you can change under Manage \u2192 Settings')+'. Duplicate addresses are removed across both lines, and each address is separated by a semicolon and space for the mail application. It is a direct e-mail link to your computer\u2019s registered mail application; the tool does not open a web window or send automatically. <span class="u-nowrap">To: '+issueMail.to.length+' · CC: '+issueMail.cc.length+'</span></div>'
+      +'<div class="u-fs115 u-info u-bg-info u-bd u-r u-py8 u-px10 u-mt10 u-lh"><b>Open e-mail</b> uses the saved DD-254 to place everyone this form has to reach on <b>To</b>: the requestor, the Item 7 FSO of the receiving facility, every Item 8 performance-location FSO, the cognizant security office, and any Block 18f address, wherever one is recorded. <b>CC</b> carries whoever your office has chosen to copy \u2014 '+(distCcNames()||'nobody yet, which you can change under Manage \u2192 Settings')+'. Duplicate addresses are removed across both lines, and each address is separated by a semicolon and space for the mail application. It is a direct e-mail link to your computer\u2019s registered mail application; the tool does not open a web window or send automatically. <span class="u-nowrap">To: '+issueMail.to.length+' · CC: '+issueMail.cc.length+'</span></div>'
       +((!dashMailHrefTooLong(issueMail)&&issueMail.atts&&issueMail.atts.length&&!issueMail.bodyInHref)
         ?'<div class="u-fs115 u-warn u-bg-warn u-bd u-r u-py6 u-px8 u-mt8 u-lh">'
           +'<b>The attachment list did not fit in the e-mail link.</b> It was left out rather than cut in half, because half a list looks like a whole one. '
@@ -7722,7 +7749,7 @@ function dashBulkDistDialog(records){
         : '<div class="u-fs115 u-muted u-mt8">📎 No attachments are triggered or recorded.</div>';
       return '<section class="u-bd u-bl-info u-r u-py10 u-px12 u-mt10">'
         +'<div class="u-fs125 u-b u-ink u-mb4">'+(ri+1)+'. '+dashEsc(rec.title||'Untitled DD-254')
-        +(dashDistIsCUI(rec)?' <span class="u-cui">— CUI</span>':'')+'</div>'+rows+attachments+'</section>';
+        +(dashDistIsCUI(rec)?' <span class="u-cui">— CUI</span>':'')+'</div>'+rows+dashContactNote(rec)+attachments+'</section>';
     }).join('');
     const groupPanels=issueGroups.map(function(g,gi){
       const mail=g.mail||{}, long=dashMailHrefTooLong(mail), has=(mail.to||[]).length||(mail.cc||[]).length;
@@ -7762,7 +7789,7 @@ function dashBulkDistDialog(records){
       +groupPanels
       +sections
       +'<datalist id="bddOpts">'+known.map(function(e){return '<option value="'+dashEsc(e)+'">';}).join('')+'</datalist>'
-      +'<div class="u-fs115 u-info u-bg-info u-bd u-r u-py8 u-px10 u-mt10 u-lh">Within each e-mail, everyone that DD-254 has to reach is on <b>To</b>: the requestor, the Item 7 FSO of the receiving facility, every Item 8 performance-location FSO, the cognizant security office, and any Block 18f address. <b>CC</b> carries whoever your office has chosen to copy \u2014 '+(distCcNames()||'nobody yet, which you can change under Manage \u2192 Settings')+'. Duplicate addresses are removed across both lines. Each address is separated by a semicolon and space.</div>'
+      +'<div class="u-fs115 u-info u-bg-info u-bd u-r u-py8 u-px10 u-mt10 u-lh">Within each e-mail, everyone that DD-254 has to reach is on <b>To</b>: the requestor, the Item 7 FSO of the receiving facility, every Item 8 performance-location FSO, the cognizant security office, and any Block 18f address, wherever one is recorded. <b>CC</b> carries whoever your office has chosen to copy \u2014 '+(distCcNames()||'nobody yet, which you can change under Manage \u2192 Settings')+'. Duplicate addresses are removed across both lines. Each address is separated by a semicolon and space.</div>'
       +'<div class="u-flex u-g8 u-mt16 u-wrap">'
       +'<button id="bddSave" class="btn primary">Issue all and record distribution</button>'
       +'<button id="bddSkip" class="btn">Issue all · log later</button>'
@@ -8157,8 +8184,11 @@ async function fullRestoreData(data){
         const ccNames=Array.isArray(data.settings.distCc)
           ? (data.settings.distCc.length?data.settings.distCc.join(', '):'nobody')
           : 'unchanged';
+        const reqNames=Array.isArray(data.settings.reqContacts)
+          ? REQ_CONTACTS.filter(function(c){ return data.settings.reqContacts.indexOf(c.key)>=0; }).map(function(c){ return c.label; }).join(', ')||'none'
+          : 'unchanged';
         if(await uiConfirm('This backup also carries the working preferences of the tool it came from, '
-          +'including who is copied on an issuance (CC: '+ccNames+').\n\nApply them to this browser?\n\n'
+          +'including who is copied on an issuance (CC: '+ccNames+') and which contacts are required before issuing ('+reqNames+').\n\nApply them to this browser?\n\n'
           +'Choose Cancel to restore the templates, drafts and audit history only and keep your own settings.')){
           settingsImport(data.settings);
         }
@@ -10019,7 +10049,7 @@ async function dashBulkIssue(ids){
   ids=Array.from(new Set((ids||[]).filter(Boolean)));
   if(!ids.length){ if(typeof uiAlert==='function') await uiAlert('Nothing is selected.'); else alert('Nothing is selected.'); return false; }
   const records=await Promise.all(ids.map(function(id){return draftGet(id);}));
-  const failures=[];
+  const failures=[]; let contactStop=false;
   records.forEach(function(rec,i){
     if(!rec){ failures.push(ids[i]+': draft no longer exists'); return; }
     const st=rec.status||'Draft', why=[];
@@ -10033,11 +10063,12 @@ async function dashBulkIssue(ids){
     /* Same rule as a single issuance, read from the same function, so a record
        cannot be issuable in bulk and not on its own. */
     const rq=dashDistRequired(rec);
-    if(rq.missing.length) why.push('no address for '+rq.missing.map(function(r){ return r.label; }).join(', '));
+    if(rq.missing.length){ contactStop=true; why.push('no address for '+dashContactLabels(rq.missing).join(', ')); }
     if(why.length) failures.push((rec.title||rec.id)+': '+why.join('; '));
   });
   if(failures.length){
-    const msg='Bulk issuance stopped. Nothing was issued. Correct these selected records first:\n\n• '+failures.join('\n• ');
+    const msg='Bulk issuance stopped. Nothing was issued. Correct these selected records first:\n\n• '+failures.join('\n• ')
+      +(contactStop?'\n\n'+REQ_CONTACT_WHERE:'');
     if(typeof uiAlert==='function') await uiAlert(msg); else alert(msg);
     await dashRenderCards(); return false;
   }
@@ -10065,6 +10096,8 @@ async function dashBulkIssue(ids){
       rec.dist=(rec.dist||[]).concat(rows);
       audit.push([rec.id,rec.title,'distributed',rows.map(function(x){return (x.party||'')+(x.to?' ('+x.to+')':'');}).join('; ')+' — bulk issuance']);
     } else audit.push([rec.id,rec.title,'issued-without-distribution','bulk issuance']);
+    const noted=dashContactLabels(dashDistRequired(rec).noted);
+    if(noted.length) audit.push([rec.id,rec.title,'issued-without-contact',noted.join('; ')+' — bulk issuance']);
     const spec254=((rec.workspace||{}).radios||{}).spec||'';
     if(spec254==='3b'){
       const rd=dd254ReviewDue(rec);
@@ -10158,14 +10191,13 @@ async function dashSetStatus(id,val){
       const _rq=dashDistRequired(rec);
       if(_rq.missing.length){
         rec.status=prev;
-        const _names=_rq.missing.map(function(r){ return r.label; });
+        const _names=dashContactLabels(_rq.missing);
         audLog(id,rec.title,'issue-blocked-no-recipient',_names.join('; '));
         alert('\u26d4 This DD-254 cannot be issued yet.\n\n'
           +_names.length+' required recipient'+(_names.length===1?' has':'s have')
           +' no e-mail address recorded:\n\n\u2022 '+_names.join('\n\u2022 ')
-          +'\n\nA DD Form 254 has to reach the facility receiving it, every location the work '
-          +'is performed at, the cognizant security office, and anyone written into Block 18f. '
-          +'Add the missing addresses on the form, then set the status again.');
+          +'\n\nAdd the missing address'+(_names.length===1?'':'es')+' on the form, then set the status again.\n\n'
+          +REQ_CONTACT_WHERE);
         await dashRenderCards(); return;
       }
       // Existing validation and approval holds continue to govern issuance.
@@ -10208,6 +10240,7 @@ async function dashSetStatus(id,val){
       } else {
         audLog(id,rec.title,'issued-without-distribution','');
       }
+      if(_rq.noted.length) audLog(id,rec.title,'issued-without-contact',dashContactLabels(_rq.noted).join('; '));
       /* Biennial review clock — DD Form 254 Instructions, Item 3b(3).
          Applies to REVISIONS ONLY. Anchored to the 3b revision date so that
          each new revision restarts the two-year clock. */
@@ -10487,79 +10520,117 @@ async function dashBatchSelected(){
   DASH.selected.clear();
   if(target&&DASH.batchClosed) DASH.batchClosed.delete(target.id);
   await dashRenderCards();
-  /* One DD-254 per prime (owner, 18 December 2026): checked as the batch is
+  /* One DD-254, not two (owner, 18 and 21 December 2026): checked as the batch is
      made, and offered again from the batch header for as long as it holds. */
   if(target) await dashBatchOverlapCheck(target.id,true);
 }
-/* ── ONE DD-254 PER PRIME: THE BATCH CHECK ─────────────────────────────────
+/* ── ONE DD-254, NOT TWO: THE BATCH CHECK ─────────────────────────
    Owner, 18 December 2026: "when I batch a batch of 254s, it would be nice if
    there was a way that it would validate if the task order's reference flow up
    to the same prime contract. So that way I only issue 1 254 instead of 2."
-   Chosen the same day: warn, and offer to cancel the extra requests; follow
-   each task order's coverage (an order set to have its own DD-254 is listed
-   but never flagged); and look beyond the batch at the prime's Issued DD-254.
+   Owner, 21 December 2026: "they should have the same task order number and
+   the same subcontractor solicitation number, while also the task order should
+   flow up to the same prime contract."
 
-   Within one batch, grouped by prime contract (Item 2a, compared the way the
-   template screen compares contract numbers): a prime-level request, and every
-   task order that runs under the prime's DD-254 or whose coverage was never
-   recorded, could all be covered by one DD-254. Two or more of them in the
-   batch is one too many; so is any of them when the prime already has an
-   Issued DD-254 outside the batch. Only a request that can still change
-   (Draft, Blocked, Ready to sign) is offered for cancelling, and nothing is
-   cancelled until the preparer presses the button. */
+   So one DD-254 covers two requests only when all three match: the task order
+   number, the subcontract or solicitation number, and the prime contract. An
+   Issued DD-254 outside the batch counts on the same terms. Only a request
+   that can still change (Draft, Blocked, Ready to sign) is offered for
+   cancelling, and nothing is cancelled until the preparer says so. */
 const DASH_OVERLAP_OPEN={'Draft':1,'Blocked':1,'Ready to sign':1};
-function dashOrderCoverage(prime,order){
-  try{
-    if(typeof ctOrderRows!=='function'||typeof ctOrderKey!=='function') return '';
-    const key=ctOrderKey(prime,order);
-    const o=ctOrderRows().filter(function(x){ return ctOrderKey(x.primeContract,x.number)===key; })[0];
-    return o?ctOrderCoverage(o):'';
-  }catch(e){ return ''; }
-}
 function dashKidsOf(drafts){
   const kids={};
   (drafts||[]).forEach(function(d){ if(d&&d.parentId) (kids[d.parentId]=kids[d.parentId]||[]).push(d); });
   return kids;
 }
-/* members: the batch's requests (chain roots). Returns one entry per prime
-   contract that has something to say, or [] when every request needs its own. */
+/* The numbers the check compares, as the contract screens compare them. Item 2b
+   takes a number or N/A, and N/A is an answer: neither is a subcontract. */
+function dashOverlapNums(rec){
+  const i=dashIdentity(rec), sub=ctContractKey(i.sub);
+  return {prime:i.prime,order:i.order,sub:i.sub,solicitation:i.solicitation,
+    pk:ctContractKey(i.prime),ok:ctContractKey(i.order),
+    sk:/^N\s*\/?\s*A$/.test(sub)?'N/A':sub,lk:ctContractKey(i.solicitation)};
+}
+/* Same subcontract or same solicitation number. A blank is not a number and
+   never matches; two N/As match unless the solicitations differ. */
+function dashOverlapSameRef(a,b){
+  if(a.lk&&a.lk===b.lk) return 'solicitation';
+  if(!a.sk||a.sk!==b.sk) return '';
+  if(a.sk==='N/A') return (a.lk&&b.lk)?'':'na';
+  return 'subcontract';
+}
+/* All three match: prime contract, task order, subcontract or solicitation. */
+function dashOverlapCovers(a,b){
+  return !!(a.pk&&a.pk===b.pk&&a.ok&&a.ok===b.ok&&dashOverlapSameRef(a,b));
+}
+/* members: the batch's requests (chain roots). Returns one entry per set of
+   requests one DD-254 could cover, or [] when every request needs its own.
+   Each item says which others in the set it covers. */
 function dashBatchOverlap(members,drafts,kids){
   kids=kids||dashKidsOf(drafts);
-  const inBatch={}, groups={}, order=[];
+  const inBatch={}, all=[];
   (members||[]).forEach(function(root){ dashBatchChain(root,kids,function(x){ inBatch[x.id]=1; }); });
   (members||[]).forEach(function(root){
     const r=dashBatchLive(root,kids), st=r.status||'Draft';
     if(st==='Cancelled'||st==='Skipped') return;
-    const idn=dashIdentity(r), pk=ctContractKey(idn.prime);
-    if(!pk) return;
-    if(!groups[pk]){ groups[pk]={prime:idn.prime,items:[]}; order.push(pk); }
-    const cov=idn.order?dashOrderCoverage(idn.prime,idn.order):'';
-    groups[pk].items.push({id:r.id,title:String(r.title||'Untitled draft'),order:idn.order,status:st,
-      open:!!DASH_OVERLAP_OPEN[st],cov:cov,flag:!idn.order||cov!=='order'});
+    const n=dashOverlapNums(r); if(!n.pk) return;
+    all.push({id:r.id,title:String(r.title||'Untitled draft'),n:n,order:n.order,status:st,open:!!DASH_OVERLAP_OPEN[st],flag:true});
   });
-  const out=[];
-  order.forEach(function(pk){
-    const g=groups[pk];
-    const flagged=g.items.filter(function(i){ return i.flag; });
-    /* The prime's newest Issued prime-level DD-254 outside the batch, not a
-       solicitation and not a Final (a Final closes the contract out). */
-    const issued=(drafts||[]).filter(function(d){
-      if(!d||inBatch[d.id]||d.status!=='Issued') return false;
-      const st=dashStageOf(d); if(st==='sol'||st==='final') return false;
-      const i=dashIdentity(d); return !i.order&&ctContractKey(i.prime)===pk;
-    }).sort(function(a,b){ return String(b.createdAt||'')<String(a.createdAt||'')?-1:1; })[0]||null;
-    if(flagged.length>=2||(issued&&flagged.length)){
-      out.push({prime:g.prime,key:pk,items:g.items,flagged:flagged,
-        issued:issued?{id:issued.id,title:String(issued.title||'Issued DD-254')}:null});
-    }
+  /* Issued DD-254s outside the batch, newest first: not a solicitation, and
+     not a Final, which closes the contract out. */
+  const issued=(drafts||[]).filter(function(d){
+    if(!d||inBatch[d.id]||d.status!=='Issued') return false;
+    const st=dashStageOf(d); return st!=='sol'&&st!=='final';
+  }).sort(function(a,b){ return String(b.createdAt||'')<String(a.createdAt||'')?-1:1; })
+    .map(function(d){ return {id:d.id,title:String(d.title||'Issued DD-254'),n:dashOverlapNums(d)}; });
+  const out=[], used={}, byIssued={};
+  all.forEach(function(it){
+    if(!it.open) return;
+    const by=issued.filter(function(d){ return dashOverlapCovers(d.n,it.n); })[0];
+    if(!by) return;
+    used[it.id]=1;
+    if(!byIssued[by.id]){ byIssued[by.id]={prime:by.n.prime,key:by.n.pk,items:[],issued:by}; out.push(byIssued[by.id]); }
+    byIssued[by.id].items.push(it);
+  });
+  /* The rest, joined wherever one covers another and one could be cancelled. */
+  const rest=all.filter(function(i){ return !used[i.id]; });
+  const linked=function(a,b){ return (b.open&&dashOverlapCovers(a.n,b.n))||(a.open&&dashOverlapCovers(b.n,a.n)); };
+  rest.forEach(function(start){
+    if(used[start.id]) return;
+    const set=[start]; used[start.id]=1;
+    for(let i=0;i<set.length;i++) rest.forEach(function(x){ if(!used[x.id]&&linked(set[i],x)){ used[x.id]=1; set.push(x); } });
+    if(set.length<2){ delete used[start.id]; return; }
+    set.sort(function(a,b){ return rest.indexOf(a)-rest.indexOf(b); });
+    out.push({prime:start.n.prime,key:start.n.pk,items:set,issued:null});
+  });
+  out.forEach(function(g){
+    g.items.forEach(function(a,ai){
+      a.covers=g.issued?[]:g.items.map(function(b,bi){ return (bi!==ai&&b.open&&dashOverlapCovers(a.n,b.n))?bi:-1; }).filter(function(i){ return i>=0; });
+    });
+    g.flagged=g.items.slice();
+  });
+  /* Others under the same prime are listed once, for context, never flagged. */
+  const told={};
+  out.forEach(function(g){
+    if(told[g.key]) return; told[g.key]=1;
+    all.forEach(function(i){ if(!used[i.id]&&i.n.pk===g.key) g.items.push(Object.assign({},i,{flag:false,covers:[]})); });
   });
   return out;
 }
-function dashOverlapCovNote(i){
-  if(!i.order) return 'the prime contract itself';
-  if(i.cov==='order') return 'task order '+i.order+' \u2014 set to have its own DD-254';
-  if(i.cov==='prime') return 'task order '+i.order+' \u2014 runs under the prime\u2019s DD-254';
-  return 'task order '+i.order+' \u2014 coverage not recorded';
+/* "subcontract SC-0042 - task order 0007" */
+function dashOverlapNote(i){
+  const n=i.n, ref=[];
+  if(n.sk&&n.sk!=='N/A') ref.push('subcontract '+n.sub);
+  if(n.lk) ref.push('solicitation '+n.solicitation);
+  if(!ref.length) ref.push(n.sk==='N/A'?'not a subcontract (N/A)':'no subcontract number');
+  ref.push(n.ok?'task order '+n.order:'no task order');
+  return ref.join(' \u00b7 ');
+}
+/* The reason written on a cancelled request: what covers it, and why. */
+function dashOverlapReason(kept,it){
+  const how=dashOverlapSameRef(kept.n,it.n);
+  const ref=how==='solicitation'?'solicitation '+it.n.solicitation:(how==='subcontract'?'subcontract '+it.n.sub:'neither is a subcontract');
+  return 'Not needed: covered by \u201c'+kept.title+'\u201d (prime contract '+it.n.prime+', '+(how==='na'?ref:'same '+ref)+', same task order '+it.n.order+'). Found by the batch check.';
 }
 /* The dialog. Resolves [{id,reason}] to cancel, or null. */
 function dashOverlapDialog(found){
@@ -10569,24 +10640,26 @@ function dashOverlapDialog(found){
     ov.id='dashOverlapDlg'; ov.className='ui-modal-ov';
     let h='<div class="ui-modal-box" role="dialog" aria-modal="true" aria-labelledby="ovTitle" aria-describedby="ovLead" style="max-width:640px;">'
       +'<div id="ovTitle" class="u-fs14 u-b u-ink u-mb2">\u26a0 One DD-254 may cover more than one of these requests</div>'
-      +'<div id="ovLead" class="u-fs12 u-muted u-mb10">These requests flow up to the same prime contract. Choose the one to keep; the others ticked below are cancelled, with the reason recorded. Nothing changes if you leave them.</div>';
+      +'<div id="ovLead" class="u-fs12 u-muted u-mb10">These requests have the same task order number and the same subcontract or solicitation number, under the same prime contract. Choose the one to keep; the others ticked below are cancelled, with the reason recorded. Nothing changes if you leave them.</div>';
     found.forEach(function(g,gi){
       h+='<fieldset class="u-bd u-r u-py6 u-px10 u-mb10"><legend class="u-fs125 u-b u-ink u-px4">Prime contract '+dashEsc(g.prime)+'</legend>';
       if(g.issued){
         h+='<div class="u-fs12 u-ok u-mb6">Already covered by the Issued DD-254 <b>'+dashEsc(g.issued.title)+'</b>.</div>';
       }
-      const keepable=g.flagged.filter(function(i){ return i.open||!g.issued; });
-      const dflt=g.issued?null:(g.flagged.filter(function(i){ return !i.order; })[0]||g.flagged.filter(function(i){ return !i.open; })[0]||g.flagged[0]);
+      /* Kept by default: the one that covers the most, then one that cannot be
+         cancelled anyway, then the first. */
+      const dflt=g.issued?null:g.flagged.slice().sort(function(a,b){
+        return (b.covers.length-a.covers.length)||((a.open?1:0)-(b.open?1:0))||(g.items.indexOf(a)-g.items.indexOf(b)); })[0];
       g.items.forEach(function(it,ii){
         const rid='ov_'+gi+'_'+ii;
-        const keep=!g.issued&&it.flag;
+        const keep=!g.issued&&it.flag&&it.covers.length>0;
         const canCancel=it.flag&&it.open;
         h+='<div class="u-flex u-g8 u-as u-py4 u-bb-dash">'
           +(keep?'<input type="radio" name="ovKeep_'+gi+'" id="'+rid+'_k" value="'+ii+'"'+(it===dflt?' checked':'')+' aria-label="Keep '+dashEsc(it.title)+'" class="u-mt4">'
                 :'<span style="width:13px;display:inline-block;"></span>')
-          +'<label for="'+(keep?rid+'_k':rid+'_c')+'" class="u-f1 u-fs125 u-ink">'+dashEsc(it.title)
-          +'<span class="u-fs12 u-muted" style="display:block;">'+dashEsc(dashOverlapCovNote(it))+' \u00b7 '+dashEsc(it.status)+'</span></label>'
-          +(canCancel?'<label class="u-fs12 u-flex u-g4 u-as"><input type="checkbox" id="'+rid+'_c" data-g="'+gi+'" data-i="'+ii+'" class="ov-cancel u-mt2"'+(it===dflt?'':' checked')+'>Cancel</label>'
+          +''+(keep||canCancel?'<label for="'+(keep?rid+'_k':rid+'_c')+'"':'<div')+' class="u-f1 u-fs125 u-ink">'+dashEsc(it.title)
+          +'<span class="u-fs12 u-muted" style="display:block;">'+dashEsc(dashOverlapNote(it))+' \u00b7 '+dashEsc(it.status)+'</span>'+(keep||canCancel?'</label>':'</div>')
+          +(canCancel?'<label class="u-fs12 u-flex u-g4 u-as"><input type="checkbox" id="'+rid+'_c" data-g="'+gi+'" data-i="'+ii+'" class="ov-cancel u-mt2"'+(g.issued?' checked':'')+' aria-label="Cancel '+dashEsc(it.title)+'">Cancel</label>'
                      :'<span class="u-fs12 u-muted">'+(it.flag?'cannot be cancelled here':'needs its own')+'</span>')
           +'</div>';
       });
@@ -10603,12 +10676,11 @@ function dashOverlapDialog(found){
         const k=ov.querySelector('input[name="ovKeep_'+gi+'"]:checked');
         g.items.forEach(function(it,ii){
           const c=ov.querySelector('#ov_'+gi+'_'+ii+'_c'); if(!c) return;
-          const kept=!!k&&+k.value===ii;
-          /* The one kept until now is ticked once it is not: switching which
-             request to keep swaps the two, rather than keeping both. */
-          if(c.disabled&&!kept) c.checked=true;
-          if(kept) c.checked=false;
-          c.disabled=kept;
+          if(g.issued) return;
+          /* Only what matches the kept request can go: never the kept one, nor
+             one that matches another request in the set but not this one. */
+          const can=!!k&&g.items[+k.value].covers.indexOf(ii)>=0;
+          c.checked=can; c.disabled=!can;
         });
       });
     };
@@ -10620,12 +10692,11 @@ function dashOverlapDialog(found){
       const picks=[];
       found.forEach(function(g,gi){
         const k=ov.querySelector('input[name="ovKeep_'+gi+'"]:checked');
-        const keptTitle=g.issued?g.issued.title:(k?g.items[+k.value].title:'');
+        const kept=g.issued||(k?g.items[+k.value]:null); if(!kept) return;
         g.items.forEach(function(it,ii){
           const c=ov.querySelector('#ov_'+gi+'_'+ii+'_c');
           if(!c||!c.checked||c.disabled) return;
-          picks.push({id:it.id,reason:'Not needed: covered by \u201c'+keptTitle+'\u201d, the DD-254 for prime contract '+g.prime
-            +(it.order?' (task order '+it.order+' runs under it)':'')+'. Found by the batch check: one DD-254 per prime contract.'});
+          picks.push({id:it.id,reason:dashOverlapReason(kept,it)});
         });
       });
       close(picks);
@@ -10658,7 +10729,7 @@ async function dashBatchOverlapCheck(batchId,quiet){
   const got=await dashBatchAll(batchId); if(!got) return null;
   const found=dashBatchOverlap(got.batch.members,got.drafts);
   if(!found.length){
-    if(!quiet&&typeof uiAlert==='function') await uiAlert('Every request in this batch needs its own DD-254: no two of them flow up to the same prime contract, and none is covered by a prime contract\u2019s Issued DD-254.');
+    if(!quiet&&typeof uiAlert==='function') await uiAlert('Every request in this batch needs its own DD-254: no two of them have the same task order number and the same subcontract or solicitation number under the same prime contract, and none matches an Issued DD-254 that way.');
     return 0;
   }
   const picks=await dashOverlapDialog(found);
@@ -10836,8 +10907,8 @@ function dashBatchHtml(b,members,all,kids,walkHtml,drafts){
     +'<span class="meta">'+all.length+' request'+(all.length===1?'':'s')+' · '+dashEsc(dashBatchCounts(all,kids))+shown+'</span>'
     +(held?'<span class="dash-badge err">✋ batch on hold</span>':'')
     +(function(){ const ov=drafts?dashBatchOverlap(all,drafts,kids):[]; if(!ov.length) return '';
-        return '<button type="button" class="dash-badge warn dash-ov-badge" onclick="dashBatchOverlapCheck(\''+id+'\')" title="Some requests in this batch flow up to the same prime contract, so one DD-254 may cover them. Review them">⚠ '
-          +ov.length+' prime contract'+(ov.length===1?'':'s')+' may need only one DD-254</button>'; })()
+        return '<button type="button" class="dash-badge warn dash-ov-badge" onclick="dashBatchOverlapCheck(\''+id+'\')" title="Some requests in this batch have the same prime contract, subcontract or solicitation number and task order, so one DD-254 may cover them. Review them">⚠ '
+          +ov.length+' set'+(ov.length===1?'':'s')+' of requests may need only one DD-254</button>'; })()
     +'<span class="sp"></span>'
     +'<button class="dash-btn" onclick="dashBatchSelect(\''+id+'\')" title="Select every request in this batch, to move, issue or export them">Select</button>'
     +'<button class="dash-btn" onclick="dashBatchRename(\''+id+'\')">Rename</button>'
@@ -20502,6 +20573,54 @@ function themeSet(v){
 function bkEveryGet(){ const n=parseInt(lsGet('dd254_bk_every','1'),10); return (isFinite(n)&&n>=1)?Math.min(n,50):1; }
 function bkEverySet(v){ const n=parseInt(v,10); lsPut('dd254_bk_every',(isFinite(n)&&n>=1)?Math.min(n,50):1); if(typeof bkStatus==='function') bkStatus(); return bkEveryGet(); }
 
+/* Contacts required before issuing (owner request, 21 December 2026).
+
+   The stop used to cover every contact that applied to a DD-254. An Item 8 FSO
+   was one of them, and the form asks for no such thing: its Item 8 wants the
+   location, a CAGE code and the security office, a government site usually has
+   no FSO at all, and the Item 18 instructions do not list one. So which gaps
+   stop an issue is the office's list, and Item 8 is the one that starts off.
+
+   'none' is stored for an empty list, because lsGet reads '' as never set and
+   would bring the defaults back. An unknown key is dropped, as in distRoles. */
+const REQ_CONTACTS=[
+  {key:'requestor',on:true,label:'Requestor',
+   help:'The person who asked for the DD-254.'},
+  {key:'fsoSub',on:true,label:'Item 7 FSO \u2014 receiving facility',
+   help:'Checked only when Item 7 names a subcontractor. The form\u2019s Item 18 instructions list this FSO as a recipient. Unticked, the form recommends the address instead of requiring it; a saved draft picks that up when you next open it.'},
+  {key:'fsoPerf',on:false,label:'Item 8 FSO \u2014 each performance location',
+   help:'The form doesn\u2019t ask for this contact, and a government site may not have one. Ticked, every location in Item 8 needs an FSO address.'},
+  {key:'cso',on:true,label:'Cognizant security office (DCSA)',
+   help:'An e-mail address in Item 6c, 7c or 8c. The form\u2019s Item 18 instructions list DCSA as a recipient.'},
+  {key:'other18f',on:true,label:'Block 18f \u2014 other as necessary',
+   help:'Checked only when Block 18f is ticked.'},
+];
+const REQ_CONTACTS_KEY='dd254_req_contacts';
+const REQ_CONTACT_WHERE='To change which contacts are required, open Manage \u2192 Settings and find \u201cContacts required before issuing\u201d.';
+function reqContactsGet(){
+  const raw=lsGet(REQ_CONTACTS_KEY,null);
+  if(raw===null) return REQ_CONTACTS.filter(function(c){ return c.on; }).map(function(c){ return c.key; });
+  const want=String(raw).split(',').map(function(x){ return x.trim(); });
+  return REQ_CONTACTS.map(function(c){ return c.key; }).filter(function(k){ return want.indexOf(k)>=0; });
+}
+function reqContactsSet(v){
+  const want=(Array.isArray(v)?v:String(v==null?'':v).split(',')).map(function(x){ return String(x||'').trim(); });
+  const keep=REQ_CONTACTS.map(function(c){ return c.key; }).filter(function(k){ return want.indexOf(k)>=0; });
+  lsPut(REQ_CONTACTS_KEY,keep.length?keep.join(','):'none');
+  return keep;
+}
+function reqContactOn(k){ return reqContactsGet().indexOf(k)>=0; }
+function reqContactToggle(k){
+  const c=REQ_CONTACTS.filter(function(x){ return x.key===k; })[0]; if(!c) return reqContactsGet();
+  const cur=reqContactsGet();
+  const out=reqContactsSet(cur.indexOf(k)>=0?cur.filter(function(x){ return x!==k; }):cur.concat([k]));
+  if(typeof audLog==='function') audLog('','','setting-changed','Contacts required before issuing: '+c.label+' \u2192 '+(out.indexOf(k)>=0?'required':'not required'));
+  if(typeof settingsRender==='function') settingsRender();
+  /* The panel was redrawn, so put the keyboard back where it was. */
+  const el=document.getElementById('reqCt_'+k); if(el) el.focus();
+  return out;
+}
+
 /* Who gets copied on an issuance.
 
    The people a DD-254 has to reach are not in this list and are not offered as
@@ -20852,6 +20971,9 @@ const SETTINGS_DEFS=[
   { key:'i13Rules', label:'Item 13 rules', type:'i13rules',
     help:'Your own checks on Item 13 wording, by stage, and if you choose only when Item 1a is a given level.  Each rule names some wording and says whether Item 13 must contain it or must not, on Solicitations, Originals, Revisions or Finals. A Warning shows with the recommendations and holds nothing. Blocking holds the DD-254 at Draft until the wording is fixed or the finding is set aside with a reason. Capital letters, extra spaces and curly quotes don’t matter. Every change is written to the audit log, and the rules travel in a Full Backup.',
     read:i13RulesGet, write:i13RulesSet },
+  { key:'reqContacts', label:'Contacts required before issuing', type:'contacts',
+    help:'A DD-254 can\u2019t be issued, alone or in bulk, until every contact ticked here has an e-mail address recorded. One you leave unticked never stops an issue; the issuance window just notes that it has no address. Every address that is recorded still goes on the To line. Applies to every DD-254, and each change is written to the audit log.',
+    read:reqContactsGet, write:reqContactsSet },
   { key:'distCc', label:'Who is copied on an issuance', type:'roles',
     help:'The requestor, the receiving facility\u2019s FSO, every performance-location FSO, the cognizant security office and anyone listed in Block 18f always receive the DD-254, so they are not listed here. Nor are FSOs you type in by hand, or managers you add with Add to CC: you already chose those on the form itself, and they are always copied. Below are the two the tool works out on its own. Applies to every DD-254.',
     read:distRolesGet, write:distRolesSet },
@@ -21041,13 +21163,23 @@ function settingsRender(){
       }
       h+='<p class="muted small set-example">Example: <code>'
         +settingsEsc(fnPreview())+'</code></p>';
+    } else if(d.type==='contacts'){
+      const on=d.read();
+      REQ_CONTACTS.forEach(function(c){
+        h+='<label class="set-check">'
+          +'<input type="checkbox" id="reqCt_'+c.key+'"'+(on.indexOf(c.key)>=0?' checked':'')
+          +' onchange="reqContactToggle(\''+c.key+'\')">'
+          +'<span><span class="set-check-name">'+settingsEsc(c.label)+'</span>'
+          +'<span class="muted small set-check-help">'+settingsEsc(c.help)+'</span></span></label>';
+      });
+      if(!on.length) h+='<div class="set-note warn">No contact is required. A DD-254 can be issued with no address recorded for anyone.</div>';
     } else if(d.type==='roles'){
       const on=d.read();
       h+='<div class="set-note">'
         +'<b>Always on the To line, never optional:</b> the requestor, the Item 7 FSO of the receiving '
         +'facility, every Item 8 performance-location FSO, the cognizant security office, and anyone '
-        +'listed in Block 18f. A DD-254 cannot be issued while one of those applies to it and has no '
-        +'address recorded. <b>Always on CC:</b> FSOs you type in by hand, and Item 18 managers you add '
+        +'listed in Block 18f, wherever an address is recorded. Which of them must have one is set above, '
+        +'under <b>Contacts required before issuing</b>. <b>Always on CC:</b> FSOs you type in by hand, and Item 18 managers you add '
         +'with <b>Add to CC</b> \u2014 you chose those on the form itself.</div>';
       DIST_ROLES.forEach(function(r){
         const is=on.indexOf(r.key)>=0;
