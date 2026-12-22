@@ -20,7 +20,7 @@
 -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DD254 Interactive v3.5.1</title>
+<title>DD254 Interactive v3.5.2</title>
 <style id="sf328Design">
 /* ── THE STYLESHEET ── v3.0.0
    Every rule the page uses, in one place: SF-328's tokens, the base and form
@@ -2193,14 +2193,14 @@ function i13PastePlain(e){
 /* The single version of record. Section banners used to carry the release they
    were written in, which read like competing version declarations; they were
    only ever history and have been removed. */
-const TOOL_VERSION='2.193';
+const TOOL_VERSION='2.194';
 /* The release name had a second, hand-typed copy in the header markup and it
    drifted: v1.14.0 shipped announcing itself as v1.12.0 on the one line a
    reviewer compares against the download. The header now renders from this
    constant, and make_build_facts.py refuses a build whose title, filename or any
    literal release string disagrees with it. The OMB expiry belongs to the
    form's information collection, so it sits beside the OMB number instead. */
-const RELEASE_VERSION='3.5.1';
+const RELEASE_VERSION='3.5.2';
 function releaseLabel(){ return 'DD254 Interactive v'+RELEASE_VERSION; }
 document.getElementById('toolVer').textContent='Tool v'+TOOL_VERSION;
 document.getElementById('releaseVer').textContent=releaseLabel();
@@ -10532,8 +10532,14 @@ async function dashBatchSelected(){
    the same subcontractor solicitation number, while also the task order should
    flow up to the same prime contract."
 
-   So one DD-254 covers two requests only when all three match: the task order
-   number, the subcontract or solicitation number, and the prime contract. An
+   Later that day, two solicitations for different task orders under one prime
+   drew no warning: "these 2 task orders flow up the same 254". Chosen: require
+   the same subcontract or solicitation number; the task orders may differ.
+
+   So one DD-254 covers two requests when they share the prime contract and the
+   subcontract or solicitation number, and they are either for the same task
+   order or both under the prime's DD-254. An order with its own DD-254 is never
+   matched with a different order. The type of DD-254 makes no difference. An
    Issued DD-254 outside the batch counts on the same terms. Only a request
    that can still change (Draft, Blocked, Ready to sign) is offered for
    cancelling, and nothing is cancelled until the preparer says so. */
@@ -10545,9 +10551,13 @@ function dashKidsOf(drafts){
 }
 /* The numbers the check compares, as the contract screens compare them. Item 2b
    takes a number or N/A, and N/A is an answer: neither is a subcontract. */
-function dashOverlapNums(rec){
+function dashOverlapNums(rec,ownOrders){
   const i=dashIdentity(rec), sub=ctContractKey(i.sub);
+  /* own: this DD-254 is for its order alone, by the box beside Item 2 or by the
+     order's coverage on the template screen. */
+  const boxed=!!((((rec||{}).workspace||{}).checks)||{}).iStandalone;
   return {prime:i.prime,order:i.order,sub:i.sub,solicitation:i.solicitation,
+    own:!!i.order&&(boxed||!!(ownOrders&&ownOrders[ctOrderKey(i.prime,i.order)])),
     pk:ctContractKey(i.prime),ok:ctContractKey(i.order),
     sk:/^N\s*\/?\s*A$/.test(sub)?'N/A':sub,lk:ctContractKey(i.solicitation)};
 }
@@ -10559,21 +10569,33 @@ function dashOverlapSameRef(a,b){
   if(a.sk==='N/A') return (a.lk&&b.lk)?'':'na';
   return 'subcontract';
 }
-/* All three match: prime contract, task order, subcontract or solicitation. */
-function dashOverlapCovers(a,b){
-  return !!(a.pk&&a.pk===b.pk&&a.ok&&a.ok===b.ok&&dashOverlapSameRef(a,b));
+/* The orders set to have their own DD-254, read once for a whole check. */
+function dashOverlapOwnOrders(){
+  const own={};
+  try{ ctOrderRows().forEach(function(o){ if(ctOrderCoverage(o)==='order') own[ctOrderKey(o.primeContract,o.number)]=1; }); }catch(e){}
+  return own;
 }
+/* Why one DD-254 covers both: 'order' (the same task order), 'prime' (both run
+   under the prime's DD-254, on a number they share; N/A is not one), or ''. */
+function dashOverlapWhy(a,b){
+  if(!a.pk||a.pk!==b.pk) return '';
+  const ref=dashOverlapSameRef(a,b); if(!ref) return '';
+  if(a.ok&&a.ok===b.ok) return 'order';
+  return (ref!=='na'&&!a.own&&!b.own)?'prime':'';
+}
+function dashOverlapCovers(a,b){ return !!dashOverlapWhy(a,b); }
 /* members: the batch's requests (chain roots). Returns one entry per set of
    requests one DD-254 could cover, or [] when every request needs its own.
    Each item says which others in the set it covers. */
 function dashBatchOverlap(members,drafts,kids){
   kids=kids||dashKidsOf(drafts);
-  const inBatch={}, all=[];
+  const inBatch={}, all=[], own=dashOverlapOwnOrders();
   (members||[]).forEach(function(root){ dashBatchChain(root,kids,function(x){ inBatch[x.id]=1; }); });
   (members||[]).forEach(function(root){
     const r=dashBatchLive(root,kids), st=r.status||'Draft';
-    if(st==='Cancelled'||st==='Skipped') return;
-    const n=dashOverlapNums(r); if(!n.pk) return;
+    /* A Final closes the contract out: it covers nothing and is not a copy. */
+    if(st==='Cancelled'||st==='Skipped'||dashStageOf(r)==='final') return;
+    const n=dashOverlapNums(r,own); if(!n.pk) return;
     all.push({id:r.id,title:String(r.title||'Untitled draft'),n:n,order:n.order,status:st,open:!!DASH_OVERLAP_OPEN[st],flag:true});
   });
   /* Issued DD-254s outside the batch, newest first: not a solicitation, and
@@ -10582,7 +10604,7 @@ function dashBatchOverlap(members,drafts,kids){
     if(!d||inBatch[d.id]||d.status!=='Issued') return false;
     const st=dashStageOf(d); return st!=='sol'&&st!=='final';
   }).sort(function(a,b){ return String(b.createdAt||'')<String(a.createdAt||'')?-1:1; })
-    .map(function(d){ return {id:d.id,title:String(d.title||'Issued DD-254'),n:dashOverlapNums(d)}; });
+    .map(function(d){ return {id:d.id,title:String(d.title||'Issued DD-254'),n:dashOverlapNums(d,own)}; });
   const out=[], used={}, byIssued={};
   all.forEach(function(it){
     if(!it.open) return;
@@ -10623,14 +10645,16 @@ function dashOverlapNote(i){
   if(n.sk&&n.sk!=='N/A') ref.push('subcontract '+n.sub);
   if(n.lk) ref.push('solicitation '+n.solicitation);
   if(!ref.length) ref.push(n.sk==='N/A'?'not a subcontract (N/A)':'no subcontract number');
-  ref.push(n.ok?'task order '+n.order:'no task order');
+  ref.push(n.ok?'task order '+n.order+(n.own?', with its own DD-254':', under the prime\u2019s DD-254'):'the prime contract itself');
   return ref.join(' \u00b7 ');
 }
 /* The reason written on a cancelled request: what covers it, and why. */
 function dashOverlapReason(kept,it){
   const how=dashOverlapSameRef(kept.n,it.n);
   const ref=how==='solicitation'?'solicitation '+it.n.solicitation:(how==='subcontract'?'subcontract '+it.n.sub:'neither is a subcontract');
-  return 'Not needed: covered by \u201c'+kept.title+'\u201d (prime contract '+it.n.prime+', '+(how==='na'?ref:'same '+ref)+', same task order '+it.n.order+'). Found by the batch check.';
+  return 'Not needed: covered by \u201c'+kept.title+'\u201d (prime contract '+it.n.prime+', '+(how==='na'?ref:'same '+ref)+', '
+    +(dashOverlapWhy(kept.n,it.n)==='order'?'same task order '+it.n.order
+      :(it.n.ok?'task order '+it.n.order+' runs under the prime\u2019s DD-254':'both are under the prime\u2019s DD-254'))+'). Found by the batch check.';
 }
 /* The dialog. Resolves [{id,reason}] to cancel, or null. */
 function dashOverlapDialog(found){
@@ -10640,16 +10664,16 @@ function dashOverlapDialog(found){
     ov.id='dashOverlapDlg'; ov.className='ui-modal-ov';
     let h='<div class="ui-modal-box" role="dialog" aria-modal="true" aria-labelledby="ovTitle" aria-describedby="ovLead" style="max-width:640px;">'
       +'<div id="ovTitle" class="u-fs14 u-b u-ink u-mb2">\u26a0 One DD-254 may cover more than one of these requests</div>'
-      +'<div id="ovLead" class="u-fs12 u-muted u-mb10">These requests have the same task order number and the same subcontract or solicitation number, under the same prime contract. Choose the one to keep; the others ticked below are cancelled, with the reason recorded. Nothing changes if you leave them.</div>';
+      +'<div id="ovLead" class="u-fs12 u-muted u-mb10">These requests have the same prime contract and the same subcontract or solicitation number, and they are for the same task order or run under the prime\u2019s DD-254. Choose the one to keep; the others ticked below are cancelled, with the reason recorded. Nothing changes if you leave them.</div>';
     found.forEach(function(g,gi){
       h+='<fieldset class="u-bd u-r u-py6 u-px10 u-mb10"><legend class="u-fs125 u-b u-ink u-px4">Prime contract '+dashEsc(g.prime)+'</legend>';
       if(g.issued){
         h+='<div class="u-fs12 u-ok u-mb6">Already covered by the Issued DD-254 <b>'+dashEsc(g.issued.title)+'</b>.</div>';
       }
       /* Kept by default: the one that covers the most, then one that cannot be
-         cancelled anyway, then the first. */
+         cancelled anyway, then one for the prime itself, then the first. */
       const dflt=g.issued?null:g.flagged.slice().sort(function(a,b){
-        return (b.covers.length-a.covers.length)||((a.open?1:0)-(b.open?1:0))||(g.items.indexOf(a)-g.items.indexOf(b)); })[0];
+        return (b.covers.length-a.covers.length)||((a.open?1:0)-(b.open?1:0))||((a.n.ok?1:0)-(b.n.ok?1:0))||(g.items.indexOf(a)-g.items.indexOf(b)); })[0];
       g.items.forEach(function(it,ii){
         const rid='ov_'+gi+'_'+ii;
         const keep=!g.issued&&it.flag&&it.covers.length>0;
@@ -10729,7 +10753,7 @@ async function dashBatchOverlapCheck(batchId,quiet){
   const got=await dashBatchAll(batchId); if(!got) return null;
   const found=dashBatchOverlap(got.batch.members,got.drafts);
   if(!found.length){
-    if(!quiet&&typeof uiAlert==='function') await uiAlert('Every request in this batch needs its own DD-254: no two of them have the same task order number and the same subcontract or solicitation number under the same prime contract, and none matches an Issued DD-254 that way.');
+    if(!quiet&&typeof uiAlert==='function') await uiAlert('Every request in this batch needs its own DD-254: no two of them share a prime contract and a subcontract or solicitation number while being for the same task order or running under the prime\u2019s DD-254, and none matches an Issued DD-254 that way.');
     return 0;
   }
   const picks=await dashOverlapDialog(found);
@@ -10907,7 +10931,7 @@ function dashBatchHtml(b,members,all,kids,walkHtml,drafts){
     +'<span class="meta">'+all.length+' request'+(all.length===1?'':'s')+' · '+dashEsc(dashBatchCounts(all,kids))+shown+'</span>'
     +(held?'<span class="dash-badge err">✋ batch on hold</span>':'')
     +(function(){ const ov=drafts?dashBatchOverlap(all,drafts,kids):[]; if(!ov.length) return '';
-        return '<button type="button" class="dash-badge warn dash-ov-badge" onclick="dashBatchOverlapCheck(\''+id+'\')" title="Some requests in this batch have the same prime contract, subcontract or solicitation number and task order, so one DD-254 may cover them. Review them">⚠ '
+        return '<button type="button" class="dash-badge warn dash-ov-badge" onclick="dashBatchOverlapCheck(\''+id+'\')" title="Some requests in this batch have the same prime contract and the same subcontract or solicitation number, and one DD-254 may cover them. Review them">⚠ '
           +ov.length+' set'+(ov.length===1?'':'s')+' of requests may need only one DD-254</button>'; })()
     +'<span class="sp"></span>'
     +'<button class="dash-btn" onclick="dashBatchSelect(\''+id+'\')" title="Select every request in this batch, to move, issue or export them">Select</button>'
