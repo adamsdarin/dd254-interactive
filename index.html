@@ -20,7 +20,7 @@
 -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DD254 Interactive v3.5.3</title>
+<title>DD254 Interactive v3.6.0</title>
 <style id="sf328Design">
 /* ── THE STYLESHEET ── v3.0.0
    Every rule the page uses, in one place: SF-328's tokens, the base and form
@@ -963,6 +963,7 @@ table.sum td:first-child{width:30%;color:var(--muted)}
 .u-fill-warn.u-fill-warn{background:var(--warn);color:var(--card)}
 .u-cui.u-cui{color:var(--mark-cui)}
 .u-err.u-err{color:var(--err)}
+.dlg-box input[aria-invalid="true"]{border-color:var(--err);box-shadow:0 0 0 1px var(--err)}
 .u-info.u-info{color:var(--info)}
 .u-ink.u-ink{color:var(--ink)}
 .u-muted.u-muted{color:var(--muted)}
@@ -1498,11 +1499,16 @@ button.dash-tile{cursor:pointer}
 <div class="hint">GCA enters when issuing to prime. Prime enters when issuing to sub. Required if 2b is filled.</div>
 <div class="alert alert-r u-b" id="a2aClosed" role="alert"></div>
 <label class="sub-lbl u-mt8" for="iEffort">Task Order / BPA / Delivery Order Number <span class="u-n u-muted">(optional)</span></label>
-<input type="text" id="iEffort" placeholder="Task order, BPA call, delivery order…" oninput="supSync()" autocomplete="off" style="border-style:dashed;">
-<label class="u-fs12 u-mt6" style="display:block;">Order type <select id="iOrderType" onchange="run()" class="u-fs12" style="width:170px;"><option>Task Order</option><option>BPA</option><option>Delivery Order</option></select></label><div id="ctSourceBanner" class="u-fs12 u-bg-info u-bd u-p8 u-r u-mt6" style="display:none;"></div>
-<div class="hint">Not a box on the DD Form 254 — there is no Item 2 field for it. Entering a number writes <em>“This is in support of effort …”</em> at the top of Item 13, which is where the form instructions say these numbers belong. Clearing it removes that line.</div>
+<input type="text" id="iEffort" placeholder="Task order, BPA call, delivery order…" oninput="ordChanged()" autocomplete="off" style="border-style:dashed;">
+<label class="u-fs12 u-mt6" style="display:block;">Order type <select id="iOrderType" onchange="ordChanged()" class="u-fs12" style="width:170px;"><option>Task Order</option><option>BPA</option><option>Delivery Order</option></select></label>
+<div id="iEffortRows"></div>
+<textarea id="iEffortMore" aria-label="Further task orders on this DD-254" style="display:none;" tabindex="-1"></textarea>
+<button type="button" id="iEffortAdd" class="btn small u-mt6" onclick="ordAddRow()">+ Add another task order</button>
+<div id="iEffortNote" role="status" class="u-fs12 u-warn u-mt4"></div>
+<div id="ctSourceBanner" class="u-fs12 u-bg-info u-bd u-p8 u-r u-mt6" style="display:none;"></div>
+<div class="hint">Not a box on the DD Form 254 — there is no Item 2 field for it. Entering a number writes <em>“This is in support of effort …”</em> at the top of Item 13, which is where the form instructions say these numbers belong. With more than one, the line names every order. Clearing them removes that line.</div>
 <label class="u-flex u-as u-g6 u-mt6 u-fs12 u-b u-info u-ptr"><input type="checkbox" id="iStandalone" onchange="if(typeof supSync==='function')supSync();run()" class="u-mt2 u-fnone"><span>This outgoing DD Form 254 is specific to the order above</span></label>
-<div class="hint">When ticked, the exported Block 2a reads <em>&lt;prime contract number&gt; | &lt;order type&gt; &lt;number&gt;</em>. The field above keeps the bare contract number, so the 17-character check and the export filename are unaffected. The Item 13 reference line still appears.</div>
+<div class="hint">When ticked, the exported Block 2a reads <em>&lt;prime contract number&gt; | &lt;order type&gt; &lt;number&gt;</em>. The field above keeps the bare contract number, so the 17-character check and the export filename are unaffected. The Item 13 line is left out, because Block 2a names the order. With more than one order this does not apply: Block 2a gives the contract number only and Item 13 names every order.</div>
 <label class="sub-lbl u-mt8" for="i2b"><span class="sub-ltr">2b</span> Subcontract Number</label>
 <input type="text" id="i2b" placeholder="Subcontract number (prime-to-sub only)" oninput="run()">
 <div class="alert alert-r" id="a2bNeedsa">⚠️ <strong>REQUIRED:</strong> If 2b (subcontract) is filled, 2a (prime contract number) must also be filled.</div>
@@ -2193,14 +2199,14 @@ function i13PastePlain(e){
 /* The single version of record. Section banners used to carry the release they
    were written in, which read like competing version declarations; they were
    only ever history and have been removed. */
-const TOOL_VERSION='2.195';
+const TOOL_VERSION='2.196';
 /* The release name had a second, hand-typed copy in the header markup and it
    drifted: v1.14.0 shipped announcing itself as v1.12.0 on the one line a
    reviewer compares against the download. The header now renders from this
    constant, and make_build_facts.py refuses a build whose title, filename or any
    literal release string disagrees with it. The OMB expiry belongs to the
    form's information collection, so it sits beside the OMB number instead. */
-const RELEASE_VERSION='3.5.3';
+const RELEASE_VERSION='3.6.0';
 function releaseLabel(){ return 'DD254 Interactive v'+RELEASE_VERSION; }
 document.getElementById('toolVer').textContent='Tool v'+TOOL_VERSION;
 document.getElementById('releaseVer').textContent=releaseLabel();
@@ -4322,9 +4328,11 @@ function collect254Data(draft){
      Only the exported value is combined. The form field keeps the bare
      contract number, which is what the FAR 4.1603 length check reads and what
      names the exported file, so neither is disturbed. The Item 13 reference
-     line is unaffected and still appears. */
-  if(gc('iStandalone') && v.i2a && gv('iEffort')){
-    v.i2a = v.i2a + ' | ' + ctOrderType(gv('iOrderType')) + ' ' + gv('iEffort');
+     line gives way to it (supWant). With several orders Block 2a stays bare
+     and Item 13 names them all. */
+  const only=ordLive();
+  if(gc('iStandalone') && v.i2a && only.length===1){
+    v.i2a = v.i2a + ' | ' + ordNames(only);
   }
   v.dist18f_other=gc('dist18f')?((document.querySelector('#dist18fRev input')||{}).value||''):'';
   const cIds=['c10a','c10b','c10c','c10d','c10e1','c10e2','c10f','c10g','c10h','c10i','c10j','c10k','c11a','c11b','c11c','c11d','c11e','c11f','c11g','c11h','c11i','c11j','c11k','c11l','c11m','dist18a','dist18b','dist18c','dist18d','dist18e','dist18f'];
@@ -5530,7 +5538,159 @@ let SUP_LAST='';
 /* The revision summary region (v1.15.4) is declared beside SUP_LAST because
    i13HeadOffset reads both; the rest of it lives with the other rsum* routines. */
 let RSUM_LAST='';
-function supNum(){ const e=document.getElementById('iEffort'); return e?String(e.value||'').trim():''; }
+/* ── SEVERAL TASK ORDERS ON ONE DD-254 (v3.6.0) ───────────────────
+   Owner, 29 December 2026: "in the workflow we allow someone to add multiple
+   task orders to a dd-254 and the batch check is a secondary check", and "I
+   don't want the copy to spawn, I want the text up here in Block 13".
+
+   The first order stays where it has always been, in iEffort and iOrderType,
+   so a DD-254 saved by an earlier version means what it meant. Further orders
+   are kept in iEffortMore, one to a line as "Task Order 0008", and everything
+   that asks which orders a DD-254 is for asks ordList. */
+function ordKey(v){ return String(v==null?'':v).trim().toUpperCase(); }
+function ordParse(text){
+  return String(text==null?'':text).split(/\r?\n/).map(function(l){
+    l=l.trim(); if(!l) return null;
+    const m=/^(Task Order|BPA|Delivery Order)\s+(\S.*)$/.exec(l);
+    return m?{type:m[1],number:m[2].trim()}:{type:'Task Order',number:l};
+  }).filter(Boolean);
+}
+function ordFormat(list){
+  return (list||[]).filter(function(o){ return o&&String(o.number||'').trim(); })
+    .map(function(o){ return ctOrderType(o.type)+' '+String(o.number).trim(); }).join('\n');
+}
+/* Every order, the first one first, each number once. */
+function ordList(texts,selects){
+  const out=[], seen={};
+  const add=function(o){
+    const num=String(o.number==null?'':o.number).trim(), k=ordKey(num);
+    if(!k||seen[k]) return; seen[k]=1; out.push({type:ctOrderType(o.type),number:num});
+  };
+  add({type:(selects||{}).iOrderType,number:(texts||{}).iEffort});
+  ordParse((texts||{}).iEffortMore).forEach(add);
+  return out;
+}
+function ordLive(){
+  const v=function(id){ const e=document.getElementById(id); return e?String(e.value||''):''; };
+  return ordList({iEffort:v('iEffort'),iEffortMore:v('iEffortMore')},{iOrderType:v('iOrderType')});
+}
+/* The same question of a stored record. The dashboard's own copy of the first
+   number wins over the form's, as it does in dashIdentity. */
+function ordOf(rec){
+  const ws=(rec&&rec.workspace)||{}, tx=ws.texts||{}, id=((rec&&rec.meta)||{}).identity||{};
+  return ordList({iEffort:id.order||tx.iEffort,iEffortMore:tx.iEffortMore},ws.selects);
+}
+function ordNumbers(list){ return (list||[]).map(function(o){ return o.number; }); }
+function ordAnd(names){
+  return names.length<2?(names[0]||''):names.slice(0,-1).join(', ')+' and '+names[names.length-1];
+}
+function ordNames(list){ return ordAnd((list||[]).map(function(o){ return o.type+' '+o.number; })); }
+/* What to say beside the list: a number typed twice, or an order that the
+   template screen says has a DD-254 of its own. Neither stops anything. */
+function ordNoteFor(first,rows,prime){
+  const out=[], seen={}, all=[first].concat(rows||[]).filter(function(o){ return o&&ordKey(o.number); });
+  if(all.length<2) return '';
+  all.forEach(function(o){
+    const k=ordKey(o.number);
+    if(seen[k]){ if(seen[k]===1) out.push(o.number+' is listed twice; Block 13 names it once.'); seen[k]=2; return; }
+    seen[k]=1;
+    if(dd254OrderStandalone(prime,o.number)) out.push(o.type+' '+o.number+' is set to have its own DD-254 on the template screen. Keep it here only if this DD-254 covers it too.');
+  });
+  return out.join(' ');
+}
+/* The rows for the orders after the first. Used by the form and by the create
+   and edit dialogs, so they cannot come to behave differently. */
+function ordRowEl(o,changed){
+  const d=document.createElement('div'); d.className='ord-row u-flex u-g6 u-ac u-mt6';
+  d.innerHTML='<select aria-label="Type of this further order" class="u-fs12" style="width:120px;flex:none;">'
+      +CT_ORDER_TYPES.map(function(t){ return '<option'+(t===ctOrderType(o&&o.type)?' selected':'')+'>'+t+'</option>'; }).join('')+'</select>'
+    +'<input type="text" aria-label="Number of this further order" placeholder="Number" autocomplete="off" class="u-f1" style="min-width:0;">'
+    +'<button type="button" class="btn small" style="flex:none;">Remove</button>';
+  const i=d.querySelector('input'); i.value=String((o&&o.number)||'');
+  i.oninput=changed; d.querySelector('select').onchange=changed;
+  d.querySelector('button').onclick=function(){
+    const next=d.nextElementSibling||d.previousElementSibling, host=d.parentNode;
+    d.remove(); changed();
+    const f=(next&&next.querySelector('input'))||(host&&host.parentNode&&host.parentNode.querySelector('.ord-add,#iEffortAdd'));
+    if(f&&f.focus) f.focus();
+  };
+  return d;
+}
+function ordRowsRead(host){
+  return Array.prototype.map.call(host?host.querySelectorAll('.ord-row'):[],function(d){
+    return {type:d.querySelector('select').value,number:String(d.querySelector('input').value||'').trim()};
+  });
+}
+function ordAddRow(){
+  const host=document.getElementById('iEffortRows'); if(!host) return;
+  const d=ordRowEl(null,ordChanged); host.appendChild(d); d.querySelector('input').focus();
+}
+/* The form's rows, drawn from what is stored. */
+function ordPaint(){
+  const host=document.getElementById('iEffortRows'), more=document.getElementById('iEffortMore'); if(!host||!more) return;
+  host.innerHTML=''; ordParse(more.value).forEach(function(o){ host.appendChild(ordRowEl(o,ordChanged)); });
+  const box=document.getElementById('iStandalone'); if(box) box.disabled=ordLive().length>1;
+  ordNotePaint();
+}
+function ordNotePaint(){
+  const note=document.getElementById('iEffortNote'); if(!note) return;
+  note.textContent=ordNoteFor({type:ctGv('iOrderType'),number:ctGv('iEffort')},ordRowsRead(document.getElementById('iEffortRows')),ctGv('i2a'));
+}
+/* The box that puts the order in Item 2a, when the number of orders changes:
+   off with several, that order's own coverage when one is left, and null for
+   leave it as it is. */
+function ordBoxFor(had,now,prime){
+  if(now.length>1) return false;
+  return (now.length===1&&had.length!==1)?dd254OrderStandalone(prime,now[0].number):null;
+}
+/* Anything about the orders changed on the form: store it, then bring the
+   line in Block 13 into step. With several orders Item 2a cannot carry "the"
+   order, so the box that puts it there is out of use; back at one, it follows
+   that order's coverage again. */
+function ordChanged(){
+  const host=document.getElementById('iEffortRows'), more=document.getElementById('iEffortMore');
+  if(host&&more) more.value=ordFormat(ordRowsRead(host));
+  const list=ordLive(), many=list.length>1, box=document.getElementById('iStandalone');
+  if(box){
+    if(many) box.checked=false;
+    else if(box.disabled) box.checked=list.length?dd254OrderStandalone(ctGv('i2a'),list[0].number):false;
+    box.disabled=many;
+  }
+  ordNotePaint();
+  supSync();
+}
+/* Add orders to a DD-254 that already exists, and name them in its Block 13.
+   Nothing is copied and nothing is spawned. Returns the orders that were new
+   to it, or null when the record is gone. */
+async function dashOrdersAdd(id,adds){
+  const rec=await draftGet(id); if(!rec) return null;
+  const have=ordOf(rec), seen={}; have.forEach(function(o){ seen[ordKey(o.number)]=1; });
+  const fresh=ordList({iEffortMore:ordFormat(adds)}).filter(function(o){ return !seen[ordKey(o.number)]; });
+  if(!fresh.length) return [];
+  const ws=rec.workspace=rec.workspace||{texts:{},checks:{},radios:{},selects:{},perf:[]};
+  ws.texts=ws.texts||{}; ws.checks=ws.checks||{}; ws.selects=ws.selects||{};
+  const was=supWant(have,!!ws.checks.iStandalone), all=have.concat(fresh);
+  ws.texts.iEffort=all[0].number; ws.selects.iOrderType=all[0].type;
+  ws.texts.iEffortMore=ordFormat(all.slice(1));
+  const box2a=ordBoxFor(have,all,ws.texts.i2a); if(box2a!=null) ws.checks.iStandalone=box2a;
+  if(rec.meta&&rec.meta.identity) rec.meta.identity.order=all[0].number;
+  const want=supWant(all,!!ws.checks.iStandalone);
+  ws.texts.item13=supReplace(ws.texts.item13,was,want);
+  rec.updatedAt=new Date().toISOString();
+  /* The form may still hold this record, and its next autosave writes what the
+     fields say. */
+  if(DASH.current===id){
+    [['iEffort','texts'],['iEffortMore','texts'],['item13','texts'],['iOrderType','selects']].forEach(function(p){
+      const e=document.getElementById(p[0]); if(e) e.value=ws[p[1]][p[0]];
+    });
+    const box=document.getElementById('iStandalone'); if(box) box.checked=!!ws.checks.iStandalone;
+    SUP_LAST=want; ordPaint();
+    if(typeof run==='function') run();
+  }
+  await draftPut(rec);
+  audLog(id,rec.title,'task-orders-added',ordNames(fresh)+' \u2014 named in Item 13'+(DASH_LOCKED[rec.status]?'; the DD-254 was already '+rec.status:''));
+  return fresh;
+}
 function supLineFor(order){ order=String(order==null?'':order).trim(); return order?('This is in support of effort '+order+'.'):''; }
 /* REQ-06 again, from the other side. The line exists because a task order
    running under its prime's DD-254 has nowhere else to be named: the form has
@@ -5538,14 +5698,23 @@ function supLineFor(order){ order=String(order==null?'':order).trim(); return or
    A task order with a DD-254 OF ITS OWN is named on the face of the form -
    Item 2a carries the prime and the order together - so the line would be the
    same fact stated twice, and the preparer was deleting it by hand. */
-function supWant(order,standalone){ return standalone?'':supLineFor(order); }
+/* One order reads as it always has. Several are named with what each one is:
+   the Instructions, Item 2, ask for a description beside each number. */
+function supLineForList(list){
+  return list.length>1?('This is in support of the following efforts: '+ordNames(list)+'.'):supLineFor(list.length?list[0].number:'');
+}
+/* order: one number, or a list from ordList. */
+function supWant(order,standalone){
+  const list=Array.isArray(order)?order:ordList({iEffort:order});
+  return (standalone&&list.length<2)?'':supLineForList(list);
+}
 function supStandalone(){ const c=document.getElementById('iStandalone'); return !!(c&&c.checked); }
-function supBuild(){ return supWant(supNum(),supStandalone()); }
+function supBuild(){ return supWant(ordLive(),supStandalone()); }
 /* The line as an operation on text, so the open form and a stored workspace
    cannot disagree about it. Anchored at the start, which is the region the tool
    owns: a copy the preparer has moved down the block is their text now and is
    left where it is. */
-const SUP_HEAD=/^This is in support of effort [^\n]*\.[ \t]*(?:\n+|$)/;
+const SUP_HEAD=/^This is in support of (?:effort |the following efforts: )[^\n]*\.[ \t]*(?:\n+|$)/;
 function supText(text,want){
   let v=String(text==null?'':text).replace(SUP_HEAD,'').replace(/^\s+/,'');
   if(!want) return v;
@@ -5574,26 +5743,26 @@ function i13HeadOffset(text){
   }
   return at;
 }
+/* text with the line the tool last wrote (last) replaced by the one wanted
+   now, wherever in the block that line stands. */
+function supReplace(text,last,want){
+  let v=String(text==null?'':text);
+  if(last && v.indexOf(last)>=0){
+    const i=v.indexOf(last);
+    if(want) return v.slice(0,i)+want+v.slice(i+last.length);
+    return (v.slice(0,i)+v.slice(i+last.length)).replace(/^\s+/,'').replace(/\n{3,}/g,'\n\n');
+  }
+  /* No line the tool recognises as its own. Either it was never written -
+     which is how a DD-254 generated from the order repository ended up with
+     a filled order field and a silent Item 13 - or the one at the head was
+     written for an earlier order number, or while the order had its own
+     DD-254. All three are the head region, so all three are replaced. */
+  return supText(v,want);
+}
 function supSync(){
   const el=document.getElementById('item13'); if(!el) return;
   const want=supBuild();
-  let v=String(el.value==null?'':el.value);
-  if(SUP_LAST && v.indexOf(SUP_LAST)>=0){
-    const i=v.indexOf(SUP_LAST);
-    if(want){
-      v=v.slice(0,i)+want+v.slice(i+SUP_LAST.length);
-    } else {
-      v=(v.slice(0,i)+v.slice(i+SUP_LAST.length)).replace(/^\s+/,'').replace(/\n{3,}/g,'\n\n');
-    }
-  } else {
-    /* No line the tool recognises as its own. Either it was never written -
-       which is how a DD-254 generated from the order repository ended up with
-       a filled order field and a silent Item 13 - or the one at the head was
-       written for an earlier order number, or while the order had its own
-       DD-254. All three are the head region, so all three are replaced. */
-    v=supText(v,want);
-  }
-  el.value=v;
+  el.value=supReplace(el.value,SUP_LAST,want);
   SUP_LAST=want;
   if(typeof cuiSync==='function') cuiSync();
   if(typeof dashTouch==='function') dashTouch();
@@ -5601,7 +5770,7 @@ function supSync(){
 }
 /* Re-derive what the tool last wrote without touching Item 13 — same contract
    as cmaAdopt, called from the same place when a draft is opened. */
-function supAdopt(){ SUP_LAST=supBuild(); }
+function supAdopt(){ SUP_LAST=supBuild(); ordPaint(); }
 /* ── DOD DISTRIBUTION STATEMENTS ─────────────────────────────────
    The six statements and, for each, the reasons for control that are valid
    with it. The category list is a property of the statement rather than one
@@ -6000,6 +6169,7 @@ function syncUIFromDom(){
   var d18=document.getElementById('dist18f'), dr=document.getElementById('dist18fRev');
   if(d18&&dr) dr.classList.toggle('show',d18.checked);
   if(typeof updateNgcBtn==='function') updateNgcBtn();
+  ordPaint();
 }
 
 function resetFormFields(){
@@ -6760,7 +6930,8 @@ function dashCardNumbers(r){
      an order number alone does not say which contract it belongs to. */
   const id=(typeof dashPrimaryIdent==='function')?dashPrimaryIdent(r):null;
   if(id&&id.kind==='order'&&id.value){
-    parts.push('<span class="dash-num-order" title="Task order, BPA or effort">Order: '+dashEsc(id.value)+'</span>');
+    const nums=ordNumbers(ordOf(r));
+    parts.push('<span class="dash-num-order" title="Task order, BPA or effort">'+(nums.length>1?'Orders: '+dashEsc(nums.join(', ')):'Order: '+dashEsc(id.value))+'</span>');
   }
   if(v('i2a')) parts.push('<span class="dash-num-2a" title="Item 2a">Prime: '+dashEsc(v('i2a'))+'</span>');
   if(v('i2b')) parts.push('<span class="dash-num-2b" title="Item 2b">Subcontract: '+dashEsc(v('i2b'))+'</span>');
@@ -7267,17 +7438,19 @@ function mailContractOf(r){
   const parts=[g('i2a'),g('i2b')||g('i2c')].filter(Boolean);
   return parts.length?parts.join(' - '):String(((r||{}).meta||{}).contract||'').trim();
 }
-function mailOrderOf(r){ return String(((((r||{}).workspace||{}).texts)||{}).iEffort||'').trim(); }
+function mailOrdersOf(r){ const ws=((r||{}).workspace)||{}; return ordNumbers(ordList(ws.texts,ws.selects)); }
 /* Owner, 11 December 2026: "it should allow for contract number - task order
    number". Each DD-254 gives its contract number (Item 2a; 2b, then 2c, when
    there is no 2a) and its task order as one pair, so a batch keeps every
    order beside its own contract: "C1 - TO1, C2 - TO2, C3 - TO3". A DD-254
-   with no task order gives its contract number alone. */
-function mailContractOrderOf(r){
+   with no task order gives its contract number alone, and one for several
+   orders gives a pair for each. */
+function mailContractOrdersOf(r){
   const t=(((r||{}).workspace||{}).texts)||{};
   const g=function(k){ return String(t[k]||'').trim(); };
   const c=g('i2a')||g('i2b')||g('i2c')||String(((r||{}).meta||{}).contract||'').trim();
-  return [c,mailOrderOf(r)].filter(Boolean).join(' - ');
+  const o=mailOrdersOf(r);
+  return (o.length?o:['']).map(function(x){ return [c,x].filter(Boolean).join(' - '); });
 }
 /* How several DD-254s' numbers are joined in one e-mail: AND (the v3.2.1
    wording) or commas, "contract 1, contract 2, contract 3" (owner, 11 December
@@ -7298,9 +7471,11 @@ function mailFieldValues(records){
   const each=function(fn,sep){
     const seen={}, out=[];
     records.forEach(function(r){
-      let v=''; try{ v=String(fn(r)||'').trim(); }catch(e){ v=''; }
-      const k=v.toLowerCase();
-      if(v&&!seen[k]){ seen[k]=1; out.push(v); }
+      let got=''; try{ got=fn(r); }catch(e){ got=''; }
+      [].concat(got).forEach(function(x){
+        const v=String(x||'').trim(), k=v.toLowerCase();
+        if(v&&!seen[k]){ seen[k]=1; out.push(v); }
+      });
     });
     return out.join(sep||', ');
   };
@@ -7310,8 +7485,8 @@ function mailFieldValues(records){
     type:each(function(r){ return r.ctType; }),
     title:records.length===1?(String(records[0].title||'').trim()||'DD Form 254'):records.length+' selected records',
     contract:each(mailContractOf,mailJoinSep()),
-    'contract-order':each(mailContractOrderOf,mailJoinSep()),
-    order:each(mailOrderOf),
+    'contract-order':each(mailContractOrdersOf,mailJoinSep()),
+    order:each(mailOrdersOf),
     requestor:each(function(r){ return (typeof dashBatchWho==='function')?dashBatchWho(r):(r.requestedByName||r.requestedBy); }),
     contractor:each(function(r){ return (r.meta||{}).contractor; }),
     count:String(records.length)};
@@ -7592,6 +7767,31 @@ async function dashDistOpen(id,isOpen){
   const el=document.getElementById('distLog_'+id);
   if(el&&typeof el.scrollIntoView==='function') el.scrollIntoView({behavior:'smooth',block:'center'});
 }
+/* A distribution row records who was sent the DD-254, so a ticked row with
+   nobody in it is not recorded. rows: {sent, to, err}, one per party. Marks each
+   one that is blank, says how many, goes to the first, and returns true when
+   there is any. Both issuance windows ask this before they record. */
+function dashDistBlank(rows,sum,move){
+  const bad=rows.filter(function(r){ return r.sent&&r.sent.checked&&r.to&&!String(r.to.value||'').trim(); });
+  rows.forEach(function(r){
+    const on=bad.indexOf(r)>=0;
+    if(r.to){ if(on) r.to.setAttribute('aria-invalid','true'); else r.to.removeAttribute('aria-invalid'); }
+    if(r.err) r.err.style.display=on?'block':'none';
+  });
+  if(sum){
+    sum.textContent=bad.length?('Nothing has been issued or recorded yet. '+bad.length+' ticked row'+(bad.length===1?' does':'s do')
+      +' not say who was sent the DD-254. Enter a name or address, or untick '+(bad.length===1?'it':'them')+'.'):'';
+    sum.style.display=bad.length?'block':'none';
+  }
+  if(bad.length&&move&&bad[0].to.focus) bad[0].to.focus();
+  return bad.length>0;
+}
+/* Once a window has shown the message, it follows what is typed or unticked. */
+function dashDistBlankWatch(ov,rowsOf,sum){
+  const again=function(){ if(sum.style.display!=='none') dashDistBlank(rowsOf(),sum,false); };
+  ov.addEventListener('input',again); ov.addEventListener('change',again);
+}
+const DASH_DIST_BLANK='Enter who was sent it, or untick this row.';
 /* Distribution capture shown when a DD-254 is flagged Issued. Skipping is
    allowed and logged, mirroring the existing issue-without-NISS path. */
 function dashDistDialog(rec){
@@ -7615,9 +7815,9 @@ function dashDistDialog(rec){
       return '<div class="u-flex u-g6 u-ac u-py6 u-px0 u-bb-dash">'
         +'<input type="checkbox" id="ddSent_'+i+'" checked style="width:14px;height:14px;">'
         +'<label for="ddSent_'+i+'" class="u-f1 u-fs12 u-ink u-m0">'+dashEsc(p.label)+'</label>'
-        +'<input type="text" id="ddTo_'+i+'" list="ddOpts" value="'+dashEsc(p.to||'')+'" placeholder="name / e-mail" aria-label="Sent to, '+dashEsc(p.label)+'" class="u-fs12 u-py4 u-px6" style="width:230px;">'
+        +'<input type="text" id="ddTo_'+i+'" list="ddOpts" value="'+dashEsc(p.to||'')+'" placeholder="name / e-mail" aria-label="Sent to, '+dashEsc(p.label)+'" aria-describedby="ddErr_'+i+'" class="u-fs12 u-py4 u-px6" style="width:230px;">'
         +'<select id="ddM_'+i+'" aria-label="How sent, '+dashEsc(p.label)+'" class="u-fs12 u-py4 u-px6 u-wauto"><option>e-mail</option><option>portal</option><option>mail</option><option>hand</option></select>'
-        +'</div>';
+        +'</div><div id="ddErr_'+i+'" class="u-fs115 u-err u-py2" style="display:none;">'+DASH_DIST_BLANK+'</div>';
     }).join('') : '<div class="u-fs12 u-warn u-bg-warn u-py8 u-px10 u-r">No Item 18 boxes are checked on this DD-254, so there is no distribution list to record. Check the required recipients in Item 18 first.</div>';
     ov.innerHTML='<div class="dlg-box u-ovauto" style="max-width:660px;width:94%;max-height:82vh;">'+smWarn
       +'<div class="u-fs14 u-b u-ink u-mb4">Record distribution</div>'
@@ -7661,6 +7861,7 @@ function dashDistDialog(rec){
           +'Use <b>Copy Attachments</b> and paste it into the message.</div>'
         :'')
       +(dashMailHrefTooLong(issueMail)?'<div class="u-fs115 u-err u-bg-err u-py6 u-px8 u-r u-mt8"><b>E-mail link is too long for a reliable handoff.</b> Use Copy To and Copy CC, then compose the message in your mail application.</div>':'')
+      +'<div id="ddBlank" role="alert" class="u-fs12 u-err u-bg-err u-r u-py6 u-px8 u-mt10" style="display:none;"></div>'
       +'<div class="u-flex u-g8 u-mt16 u-wrap">'
       +'<a id="ddEmail" title="Open a prepared message in Outlook or the computer’s default e-mail application" class="btn primary u-nodeco u-iflex u-ac">✉ Open e-mail</a>'
       +'<button type="button" onclick="dashCopyIssueRecipients(\'to\')" class="btn small">Copy To</button>'
@@ -7701,7 +7902,10 @@ function dashDistDialog(rec){
        distribution later, this backs the whole transition out. A sentinel
        object rather than null so dashSetStatus can tell the two apart. */
     ov.querySelector('#ddCancel').onclick=function(){ done({abort:true}); };
+    const ddRows=function(){ return parties.map(function(p,i){ return {sent:ov.querySelector('#ddSent_'+i),to:ov.querySelector('#ddTo_'+i),err:ov.querySelector('#ddErr_'+i)}; }); };
+    const ddSum=ov.querySelector('#ddBlank'); dashDistBlankWatch(ov,ddRows,ddSum);
     ov.querySelector('#ddSave').onclick=function(){
+      if(dashDistBlank(ddRows(),ddSum,true)) return;
       const out=[];
       parties.forEach(function(p,i){
         const c=document.getElementById('ddSent_'+i); if(!c||!c.checked) return;
@@ -7739,9 +7943,9 @@ function dashBulkDistDialog(records){
         return '<div class="u-flex u-g6 u-ac u-py6 u-px0 u-bb-dash">'
           +'<input type="checkbox" id="bddSent_'+ri+'_'+pi+'" checked style="width:14px;height:14px;">'
           +'<label for="bddSent_'+ri+'_'+pi+'" class="u-f1 u-fs12 u-ink u-m0">'+dashEsc(p.label)+'</label>'
-          +'<input type="text" id="bddTo_'+ri+'_'+pi+'" list="bddOpts" value="'+dashEsc(p.to||'')+'" placeholder="name / e-mail" aria-label="Sent to, '+dashEsc(p.label)+'" class="u-fs12 u-py4 u-px6" style="width:230px;">'
+          +'<input type="text" id="bddTo_'+ri+'_'+pi+'" list="bddOpts" value="'+dashEsc(p.to||'')+'" placeholder="name / e-mail" aria-label="Sent to, '+dashEsc(p.label)+'" aria-describedby="bddErr_'+ri+'_'+pi+'" class="u-fs12 u-py4 u-px6" style="width:230px;">'
           +'<select id="bddM_'+ri+'_'+pi+'" aria-label="How sent, '+dashEsc(p.label)+'" class="u-fs12 u-py4 u-px6 u-wauto"><option>e-mail</option><option>portal</option><option>mail</option><option>hand</option></select>'
-          +'</div>';
+          +'</div><div id="bddErr_'+ri+'_'+pi+'" class="u-fs115 u-err u-py2" style="display:none;">'+DASH_DIST_BLANK+'</div>';
       }).join(''):'<div class="u-fs12 u-warn u-bg-warn u-py8 u-px10 u-r">No Item 18 party or requestor is available to record for this DD-254.</div>';
       const attachments=at.all.length
         ? '<div class="u-fs115 u-ink u-mt8"><b>📎 Attach before sending ('+at.all.length+')</b>'
@@ -7790,6 +7994,7 @@ function dashBulkDistDialog(records){
       +sections
       +'<datalist id="bddOpts">'+known.map(function(e){return '<option value="'+dashEsc(e)+'">';}).join('')+'</datalist>'
       +'<div class="u-fs115 u-info u-bg-info u-bd u-r u-py8 u-px10 u-mt10 u-lh">Within each e-mail, everyone that DD-254 has to reach is on <b>To</b>: the requestor, the Item 7 FSO of the receiving facility, every Item 8 performance-location FSO, the cognizant security office, and any Block 18f address, wherever one is recorded. <b>CC</b> carries whoever your office has chosen to copy \u2014 '+(distCcNames()||'nobody yet, which you can change under Manage \u2192 Settings')+'. Duplicate addresses are removed across both lines. Each address is separated by a semicolon and space.</div>'
+      +'<div id="bddBlank" role="alert" class="u-fs12 u-err u-bg-err u-r u-py6 u-px8 u-mt10" style="display:none;"></div>'
       +'<div class="u-flex u-g8 u-mt16 u-wrap">'
       +'<button id="bddSave" class="btn primary">Issue all and record distribution</button>'
       +'<button id="bddSkip" class="btn">Issue all · log later</button>'
@@ -7814,7 +8019,11 @@ function dashBulkDistDialog(records){
     });
     ov.querySelector('#bddCancel').onclick=function(){ done({abort:true}); };
     ov.querySelector('#bddSkip').onclick=function(){ done(null); };
+    const bddRows=function(){ const all=[]; records.forEach(function(rec,ri){ (partiesById[rec.id]||[]).forEach(function(p,pi){ const k=ri+'_'+pi;
+      all.push({sent:ov.querySelector('#bddSent_'+k),to:ov.querySelector('#bddTo_'+k),err:ov.querySelector('#bddErr_'+k)}); }); }); return all; };
+    const bddSum=ov.querySelector('#bddBlank'); dashDistBlankWatch(ov,bddRows,bddSum);
     ov.querySelector('#bddSave').onclick=function(){
+      if(dashDistBlank(bddRows(),bddSum,true)) return;
       const byId={};
       records.forEach(function(rec,ri){
         const out=[];
@@ -8311,6 +8520,13 @@ async function dashNewDraft(stage){
     ok:'Create'
   });
   if(ans==null) return;
+  /* One DD-254 already covers this work: the order goes on it, named in its
+     Block 13, and no second one is made. */
+  if(ans.addTo){
+    if((await dashOrdersAdd(ans.addTo,ans.orders))===null) return;
+    await dashOpen(ans.addTo);
+    return await draftGet(ans.addTo);
+  }
   let t=ans.title;
   if(stage==='sol'&&!/solicitation/i.test(t)) t+=' — Solicitation';
   /* Contract type offer. These templates used to carry Block 13 text alone;
@@ -8393,13 +8609,14 @@ async function dashNewDraft(stage){
   const _i2a=document.getElementById('i2a'); if(_i2a) _i2a.value=ans.prime;
   const _i2b=document.getElementById('i2b'); if(_i2b) _i2b.value=ans.sub;
   _put('iEffort',ans.order); _put('i2c',ans.solicitation); _put('i2c_due',ans.due);
+  _put('iOrderType',ans.orderType); _put('iEffortMore',ans.orderMore); ordPaint();
   /* With Item 1a now known, mandatory standard language need not wait for the
      preparer to touch the field (slAutoAfterEdit's job on an edit). */
   if(String(ctGv('fcl1a')||'').trim()&&typeof slAutoApply==='function'){ try{ slAutoApply(); }catch(e){} }
   /* Having a task order is not the same as that order having its own DD-254.
      The box follows the order's coverage, both on the record and on screen. */
   if(ans.order){
-    const want=dd254OrderStandalone(ans.prime,ans.order);
+    const want=ordLive().length<2&&dd254OrderStandalone(ans.prime,ans.order);
     rec.workspace=rec.workspace||{}; rec.workspace.checks=rec.workspace.checks||{};
     rec.workspace.checks.iStandalone=want;
     const st=document.getElementById('iStandalone');
@@ -8672,7 +8889,9 @@ async function dashDelete(id){
 function dashNameCompose(p){
   const person=String((p&&p.person)||'').trim();
   const prime=String((p&&p.prime)||'').trim();
-  const order=String((p&&p.order)||'').trim();
+  /* Several orders: the first, and how many more. The card lists them all. */
+  const many=((p&&p.orders)||[]).length;
+  const order=many>1?(p.orders[0]+' and '+(many-1)+' more'):String((p&&p.order)||'').trim();
   /* Block 2b is required on an Original and is most often N/A, which is an
      answer to a question rather than a number anybody identifies work by. It
      goes in Item 2b; it does not go in the name. */
@@ -8730,8 +8949,9 @@ function dashSolRetitle(rec){
 function dashIdentity(rec){
   const m=(rec&&rec.meta)||{}, id=m.identity||{};
   const ws=(rec&&rec.workspace)||{}, tx=ws.texts||{};
+  const orders=ordNumbers(ordOf(rec));
   return {prime:String(id.prime||tx.i2a||m.contract||'').trim(),
-          order:String(id.order||tx.iEffort||'').trim(),
+          order:orders[0]||'', orders:orders,
           sub:String(id.sub||tx.i2b||'').trim(),
           solicitation:String(id.solicitation||tx.i2c||'').trim()};
 }
@@ -9295,7 +9515,10 @@ function dashPartyPrompt(o){
           return '<option value="'+dashEsc(e)+'"'+(who.length?' label="'+dashEsc(who.join(', '))+'"':'')+'></option>'; }).join('')+'</datalist>'
       +'<div id="np_reqnote" class="u-fs11 u-ok" style="margin:-6px 0 6px;"></div>'
       +row('np_prime','Prime contract or vehicle number (Item 2a)',o.prime,locked?'This DD-254 is '+(o.status||'issued')+' \u2014 Items 2a and 2b are the record of what went out.':'',locked)
-      +row('np_order','Task order, BPA, call or effort number \u2014 optional',o.order,'',locked)
+      +row('np_order','Task order, BPA, call or effort number \u2014 optional',o.order,(locked&&ordParse(o.orderMore).length)?'Also '+ordNames(ordParse(o.orderMore))+'.':'',locked)
+      +(locked?'':'<div id="np_more" style="margin-top:-8px;"></div>'
+        +'<button type="button" id="np_more_add" class="btn small ord-add u-mt6 u-mb4">+ Add another task order</button>'
+        +'<div id="np_more_note" role="status" class="u-fs11 u-warn u-mb8"></div>')
       +(stage==='orig'?row('np_sub','Block 2b \u2014 subcontract number, or N/A',o.sub,'Required on an Original. Enter the subcontract number, or N/A when this DD-254 is not a subcontract.',locked):'')
       +(stage==='sol'?row('np_sol','Block 2c \u2014 solicitation number',o.solicitation,'',locked)
                       +row('np_due','Solicitation due date',o.due,'The unnumbered date beside Block 2c.',locked,'date'):'')
@@ -9315,6 +9538,7 @@ function dashPartyPrompt(o){
       /* Only where a DD-254 is being created. The pencil renames one that
          already exists, and a template is not applied by renaming. */
       +(stage?dashTplChooserHtml('np',{noteId:'np_match'}):'')
+      +(stage?'<div id="np_same" role="status" class="u-fs12 u-ink u-bg-info u-bd u-r u-py8 u-px10 u-lh" style="display:none;margin:-4px 0 9px;"></div>':'')
       +(stage?'<div id="np_closed" role="alert" class="u-fs12 u-b u-err u-bg-err u-bd u-r u-py8 u-px10 u-lh" style="display:none;margin:-4px 0 9px;"></div>':'')
       +'<label class="u-fs115 u-muted u-mb8" style="display:block;">Security Manager'
         +'<select id="np_sm" class="u-w100 u-fs125 u-py6 u-px8 u-bd u-r u-mt2" style="display:block;">'+smOpts+'</select>'
@@ -9345,15 +9569,57 @@ function dashPartyPrompt(o){
     const nameSfx=(!stage&&o.nameStage==='sol')?' — Solicitation':'';
     const keepOr=function(id,was){ return g(id)?val(id):String(was||'').trim(); };
     const toolNames=function(){
-      const c=dashNameCompose(o), l=dashNameComposeLegacy(o);
-      return [c,c+nameSfx,'Copy of '+c,'Copy of '+c+nameSfx,l+nameSfx,'Copy of '+l+nameSfx];
+      /* one: the name before orders were added to it on the form */
+      const c=dashNameCompose(o), one=dashNameCompose(Object.assign({},o,{orders:null})), l=dashNameComposeLegacy(o);
+      return [c,c+nameSfx,'Copy of '+c,'Copy of '+c+nameSfx,one,one+nameSfx,l+nameSfx,'Copy of '+l+nameSfx];
+    };
+    /* The orders after the first, and all of them together. */
+    const moreRows=function(){ return ordRowsRead(g('np_more')); };
+    const allOrders=function(){ return ordList({iEffort:val('np_order'),iEffortMore:ordFormat(moreRows())},{iOrderType:o.orderType}); };
+    const orderNote=function(){
+      const e=g('np_more_note'); if(e) e.textContent=ordNoteFor({type:ctOrderType(o.orderType),number:val('np_order')},moreRows(),val('np_prime'));
     };
     let manual=!!(o.title && toolNames().indexOf(o.title)<0);
     const recompose=function(){
       if(manual) return;
       g('np_title').value=dashNameCompose({person:[val('np_first'),val('np_last')].filter(Boolean).join(' '),
-        prime:val('np_prime'),order:val('np_order'),sub:keepOr('np_sub',o.sub),solicitation:keepOr('np_sol',o.solicitation)})+nameSfx;
+        prime:val('np_prime'),order:val('np_order'),orders:g('np_more')?ordNumbers(allOrders()):o.orders,sub:keepOr('np_sub',o.sub),solicitation:keepOr('np_sol',o.solicitation)})+nameSfx;
     };
+    /* Is there already a DD-254 for this contract and this subcontract or
+       solicitation? Asked as it is typed, by the batch check's own rule, so a
+       second one is not made in the first place. */
+    let others=null;
+    const sameNow=function(){
+      const host=g('np_same'); if(!host) return;
+      host.style.display='none'; host.innerHTML='';
+      const orders=allOrders(); if(!others||!orders.length||!val('np_prime')) return;
+      const own=dashOverlapOwnOrders();
+      const mine=dashOverlapNums({meta:{identity:{prime:val('np_prime'),order:orders[0].number,sub:val('np_sub'),solicitation:val('np_sol')}},
+        workspace:{texts:{iEffortMore:ordFormat(orders.slice(1))},checks:{},selects:{iOrderType:orders[0].type}}},own);
+      const hit=others.filter(function(d){ return dashOverlapCovers(dashOverlapNums(d,own),mine); })[0];
+      if(!hit) return;
+      const has={}; ordOf(hit).forEach(function(x){ has[ordKey(x.number)]=1; });
+      const fresh=orders.filter(function(x){ return !has[ordKey(x.number)]; }), issued=!DASH_OVERLAP_OPEN[hit.status||'Draft'];
+      /* Its requester stays the requester, and is the one copied on issuance. */
+      const by=String(hit.requestedBy||'').trim(), other=by&&val('np_email')&&by.toLowerCase()!==val('np_email').toLowerCase();
+      host.innerHTML='<div class="u-mb6"><b>'+dashEsc(hit.title||'Untitled draft')+'</b> ('+dashEsc(hit.status||'Draft')+') '
+        +(fresh.length?'has the same contract and the same subcontract or solicitation number, so one DD-254 may cover both.'
+          +(issued?' It is already Issued: adding to it changes the record of what was sent.':'')
+          :'already names '+dashEsc(ordNames(orders))+'.')
+        +(other?' It was requested by '+dashEsc(by)+'; the requester above is not added to it.':'')+'</div>'
+        +'<button type="button" id="np_same_ok" class="btn small">'+(fresh.length?'Add '+dashEsc(ordNames(fresh))+' to it instead':'Open it instead')+'</button>';
+      host.style.display='block';
+      g('np_same_ok').onclick=function(){ done({addTo:hit.id,orders:fresh}); };
+    };
+    if(stage) draftAll().then(function(all){
+      const rank=function(d){ return DASH_OVERLAP_OPEN[d.status||'Draft']?0:1; };
+      others=(all||[]).filter(function(d){
+        /* A solicitation and an award are never the same DD-254. */
+        const st=dashStageOf(d); if(!d||st==='final'||(st==='sol')!==(stage==='sol')) return false;
+        return DASH_OVERLAP_OPEN[d.status||'Draft']||(d.status==='Issued'&&st!=='sol');
+      }).sort(function(a,b){ return (rank(a)-rank(b))||(String(b.createdAt||'')<String(a.createdAt||'')?-1:1); });
+      sameNow();
+    }).catch(function(){});
     /* A requester with an issued DD-254 behind them is offered their e-mail.
        It is never written over an address the operator typed, and two people
        of the same name are never resolved by guessing. */
@@ -9440,7 +9706,7 @@ function dashPartyPrompt(o){
        beneath it, whether that contract is closed. */
     const tell=function(){
       tellMatch();
-      dashClosedPaint(g('np_closed'),val('np_prime'),val('np_order'),chooser?chooser.value():null);
+      dashClosedPaint(g('np_closed'),val('np_prime'),ordNumbers(allOrders()),chooser?chooser.value():null);
     };
     const tellMatch=function(){
       const host=g('np_match'); if(!host) return;
@@ -9571,7 +9837,14 @@ function dashPartyPrompt(o){
       });
     }
     ['np_first','np_last'].forEach(function(id){ g(id).oninput=function(){ nameTouched=true; autoFilled=false; recompose(); lookup(); }; });
-    ['np_prime','np_order','np_sub','np_sol'].forEach(function(id){ const e=g(id); if(e) e.oninput=function(){ recompose(); matchNow(); }; });
+    if(g('np_same')) ov.addEventListener('change',function(e){ if(e.target===g('np_email')) sameNow(); });
+    const numbersChanged=function(){ recompose(); matchNow(); orderNote(); sameNow(); };
+    ['np_prime','np_order','np_sub','np_sol'].forEach(function(id){ const e=g(id); if(e) e.oninput=numbersChanged; });
+    if(g('np_more')){
+      ordParse(o.orderMore).forEach(function(x){ g('np_more').appendChild(ordRowEl(x,numbersChanged)); });
+      g('np_more_add').onclick=function(){ const d=ordRowEl(null,numbersChanged); g('np_more').appendChild(d); d.querySelector('input').focus(); };
+      orderNote();
+    }
     g('np_title').oninput=function(){ manual=true; };
 
     const submit=function(){
@@ -9606,11 +9879,15 @@ function dashPartyPrompt(o){
          The pencil shows no solicitation row, and used to write the
          solicitation number out of the record every time it was used. */
       const subV=keepOr('np_sub',o.sub), solV=keepOr('np_sol',o.solicitation), dueV=keepOr('np_due',o.due);
-      const title=val('np_title')||(dashNameCompose({person:person,prime:prime,order:val('np_order'),sub:subV,solicitation:solV})+nameSfx);
+      const title=val('np_title')||(dashNameCompose({person:person,prime:prime,order:val('np_order'),orders:g('np_more')?ordNumbers(allOrders()):o.orders,sub:subV,solicitation:solV})+nameSfx);
       const smSel=g('np_sm'), smIdx=smSel?smSel.value:'';
       const sm=(smIdx!==''&&sms[+smIdx])?sms[+smIdx]:null;
+      const all=g('np_more')?allOrders():null;
       done({first:first,last:last,person:person,email:email,prime:prime,
-            order:val('np_order'),sub:subV,solicitation:solV,due:dueV,
+            order:(all&&all.length)?all[0].number:val('np_order'),
+            orderType:(all&&all.length)?all[0].type:'',sub:subV,solicitation:solV,due:dueV,
+            /* absent when the dialog did not ask */
+            orderMore:all?ordFormat(all.slice(1)):undefined,
             title:title,stage:stage,
             /* programs is the record; program stays beside it as the one
                programme when there is only one, blank when the manager runs
@@ -9705,14 +9982,23 @@ async function dashPartyApply(rec,ans,opts){
     });
   }
   rec.meta=rec.meta||{};
+  let box=null;
   if(!opts.lockedFields){
-    rec.meta.contract=ans.prime;
-    rec.meta.identity={prime:ans.prime||'',order:ans.order||'',sub:ans.sub||'',solicitation:ans.solicitation||''};
     rec.workspace=rec.workspace||{texts:{},checks:{},radios:{},selects:{},perf:[]};
     rec.workspace.texts=rec.workspace.texts||{};
-    const tx=rec.workspace.texts;
+    const tx=rec.workspace.texts, sel=rec.workspace.selects=rec.workspace.selects||{}, checks=rec.workspace.checks=rec.workspace.checks||{};
+    const had=ordOf(rec), was=supWant(had,!!checks.iStandalone);
+    rec.meta.contract=ans.prime;
+    rec.meta.identity={prime:ans.prime||'',order:ans.order||'',sub:ans.sub||'',solicitation:ans.solicitation||''};
     tx.i2a=ans.prime; tx.i2b=ans.sub;
     if(ans.order) tx.iEffort=ans.order;
+    if(ans.orderMore!=null) tx.iEffortMore=ans.orderMore;
+    if(ans.orderType) sel.iOrderType=ans.orderType;
+    const now=ordList(tx,sel);
+    box=ordBoxFor(had,now,ans.prime); if(box!=null) checks.iStandalone=box;
+    /* Block 13 names the orders the record now has, whether or not the DD-254
+       is opened before it is sent. */
+    if(tx.item13!=null) tx.item13=supReplace(tx.item13,was,supWant(now,!!checks.iStandalone));
     if(ans.solicitation) tx.i2c=ans.solicitation;
     if(ans.due) tx.i2c_due=ans.due;
   }
@@ -9725,6 +10011,10 @@ async function dashPartyApply(rec,ans,opts){
       if(ans.order) put('iEffort',ans.order);
       if(ans.solicitation) put('i2c',ans.solicitation);
       if(ans.due) put('i2c_due',ans.due);
+      if(ans.orderMore!=null) put('iEffortMore',ans.orderMore);
+      if(ans.orderType) put('iOrderType',ans.orderType);
+      const bx=document.getElementById('iStandalone'); if(bx&&box!=null) bx.checked=box;
+      ordPaint(); supSync();
     }
     const tb=document.getElementById('draftBarTitle'); if(tb) tb.textContent=rec.title;
     if(typeof run==='function') run();
@@ -9747,6 +10037,9 @@ async function dashRename(id){
     first:who.firstName||legacy[0]||'',
     last:who.lastName||(legacy.length>1?legacy.slice(1).join(' '):''),
     order:ident.order||'',
+    orders:ident.orders,
+    orderMore:ordFormat(ordOf(rec).slice(1)),
+    orderType:(ws.selects||{}).iOrderType||'',
     solicitation:ident.solicitation||'',
     due:((rec.workspace||{}).texts||{}).i2c_due||'',
     smName:(rec.securityManager||{}).name||'',
@@ -9796,7 +10089,10 @@ function ctApplyDataToWorkspace(d,ws,template){
   /* Contract identity stays deliberate: fill 2a only when empty. */
   const already=String(ws.texts.i2a!=null?ws.texts.i2a:(live?ctGv('i2a'):'')).trim();
   if(!already&&String(d.primeContract||'').trim()) put('i2a',d.primeContract);
-  if(String(d.taskOrder||'').trim()&&!ws.ctSource&&!(live&&window.DD254_ORDER_SOURCE)){put('iEffort',d.taskOrder);ws.selects.iOrderType=ctOrderType(d.orderType);ws.checks.iStandalone=dd254OrderStandalone(d.primeContract,d.taskOrder);}/* Block 2a carries the task order only when the DD Form 254 is specific to
+  /* A DD-254 for several orders keeps them: the template supplies the wording,
+     not which orders the DD-254 is for. */
+  const several=(live?ordLive():ordList(ws.texts,ws.selects)).length>1;
+  if(String(d.taskOrder||'').trim()&&!several&&!ws.ctSource&&!(live&&window.DD254_ORDER_SOURCE)){put('iEffort',d.taskOrder);ws.selects.iOrderType=ctOrderType(d.orderType);ws.checks.iStandalone=dd254OrderStandalone(d.primeContract,d.taskOrder);}/* Block 2a carries the task order only when the DD Form 254 is specific to
      that order. Defaulting this to true made every template carrying a task
      order claim to be order-specific, including orders covered by the prime's
      DD-254. A template that records no choice no longer makes one. */
@@ -9850,7 +10146,8 @@ function ctApplyDataToWorkspace(d,ws,template){
      saved before it is opened, and that is the one that was going out with the
      order field filled and Item 13 silent about which effort it is for. */
   if(ws.texts.item13!=null){
-    const ord=String(ws.texts.iEffort!=null?ws.texts.iEffort:(live?ctGv('iEffort'):'')).trim();
+    const now=function(g,k){ return ws[g][k]!=null?ws[g][k]:(live?ctGv(k):''); };
+    const ord=ordList({iEffort:now('texts','iEffort'),iEffortMore:now('texts','iEffortMore')},{iOrderType:now('selects','iOrderType')});
     const sa=(ws.checks.iStandalone!=null)?!!ws.checks.iStandalone:(live?ctCk('iStandalone'):false);
     ws.texts.item13=supText(ws.texts.item13,supWant(ord,sa));
   }
@@ -10400,8 +10697,17 @@ function dashBatchCounts(members,kids){
   const order=['Blocked','Draft','Ready to sign','Issued','Skipped','Cancelled'];
   return order.filter(function(k){ return c[k]; }).map(function(k){ return c[k]+' '+k; }).join(' · ');
 }
-function dashBatchHasHold(members){
-  return members.some(function(r){ return (r.holds||[]).some(function(h){ return !h.done&&h.batch; }); });
+/* The DD-254s of one request (its Original and every Revision or Final after
+   it) that carry this batch's open hold. */
+function dashBatchHeldIn(root,kids){
+  const bid=dashBatchId(root&&root.batch), out=[];
+  if(bid) dashBatchChain(root,kids,function(x){ if((x.holds||[]).some(function(h){ return h&&!h.done&&h.batch===bid; })) out.push(x); });
+  return out;
+}
+/* Only this batch's own hold counts: a request moved here from a batch on hold
+   keeps that hold as its own, and Release here could not clear it. */
+function dashBatchHasHold(members,kids){
+  return members.some(function(r){ return dashBatchHeldIn(r,kids).length>0; });
 }
 async function dashBatchAll(id){
   const drafts=await draftAll();
@@ -10556,9 +10862,10 @@ function dashOverlapNums(rec,ownOrders){
   /* own: this DD-254 is for its order alone, by the box beside Item 2 or by the
      order's coverage on the template screen. */
   const boxed=!!((((rec||{}).workspace||{}).checks)||{}).iStandalone;
-  return {prime:i.prime,order:i.order,sub:i.sub,solicitation:i.solicitation,
-    own:!!i.order&&(boxed||!!(ownOrders&&ownOrders[ctOrderKey(i.prime,i.order)])),
-    pk:ctContractKey(i.prime),ok:ctContractKey(i.order),
+  return {prime:i.prime,order:i.orders.join(', '),ords:ordOf(rec),sub:i.sub,solicitation:i.solicitation,
+    /* one for several orders is no order's own */
+    own:i.orders.length===1&&(boxed||!!(ownOrders&&ownOrders[ctOrderKey(i.prime,i.order)])),
+    pk:ctContractKey(i.prime),ok:ctContractKey(i.order),oks:i.orders.map(ctContractKey),
     sk:/^N\s*\/?\s*A$/.test(sub)?'N/A':sub,lk:ctContractKey(i.solicitation)};
 }
 /* Same subcontract or same solicitation number. A blank is not a number and
@@ -10575,12 +10882,13 @@ function dashOverlapOwnOrders(){
   try{ ctOrderRows().forEach(function(o){ if(ctOrderCoverage(o)==='order') own[ctOrderKey(o.primeContract,o.number)]=1; }); }catch(e){}
   return own;
 }
-/* Why one DD-254 covers both: 'order' (the same task order), 'prime' (both run
-   under the prime's DD-254, on a number they share; N/A is not one), or ''. */
+/* Why DD-254 a covers request b as well: 'order' (a already names every task
+   order b is for), 'prime' (both run under the prime's DD-254, on a number they
+   share; N/A is not one), or ''. */
 function dashOverlapWhy(a,b){
   if(!a.pk||a.pk!==b.pk) return '';
   const ref=dashOverlapSameRef(a,b); if(!ref) return '';
-  if(a.ok&&a.ok===b.ok) return 'order';
+  if(b.oks.length&&b.oks.every(function(k){ return a.oks.indexOf(k)>=0; })) return 'order';
   return (ref!=='na'&&!a.own&&!b.own)?'prime':'';
 }
 function dashOverlapCovers(a,b){ return !!dashOverlapWhy(a,b); }
@@ -10645,7 +10953,7 @@ function dashOverlapNote(i){
   if(n.sk&&n.sk!=='N/A') ref.push('subcontract '+n.sub);
   if(n.lk) ref.push('solicitation '+n.solicitation);
   if(!ref.length) ref.push(n.sk==='N/A'?'not a subcontract (N/A)':'no subcontract number');
-  ref.push(n.ok?'task order '+n.order+(n.own?', with its own DD-254':', under the prime\u2019s DD-254'):'the prime contract itself');
+  ref.push(n.ok?(n.oks.length>1?'task orders ':'task order ')+n.order+(n.own?', with its own DD-254':', under the prime\u2019s DD-254'):'the prime contract itself');
   return ref.join(' \u00b7 ');
 }
 /* The reason written on a cancelled request: what covers it, and why. */
@@ -10653,8 +10961,12 @@ function dashOverlapReason(kept,it){
   const how=dashOverlapSameRef(kept.n,it.n);
   const ref=how==='solicitation'?'solicitation '+it.n.solicitation:(how==='subcontract'?'subcontract '+it.n.sub:'neither is a subcontract');
   return 'Not needed: covered by \u201c'+kept.title+'\u201d (prime contract '+it.n.prime+', '+(how==='na'?ref:'same '+ref)+', '
-    +(dashOverlapWhy(kept.n,it.n)==='order'?'same task order '+it.n.order
-      :(it.n.ok?'task order '+it.n.order+' runs under the prime\u2019s DD-254':'both are under the prime\u2019s DD-254'))+'). Found by the batch check.';
+    +(dashOverlapWhy(kept.n,it.n)==='order'?'same task order'+(it.n.oks.length>1?'s ':' ')+it.n.order
+      :(it.n.ok?(it.n.oks.length>1?'task orders '+it.n.order+' run':'task order '+it.n.order+' runs')+' under the prime\u2019s DD-254':'both are under the prime\u2019s DD-254'))+'). Found by the batch check.';
+}
+/* The orders of a cancelled request that the DD-254 kept does not name yet. */
+function dashOverlapMissing(kept,it){
+  return it.n.ords.filter(function(o){ return kept.n.oks.indexOf(ctContractKey(o.number))<0; });
 }
 /* The dialog. Resolves [{id,reason}] to cancel, or null. */
 function dashOverlapDialog(found){
@@ -10687,6 +10999,10 @@ function dashOverlapDialog(found){
                      :'<span class="u-fs12 u-muted">'+(it.flag?'cannot be cancelled here':'needs its own')+'</span>')
           +'</div>';
       });
+      /* The DD-254 kept has to say which orders it is for. An Issued one is the
+         record of what was sent, so adding to it is left for the preparer to
+         choose. */
+      h+='<label id="ovAddRow_'+gi+'" class="u-fs12 u-flex u-g6 u-as u-mt6"><input type="checkbox" id="ovAdd_'+gi+'" class="u-mt2"><span></span></label>';
       h+='</fieldset>';
     });
     h+='<div class="u-flex u-je u-g8 u-mt12">'
@@ -10708,8 +11024,20 @@ function dashOverlapDialog(found){
         });
       });
     };
-    ov.addEventListener('change',function(e){ if(e.target&&/^ovKeep_/.test(e.target.name||'')) sync(); });
-    sync();
+    /* The box about task orders, for whichever DD-254 is now the one kept. */
+    const addSync=function(){
+      found.forEach(function(g,gi){
+        const k=ov.querySelector('input[name="ovKeep_'+gi+'"]:checked');
+        const kept=g.issued||(k?g.items[+k.value]:null), row=ov.querySelector('#ovAddRow_'+gi), open=!!(kept&&kept.open);
+        const need=!!kept&&g.flagged.some(function(it){ return it!==kept&&dashOverlapMissing(kept,it).length; });
+        row.style.display=need?'':'none';
+        row.querySelector('input').checked=need&&open;
+        row.querySelector('span').textContent='Add the cancelled requests\u2019 task orders to Block 13 of '
+          +(open?'the one you keep.':'the Issued DD-254. This changes the record of what was sent.');
+      });
+    };
+    ov.addEventListener('change',function(e){ if(e.target&&/^ovKeep_/.test(e.target.name||'')){ sync(); addSync(); } });
+    sync(); addSync();
     const close=function(v){ if(ov.parentNode) ov.parentNode.removeChild(ov); if(triggerEl&&triggerEl.focus) triggerEl.focus(); resolve(v); };
     ov.querySelector('#ovLeave').onclick=function(){ close(null); };
     ov.querySelector('#ovOk').onclick=function(){
@@ -10717,10 +11045,11 @@ function dashOverlapDialog(found){
       found.forEach(function(g,gi){
         const k=ov.querySelector('input[name="ovKeep_'+gi+'"]:checked');
         const kept=g.issued||(k?g.items[+k.value]:null); if(!kept) return;
+        const add=ov.querySelector('#ovAdd_'+gi);
         g.items.forEach(function(it,ii){
           const c=ov.querySelector('#ov_'+gi+'_'+ii+'_c');
           if(!c||!c.checked||c.disabled) return;
-          picks.push({id:it.id,reason:dashOverlapReason(kept,it)});
+          picks.push({id:it.id,reason:dashOverlapReason(kept,it),addTo:(add&&add.checked)?kept.id:'',orders:dashOverlapMissing(kept,it)});
         });
       });
       close(picks);
@@ -10738,6 +11067,8 @@ async function dashOverlapCancel(picks){
     const rec=await draftGet(p.id); if(!rec) continue;
     const prev=rec.status||'Draft';
     if(!DASH_OVERLAP_OPEN[prev]) continue;
+    /* The number goes on the DD-254 kept before the request that held it goes. */
+    if(p.addTo&&(p.orders||[]).length) await dashOrdersAdd(p.addTo,p.orders);
     rec.status='Cancelled';
     rec.cancel={reason:p.reason,date:new Date().toISOString().split('T')[0],from:prev};
     rec.updatedAt=new Date().toISOString();
@@ -10779,13 +11110,19 @@ async function dashBatchRename(id){
   await dashRenderCards();
 }
 /* The holding pattern. One reason, written as an ordinary hold on every
-   request in the batch that can still change, and marked with the batch so
+   DD-254 in the batch that can still change, an open Revision or Final behind
+   an Issued Original included, and marked with the batch so
    Release finds exactly those holds and no others. An approval hold or a hold
    added by hand is left alone by Release, and keeps its request Blocked. */
 async function dashBatchHold(id){
   const got=await dashBatchAll(id); if(!got) return;
   const b=got.batch, label=dashBatchLabel(b,b.lead);
-  const live=b.members.filter(function(r){ return !DASH_LOCKED[r.status||'Draft']; });
+  const kids=dashKidsOf(got.drafts), live=[]; let reqs=0;
+  b.members.forEach(function(root){
+    const was=live.length;
+    dashBatchChain(root,kids,function(x){ if(!DASH_LOCKED[x.status||'Draft']) live.push(x); });
+    if(live.length>was) reqs++;
+  });
   const say=(typeof uiAlert==='function')?uiAlert:function(m){ alert(m); return Promise.resolve(); };
   if(!live.length){ await say('Every request in '+label+' is already Issued, Skipped or Cancelled. There is nothing to hold.'); return; }
   const reason=await dashHoldPrompt('Blocked');
@@ -10802,16 +11139,16 @@ async function dashBatchHold(id){
     audLog(r.id,r.title||'','hold-added','Blocked: '+reasonAudit(reason)+' (batch hold, '+label+')');
     if(prev&&prev!=='Blocked') audLog(r.id,r.title||'','status',prev+' → Blocked (batch hold)');
   }
-  audLog('','','batch-held',label+': '+live.length+' request'+(live.length===1?'':'s')+' — '+reasonAudit(reason));
+  audLog('','','batch-held',label+': '+reqs+' request'+(reqs===1?'':'s')+' — '+reasonAudit(reason));
   await dashRenderCards();
 }
 async function dashBatchRelease(id){
   const got=await dashBatchAll(id); if(!got) return;
   const b=got.batch, label=dashBatchLabel(b,b.lead);
   const now=new Date().toISOString();
-  const still=[];
-  let n=0;
-  for(const r of b.members){
+  const still=[], kids=dashKidsOf(got.drafts), held=[];
+  const n=b.members.filter(function(root){ const x=dashBatchHeldIn(root,kids); x.forEach(function(r){ held.push(r); }); return x.length>0; }).length;
+  for(const r of held){
     let cleared=0, back=false, open=0;
     await draftPatch(r.id,function(x){
       (x.holds||[]).forEach(function(h){
@@ -10822,7 +11159,6 @@ async function dashBatchRelease(id){
       if(x.status==='Blocked'&&!open){ x.status='Draft'; back=true; }
     });
     if(!cleared) continue;
-    n++;
     audLog(r.id,r.title||'','hold-resolved','batch released ('+label+')');
     if(back) audLog(r.id,r.title||'','status','Blocked → Draft (batch released)');
     else if(open) still.push((r.title||'Untitled draft')+' — '+open+' other hold'+(open===1?'':'s')+' open');
@@ -10842,8 +11178,10 @@ async function dashBatchRelease(id){
    a batch never releases anything by accident. Returns how many came out. */
 async function dashBatchTakeOut(ids,why){
   let n=0;
+  const drafts=await draftAll(), kids=dashKidsOf(drafts), byId={}; drafts.forEach(function(r){ byId[r.id]=r; });
   for(const id of ids){
     let was='', title='', kept=0;
+    const later=byId[id]?dashBatchHeldIn(byId[id],kids).filter(function(x){ return x.id!==id; }):[], from=dashBatchId((byId[id]||{}).batch);
     await draftPatch(id,function(x){
       if(!x.batch) return false;
       const bid=dashBatchId(x.batch);
@@ -10854,6 +11192,11 @@ async function dashBatchTakeOut(ids,why){
     if(!was) continue;
     n++;
     audLog(id,title,'batch','taken out of '+was+(why?' ('+why+')':'')+(kept?'; its batch hold stays on it':''));
+    /* The same for a Revision or Final of this request that the hold reached. */
+    for(const x of later){
+      await draftPatch(x.id,function(y){ (y.holds||[]).forEach(function(h){ if(h&&!h.done&&h.batch===from) delete h.batch; }); });
+      audLog(x.id,x.title||'','batch','its request was taken out of '+was+'; the batch hold stays on it');
+    }
   }
   return n;
 }
@@ -10869,7 +11212,7 @@ async function dashBatchUnbatch(id){
   const ask=(typeof uiConfirm==='function')?uiConfirm:function(m){ return Promise.resolve(confirm(m)); };
   const ok=await ask('Unbatch '+label+'?\n\n'+(n===1?'Its request goes':'Its '+n+' requests go')
     +' back to the dashboard on '+(n===1?'its':'their')+' own. Nothing else about '+(n===1?'it':'them')+' changes.'
-    +(dashBatchHasHold(b.members)?dashBatchHeldNote(n):''));
+    +(dashBatchHasHold(b.members,dashKidsOf(got.drafts))?dashBatchHeldNote(n):''));
   if(!ok) return;
   const out=await dashBatchTakeOut(b.members.map(function(r){ return r.id; }),'batch unbatched');
   if(out) audLog('','','batch-unbatched',label+': '+out+' request'+(out===1?'':'s'));
@@ -10894,7 +11237,7 @@ async function dashBatchUnbatchSelected(){
   if(!roots.length){ await say('None of the selected requests is in a batch.'); return; }
   const labels={}; roots.forEach(function(r){ labels[dashBatchId(r.batch)]=dashBatchLabel(r.batch,r); });
   const names=Object.keys(labels).map(function(k){ return labels[k]; });
-  const held=roots.filter(function(r){ const bid=dashBatchId(r.batch); return (r.holds||[]).some(function(h){ return h&&!h.done&&h.batch===bid; }); }).length;
+  const kids=dashKidsOf(drafts), held=roots.filter(function(r){ return dashBatchHeldIn(r,kids).length>0; }).length;
   const n=roots.length;
   const ask=(typeof uiConfirm==='function')?uiConfirm:function(m){ return Promise.resolve(confirm(m)); };
   const ok=await ask('Take '+(n===1?'this request':'these '+n+' requests')+' out of '
@@ -10911,8 +11254,11 @@ function dashBatchToggle(id){
   if(DASH.batchClosed.has(id)) DASH.batchClosed.delete(id); else DASH.batchClosed.add(id);
   dashRenderCards();
 }
+/* This batch and nothing else: a card left ticked from before would be issued,
+   moved or exported with it. */
 async function dashBatchSelect(id){
   const got=await dashBatchAll(id); if(!got) return;
+  DASH.selected.clear();
   got.batch.members.forEach(function(r){ DASH.selected.add(r.id); });
   if(DASH.batchClosed) DASH.batchClosed.delete(got.batch.id);
   await dashRenderCards();
@@ -10922,7 +11268,7 @@ async function dashBatchSelect(id){
 function dashBatchHtml(b,members,all,kids,walkHtml,drafts){
   const id=b.id, closed=!!(DASH.batchClosed&&DASH.batchClosed.has(id));
   const label=dashBatchLabel(b,all[0]||b.lead);
-  const held=dashBatchHasHold(all);
+  const held=dashBatchHasHold(all,kids);
   const shown=(members.length<all.length)?' · '+members.length+' shown':'';
   let h='<div class="dash-batch'+(held?' held':'')+'" data-batch="'+id+'">'
     +'<div class="dash-batch-head">'
@@ -10934,11 +11280,11 @@ function dashBatchHtml(b,members,all,kids,walkHtml,drafts){
         return '<button type="button" class="dash-badge warn dash-ov-badge" onclick="dashBatchOverlapCheck(\''+id+'\')" title="Some requests in this batch have the same prime contract and the same subcontract or solicitation number, and one DD-254 may cover them. Review them">⚠ '
           +ov.length+' set'+(ov.length===1?'':'s')+' of requests may need only one DD-254</button>'; })()
     +'<span class="sp"></span>'
-    +'<button class="dash-btn" onclick="dashBatchSelect(\''+id+'\')" title="Select every request in this batch, to move, issue or export them">Select</button>'
+    +'<button class="dash-btn" onclick="dashBatchSelect(\''+id+'\')" title="Select every request in this batch and nothing else, to move, issue or export them">Select</button>'
     +'<button class="dash-btn" onclick="dashBatchRename(\''+id+'\')">Rename</button>'
     +'<button class="dash-btn" onclick="dashBatchUnbatch(\''+id+'\')" title="Break up this batch. Its requests go back to the dashboard on their own; nothing else about them changes">Unbatch</button>'
     +(held?'<button class="dash-btn dash-btn-primary" onclick="dashBatchRelease(\''+id+'\')" title="Clear the batch hold on every request and return each one with no other hold to Draft">Release batch</button>'
-          :'<button class="dash-btn dash-btn-danger" onclick="dashBatchHold(\''+id+'\')" title="Mark every request in this batch Blocked, with one reason">✋ Hold batch</button>')
+          :'<button class="dash-btn dash-btn-danger" onclick="dashBatchHold(\''+id+'\')" title="Mark every open DD-254 in this batch Blocked, with one reason, open Revisions and Finals included">✋ Hold batch</button>')
     +'</div>';
   if(!closed){
     h+='<div class="dash-batch-cards">';
@@ -12070,7 +12416,7 @@ async function dashDuplicate(id){
      DD-254 is created, and the supported-effort line at the head of Item 13. */
   rec.workspace=rec.workspace||{}; rec.workspace.texts=rec.workspace.texts||{}; rec.workspace.checks=rec.workspace.checks||{};
   const cpOrder=String((ans.party||{}).order||'').trim();
-  rec.workspace.texts.iEffort=cpOrder;
+  rec.workspace.texts.iEffort=cpOrder; rec.workspace.texts.iEffortMore='';
   rec.workspace.checks.iStandalone=cpOrder?dd254OrderStandalone((ans.party||{}).prime,cpOrder):false;
   if(rec.workspace.texts.item13!=null) rec.workspace.texts.item13=supText(rec.workspace.texts.item13,supWant(cpOrder,rec.workspace.checks.iStandalone));
   /* Owner, 11 December 2026, correcting v3.2.1 (which cleared 18f on every
@@ -12185,7 +12531,9 @@ function dashSpawnPrompt(src,tch){
     const solPrime=String(id.prime||'').trim();
     const person=String((src&&src.requestedByName)||'').trim();
     const solTitle=String((src&&src.title)||'').trim();
-    const solP={person:person,prime:solPrime,order:id.order||'',sub:id.sub||'',solicitation:id.solicitation||''};
+    /* The solicitation's further orders come across with its workspace. */
+    const extra=ordOf(src).slice(1);
+    const solP={person:person,prime:solPrime,order:id.order||'',orders:id.orders,sub:id.sub||'',solicitation:id.solicitation||''};
     /* the name follows the fields only when the tool wrote the solicitation's */
     const follow=[dashNameCompose(solP)+' — Solicitation',dashNameComposeLegacy(solP)+' — Solicitation'].indexOf(solTitle)>=0;
     const base=(solTitle||'Untitled DD-254').replace(/ — (Solicitation|Original|Rev \d+|Final)$/,'');
@@ -12196,7 +12544,7 @@ function dashSpawnPrompt(src,tch){
       +'<div class="u-fs12 u-muted u-mb10 u-lh">'+dashEsc(solTitle||'Solicitation')+'<br>The Original is the award. Enter the contract it was awarded under — the solicitation’s number is not assumed.</div>'
       +(solPrime?'<button type="button" id="spSame" class="btn small u-w100 u-tl u-mb8" style="display:block;"><b>Same as the solicitation</b> — '+dashEsc(solPrime)+'</button>':'')
       +dashPartyRow('sp_prime','Prime contract or vehicle number (Item 2a)','','Required.')
-      +dashPartyRow('sp_order','Task order, BPA, call or effort number — optional',id.order||'')
+      +dashPartyRow('sp_order','Task order, BPA, call or effort number — optional',id.order||'',extra.length?'Also for '+ordNames(extra)+', as on the solicitation. Change that on the form.':'')
       +dashPartyRow('sp_sub','Block 2b — subcontract number, or N/A',(src&&src.workspace&&src.workspace.texts&&src.workspace.texts.i2b)||'','Required on an Original. Enter the subcontract number, or N/A when this DD-254 is not a subcontract.')
       +'<div id="sp_closed" role="alert" class="u-fs12 u-b u-err u-bg-err u-bd u-r u-py8 u-px10 u-mt0 u-mb10 u-mx0 u-lh" style="display:none;"></div>'
       +dashSpawnTplHtml(tch,'Original','the solicitation')
@@ -12213,7 +12561,8 @@ function dashSpawnPrompt(src,tch){
     const refresh=function(){
       dashClosedPaint(g('sp_closed'),val('sp_prime'),val('sp_order'),null);
       if(!follow||manual) return;
-      const c=dashNameCompose({person:person,prime:val('sp_prime'),order:val('sp_order'),sub:val('sp_sub')});
+      const c=dashNameCompose({person:person,prime:val('sp_prime'),order:val('sp_order'),
+        orders:ordNumbers(ordList({iEffort:val('sp_order'),iEffortMore:ordFormat(extra)})),sub:val('sp_sub')});
       g('sp_title').value=(c||base)+' — Original';
     };
     ['sp_prime','sp_order','sp_sub'].forEach(function(x){ g(x).oninput=refresh; });
@@ -12339,7 +12688,7 @@ async function dashSpawn(id,kind){
 }
 const DASH_FIELD_LABELS={
   fcl1a:'Item 1a — Facility Clearance Level',sfg1b:'Item 1b — Safeguarding Level',
-  i2a:'Item 2a — Prime Contract Number',iEffort:'Item 2* — Optional Task Order / BPA',i2b:'Item 2b — Subcontract Number',
+  i2a:'Item 2a — Prime Contract Number',iEffort:'Item 2* — Optional Task Order / BPA',iEffortMore:'Item 2* — Further Task Orders / BPAs',i2b:'Item 2b — Subcontract Number',
   i2c:'Item 2c — Solicitation Number',i2c_due:'Item 2c — Solicitation Due Date',
   i3a_date:'Item 3a — Original Date',i3b_rev:'Item 3b — Revision Number',i3b_date:'Item 3b — Revision Date',i3c_date:'Item 3c — Final Date',
   i4prev:'Item 4 — Preceding Contract Number',i5_reqdate:'Item 5 — Retention Request Date',i5ret:'Item 5 — Retention Period',
@@ -12972,7 +13321,7 @@ function fnPerf(which){
 function fnById(id){ const e=document.getElementById(id); return e?String(e.value||'').trim():''; }
 const FN_FIELDS=[
   {key:'i2a',    label:'2a — Prime contract number',      get:function(){ return fnById('i2a'); }},
-  {key:'iEffort',label:'Task order / BPA / effort number', get:function(){ return fnById('iEffort'); }},
+  {key:'iEffort',label:'Task order / BPA / effort number', get:function(){ return ordNumbers(ordLive()).join('-'); }},
   {key:'i2b',    label:'2b — Subcontract number',         get:function(){ return fnById('i2b'); }},
   {key:'i2c',    label:'2c — Solicitation number',        get:function(){ return fnById('i2c'); }},
   /* Reproduces the behaviour the fixed convention had: a solicitation chain
@@ -14037,6 +14386,11 @@ function ctClosedFor(prime,order){
   }
   return null;
 }
+function ctClosedForAny(prime,orders){
+  let hit=ctClosedFor(prime,orders[0]||'');
+  orders.slice(1).forEach(function(x){ if(!hit) hit=ctClosedFor(prime,x); });
+  return hit;
+}
 function ctClosedInfo(t){
   if(!t||!t.closed) return null;
   const d=t.data||{};
@@ -14052,12 +14406,12 @@ function ctClosedForForm(){
   const t=sel&&typeof ctFormTemplate==='function'?ctFormTemplate(sel):null;
   if(t&&t.closed) return ctClosedInfo(t);
   const v=function(id){ return String((document.getElementById(id)||{}).value||'').trim(); };
-  return ctClosedInfo(ctClosedFor(v('i2a'),v('iEffort')));
+  return ctClosedInfo(ctClosedForAny(v('i2a'),ordNumbers(ordLive())));
 }
 /* The red line in the create and copy dialogs. */
 function dashClosedPaint(host,prime,order,chosen){
   if(!host) return null;
-  const t=(chosen&&chosen.kind==='ct'&&chosen.t&&chosen.t.closed)?chosen.t:ctClosedFor(prime,order);
+  const t=(chosen&&chosen.kind==='ct'&&chosen.t&&chosen.t.closed)?chosen.t:ctClosedForAny(prime,[].concat(order));
   const c=ctClosedInfo(t);
   host.style.display=c?'block':'none';
   host.textContent=c?('⛔ This contract is closed. '+c.note+' The DD-254 can still be prepared; the form will ask why before it can leave Draft.'):'';
@@ -14737,7 +15091,7 @@ async function ctSaveFormTemplate(btn){
   if(window.DD254_READONLY) return;
   const state=document.getElementById('ctSaveFormState');if(state)state.textContent='';
   if(window.TPL_EDIT_KIND==='ct'&&(TPL_DIRTY||TPL_TOUCH_T||TPL_SAVE_PENDING)&&!(await dashTplFlush()))return;
-  const name=await uiPrompt('Save this language template — enter a name:',ctGv('i2a')+(ctGv('iEffort')?' · '+ctGv('iEffort'):''));
+  const name=await uiPrompt('Save this language template — enter a name:',ctGv('i2a')+(ctGv('iEffort')&&ordLive().length<2?' · '+ctGv('iEffort'):''));
   if(name===null||!String(name).trim())return;
   const arr=tplLoad(TPL_CT), active=ctActiveTpl();
   if(arr.some(function(t){return ctDupText(t.label).toLowerCase()===ctDupText(name).toLowerCase();}))return alert('A template with this name already exists. Choose a different name or edit the existing template in the repository.');
@@ -14872,7 +15226,7 @@ function ctCk(id){ const e=document.getElementById(id); return !!(e&&e.checked);
 function ctCaptureData(){
   const rsel=document.querySelector('input[name="i12route"]:checked');
   const d={
-    level:ctGv('fcl1a'),cls:ctGv('clsSel'),primeContract:ctGv('i2a'),taskOrder:ctGv('iEffort'),orderType:ctOrderType(ctGv('iOrderType')),_droppedStandalone:ctCk('iStandalone'),
+    level:ctGv('fcl1a'),cls:ctGv('clsSel'),primeContract:ctGv('i2a'),taskOrder:ordLive().length>1?'':ctGv('iEffort'),orderType:ctOrderType(ctGv('iOrderType')),_droppedStandalone:ctCk('iStandalone'),
     c10:{},t10k:ctGv('i10k'),
     c11:{},t11m:ctGv('i11m'),
     i12route:rsel?rsel.value:'', i12:ctGv('i12'), i12specify:ctGv('i12specify'),
@@ -17626,7 +17980,7 @@ function rsumPhrase(group,was,now){
 function rsumItem13(ws){
   const t=(ws&&ws.texts)||{};
   let v=rsumStripAny(t.item13||'');
-  const n=String(t.iEffort||'').trim(), sup=n?('This is in support of effort '+n+'.'):'';
+  const sup=supWant(ordList(t,(ws&&ws.selects)||{}),false);
   if(sup&&v.indexOf(sup)===0) v=v.slice(sup.length);
   [(typeof pdqTextGet==='function')?pdqTextGet():'',PDQ_TEXT].forEach(function(t){
     if(typeof t==='string'&&t) v=v.split(t).join('');
@@ -17640,6 +17994,7 @@ function rsumText(parent,ws){
   const val=function(w,group,key){
     if(group==='checks') return ((w.checks||{})[key])?'checked':'';
     if(group==='perf') return (w.perf||[]).map(function(x){ return [x.loc,x.cage,x.cso].map(function(y){ return String(y||'').trim(); }).join(' | '); }).join('\n');
+    if(key==='iEffort') return ordNumbers(ordList(w.texts,w.selects)).join(', ');
     return rsumShow(group,key,(w[group]||{})[key]);
   };
   RSUM_FIELDS.forEach(function(f){
