@@ -20,7 +20,7 @@
 -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DD254 Interactive v3.6.0</title>
+<title>DD254 Interactive v3.6.2</title>
 <style id="sf328Design">
 /* ── THE STYLESHEET ── v3.0.0
    Every rule the page uses, in one place: SF-328's tokens, the base and form
@@ -573,7 +573,7 @@ body.wiz-scroll .panel-col{grid-column:2;grid-row:1 / span 2}
 .fw{background:transparent;color:var(--ink);border-radius:8px}
 /* The marking bars run the full width, like the demo banner: they are
    markings, not decoration. updateBanner sets the colour for CUI. */
-.cls-banner{display:block;text-align:center;background:var(--mark-u);color:#fff;padding:3px 8px;font-size:12px;font-weight:700;letter-spacing:.8px}
+.cls-banner{display:block;text-align:center;background:#1a6030;color:#fff;padding:3px 8px;font-size:12px;font-weight:700;letter-spacing:.8px}
 .wizard-progress{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:0 4px}
 .wp-text{flex:1;font-size:13px;font-weight:600;color:var(--ink)}
 .wp-bar{display:none}
@@ -1512,7 +1512,7 @@ button.dash-tile{cursor:pointer}
 <label class="sub-lbl u-mt8" for="i2b"><span class="sub-ltr">2b</span> Subcontract Number</label>
 <input type="text" id="i2b" placeholder="Subcontract number (prime-to-sub only)" oninput="run()">
 <div class="alert alert-r" id="a2bNeedsa">⚠️ <strong>REQUIRED:</strong> If 2b (subcontract) is filled, 2a (prime contract number) must also be filled.</div>
-<div class="alert alert-r" id="a2bSubSign" style="display:none;">⚠️ <strong>SUBCONTRACTOR SIGNATURE REQUIRED:</strong> This is a subcontract DD Form 254. The subcontractor <em>must</em> sign this form before access to any Special Access Program or classified information is granted. For SAP contracts, the subcontractor's authorized representative must sign this DD Form 254. The form provides no subcontractor signature block — capture the signature by the method your programme accepts and record how it was obtained.</div>
+<div class="alert alert-r" id="a2bSubSign" style="display:none;">⚠️ <strong>SUBCONTRACTOR SIGNATURE REQUIRED:</strong> This is a SAP subcontract DD Form 254. The subcontractor's authorized representative <em>must</em> sign it. The form provides no subcontractor signature block — capture the signature by the method your programme accepts and record how it was obtained. Hold SAP access until you have the signature: a contractor nominee needs a valid and current DD Form 254 (DoDM 5205.07 §13.2.a.(4)).</div>
 </div>
 <div class="sc">
 <label class="sub-lbl" for="i2c"><span class="sub-ltr">2c</span> Solicitation / Other Number</label>
@@ -1714,7 +1714,7 @@ button.dash-tile{cursor:pointer}
 <summary>Overall Instructions for Item 10</summary>
 <p>These are <strong>access</strong> requirements, not safeguarding. Check all that apply regardless of where access occurs. Provide details in Item 13 or 14.</p>
 <div class="rule-r">10c (CNWDI) checked → 10b (Restricted Data) MUST also be checked.</div>
-<div class="rule-r">10f (SAP) checked → Item 14 MUST be YES and Item 15 must be completed.</div>
+<div class="rule-r">10f (SAP) checked → Item 14 MUST be YES. Item 15 is YES for a carve-out; if DCSA keeps cognizance of the SAP, note that in Item 13.</div>
 <div class="rule-r">10e(1) SCI checked → Item 15 must identify the Senior Intelligence Officer responsible.</div>
 <div class="rule-w">10a COMSEC + accountable material stored at contractor → also check 11h. COMSEC accessed ONLY at government facility → do NOT check 11h.</div>
 <div class="rule-n">10j CUI: Do NOT check unless this classified contract ALSO has CUI requirements. Do NOT use for CUI-only contracts.</div>
@@ -1786,15 +1786,14 @@ button.dash-tile{cursor:pointer}
 <div class="cd">SAP access required — triggers Item 14 YES and Item 15</div>
 <div class="cbi-rules">
 <span class="rr">Item 14 MUST be YES</span>
-<span class="rr">Item 15 MUST be completed — identify the inspecting CSO for the SAP</span>
 <span class="rn">GCA approval required before subcontracting</span>
 <span class="rr">GCA SAP office provides additional security requirements (reference in Item 14)</span>
-<span class="rr">If DCSA retains SAP cognizance → note in Item 13. If carve-out → Item 15 identifies SAP CSO</span>
+<span class="rr">If DCSA has been relieved of security cognizance (a carve-out), mark Item 15 YES and identify the CSO for the SAP. If DCSA keeps cognizance, note that in Item 13. (DD Form 254 Instructions, Item 10f(4)–(5))</span>
 <span class="rr">Coordinate applicable SAP contractual requirements with the PSM/PSO. DFARS 252.204-7005 is reserved and is not a SAP clause.</span>
-<span class="rr">SAP addendum required — must list all PIDs and period of performance. Addendum is classified and transmitted separately from this DD Form 254 via PSM/PSO-approved channels. (DoDM 5205.07 §10.1.c)</span>
+<span class="rr">SAP addendum required — must list the specific PIDs and the period of performance. (DoDM 5205.07 §10.1.a.(1), §10.1.c.(1)) A classified addendum is a separate supplement: do not send it with an unclassified or CUI form.</span>
 <span class="rr">Coordinate routing with your PSM or PSO prior to release. (DoDM 5205.07 §10.1)</span>
-<span class="rr">Collateral classified information incorporated into this SAP contract must be listed on this form or approved by PSM/PSO before entry. (DoDM 5205.07 §4.4.d)</span>
-<span class="rn">If this SAP is acknowledged: the DD Form 254 may be unclassified or CUI. If unacknowledged: the form itself may be CUI and the addendum will be classified — consult your PSO on handling. (DoDM 5205.07 §10.1.c)</span>
+<span class="rr">Acknowledged SAP: collateral contract information incorporated into it, including accountable non-SAP information, must be listed on this form or approved by the PSM or PSO before entry. (DoDM 5205.07 §4.4.d)</span>
+<span class="rn">CONFLICT: DoDM 5205.07 §10.1.c says a classified SAP addendum may supplement an unclassified or CUI form. DoDI 5205.11 §5.5.b says a standardized classified addendum will detail all SAP protocols for each contract. Ask the PSM or PSO which applies to this contract.</span>
 <span class="rn">HVSACO: If any non-SAP contract information carries the HVSACO marking, it must be stored in an accredited SAPF or SCIF and handled via SAP-approved channels only. HVSACO is a control marking, not a classification level. Include HVSACO training in contractor indoctrination. (DoDM 5205.07 §4.1)</span>
 <span class="rr">At SAP closeout, coordinate disposition and the termination plan. A final DD Form 254 addresses continued SAP security requirements. Contractor shall not retain SAP information without specific written GCA authorization. (DoDM 5205.07 §10.5)</span>
 </div></div>
@@ -1864,7 +1863,7 @@ GCA and GAM written permission required before SAP information is used. An estab
 </div>
 </div></div>
 <div class="alert alert-r" id="a10cForces10b"><strong>AUTO-REQUIRED:</strong> 10c (CNWDI) forces 10b (Restricted Data) — both are now marked.</div>
-<div class="alert alert-r" id="a10fItem14"><strong>REQUIRED (10f SAP):</strong> Item 14 must be YES and Item 15 must be completed with the inspecting SAP security office.</div>
+<div class="alert alert-r" id="a10fItem14"><strong>REQUIRED (10f SAP):</strong> Item 14 must be YES. For a carve-out, Item 15 must be YES and identify the CSO for the SAP. If DCSA keeps cognizance of the SAP, note that in Item 13.</div>
 <div class="alert alert-r" id="a10e1Item15"><strong>REQUIRED (10e1 SCI):</strong> Item 15 must identify the Senior Intelligence Officer with exclusive security responsibility for SCI material.</div>
 <details id="accessAdvisorBox" open class="u-mt10 u-bd2 u-bc-info u-r u-bg-info u-ovhid">
 <summary class="u-ptr u-py10 u-px12 u-bg-info u-info u-fs125 u-b">
@@ -2199,14 +2198,14 @@ function i13PastePlain(e){
 /* The single version of record. Section banners used to carry the release they
    were written in, which read like competing version declarations; they were
    only ever history and have been removed. */
-const TOOL_VERSION='2.196';
+const TOOL_VERSION='2.198';
 /* The release name had a second, hand-typed copy in the header markup and it
    drifted: v1.14.0 shipped announcing itself as v1.12.0 on the one line a
    reviewer compares against the download. The header now renders from this
    constant, and make_build_facts.py refuses a build whose title, filename or any
    literal release string disagrees with it. The OMB expiry belongs to the
    form's information collection, so it sits beside the OMB number instead. */
-const RELEASE_VERSION='3.6.0';
+const RELEASE_VERSION='3.6.2';
 function releaseLabel(){ return 'DD254 Interactive v'+RELEASE_VERSION; }
 document.getElementById('toolVer').textContent='Tool v'+TOOL_VERSION;
 document.getElementById('releaseVer').textContent=releaseLabel();
@@ -2266,7 +2265,7 @@ function sanitizePdfText(t){return String(t==null?'':t).replace(/[\u2018\u2019\u
 <label><input type="radio" name="i15" value="no" id="i15no" checked onchange="toggleRev('i15Rev',false);run()"> No — DCSA CSO retains all inspection responsibility</label>
 <label><input type="radio" name="i15" value="yes" id="i15yes" onchange="toggleRev('i15Rev',true);run()"> Yes — Other agency responsible for some/all inspections</label>
 </div>
-<div class="alert alert-r" id="a15Req"><strong>REQUIRED:</strong> One or more selections (10e1 SCI / 10f SAP) require Item 15 to be completed.</div>
+<div class="alert alert-r" id="a15Req"><strong>REQUIRED (10e1 SCI):</strong> Item 15 must be completed.</div>
 <div class="crev" id="i15Rev">
 <textarea id="i15text" placeholder="Explain which contract elements are outside DCSA CSO inspection responsibility and identify the government activity responsible for those inspections.&#10;&#10;For SCI: '[Agency] Senior Intelligence Officer has exclusive security responsibility for SCI classified material released or developed under this contract and held within the contractor's SCIF.'&#10;&#10;For SAP carve-out: Identify the SAP CSO." style="min-height:80px;"></textarea>
 <div class="hint">Always provide a copy of this DD Form 254 to the DCSA CSO even when YES is checked here.</div>
@@ -2821,7 +2820,7 @@ const VALIDATION_ALERT_REFERENCES={
   a1bNeeded:{label:'Authority',text:'DD Form 254 Instructions, Items 11b(2), 11c(1), and 11d(1)'},
   a1bShouldNone:{label:'Authority',text:'DD Form 254 Instructions, Item 11a(1)'},
   a2bNeedsa:{label:'Authority',text:'DD Form 254 Instructions, Item 2'},
-  a2bSubSign:{label:'Authority',text:'DoDM 5205.07 (2025), paragraph 10.1.d (SAP subcontract DD Form 254)'},
+  a2bSubSign:{label:'Authority',text:'DoDM 5205.07 (2025), paragraph 10.1.d (SAP subcontract DD Form 254) and paragraph 13.2.a.(4) (SAP access)'},
   a3cItem5:{label:'Authority',text:'DD Form 254 Instructions, Item 3c(1)–(2) and Item 5'},
   a4Item13:{label:'Authority',text:'DD Form 254 Instructions, Item 4'},
   a5Item13:{label:'Authority',text:'DD Form 254 Instructions, Item 5'},
@@ -2845,7 +2844,7 @@ const VALIDATION_ALERT_REFERENCES={
   a10f11f:{label:'Authority',text:'DoDM 5205.07 (2025), paragraph 4.5'},
   a11l_check:{label:'Authority',text:'DD Form 254 Instructions, Item 11l; DoDI 5200.48'},
   a14Req:{label:'Authority',text:'DD Form 254 Instructions, Item 10f, Item 11i(1), Item 11j(1), and Item 14'},
-  a15Req:{label:'Authority',text:'DD Form 254 Instructions, Item 10f(4) and Item 15(2)(a)–(b)'},
+  a15Req:{label:'Authority',text:'DD Form 254 Instructions, Item 15(2)(a)'},
   a18d:{label:'Authority',text:'DD Form 254 Instructions, Item 11f(2)–(4) and Item 18'},
   a18bReq:{label:'Authority',text:'DD Form 254 Instructions, Item 18'}
 };
@@ -3031,7 +3030,8 @@ show('a11l_check', S.c['11l']&&!S.c['10j']);
 const i14req=S.c['10f']||S.c['11i']||S.c['11j'];
 show('a14Req', i14req&&S.i14==='no');
 // ── Item 15 required
-const i15req=S.c['10f']||S.c['10e1'];
+// 10f alone does not require it: DCSA may keep cognizance of the SAP.
+const i15req=S.c['10e1'];
 show('a15Req', i15req&&S.i15==='no');
 // ── 18d for 11f
 show('a18d', S.c['11f']&&!ck('dist18d')?.checked);
@@ -3663,7 +3663,7 @@ else complete.push('Item 9: Description entered');
 if(S.c['11a']&&(!ck('item13')?.value.includes('8')&&!ck('item13')?.value.includes('11a')&&!ck('item13')?.value.length)) warns.push('Item 11a: Ensure Item 8a identifies where contractor will access classified info');
 if(S.c['10c']&&!S.c['10b']) errors.push('Item 10: 10c (CNWDI) requires 10b (Restricted Data)');
 if(S.c['10f']&&S.i14==='no') errors.push('Item 14: Must be YES because 10f (SAP) is checked');
-if(S.c['10f']&&S.i15==='no') errors.push('Item 15: Must be completed because 10f (SAP) is checked');
+if(S.c['10f']&&S.i15==='no') warns.push('Item 15: 10f (SAP) is checked and Item 15 is No. If DCSA has been relieved of security cognizance (a carve-out), mark Item 15 Yes and identify the CSO for the SAP. If DCSA keeps cognizance, note that in Item 13.');
 if(S.c['10e1']&&S.i15==='no') errors.push('Item 15: Must identify Senior Intelligence Officer because 10e1 (SCI) is checked');
 if(S.c['11i']&&S.i14==='no') errors.push('Item 14: Must be YES because 11i (TEMPEST) is checked');
 if(S.c['11j']&&S.i14==='no') errors.push('Item 14: Must be YES because 11j (OPSEC) is checked');
@@ -3746,7 +3746,7 @@ if(S.c['11l']&&!S.c['10j']) warns.push('Item 11l: Should only be checked when It
 /* The flag is supposed to ADD a constraint, and a hidden advisory panel is not
    a constraint - it left no trace in the warning count, the preparer worksheet
    or the workflow. Stated as a finding so it travels with the record. */
-if(S.sapSub) warns.push('SAP subcontract: this DD Form 254 is not complete until the subcontractor’s authorized representative signs it. DoDM 5205.07 §10.1.d does not name a block, and the form provides no subcontractor signature field — capture the signature by the method your programme accepts (a signed copy, an addendum, or a separate written acknowledgement) and record which. Do not grant access to SAP or classified information until you hold it.');
+if(S.sapSub) warns.push('SAP subcontract: this DD Form 254 is not complete until the subcontractor’s authorized representative signs it. DoDM 5205.07 §10.1.d does not name a block, and the form provides no subcontractor signature field — capture the signature by the method your programme accepts (a signed copy, an addendum, or a separate written acknowledgement) and record which. Hold SAP access until you have the signature: a contractor nominee needs a valid and current DD Form 254 (DoDM 5205.07 §13.2.a.(4)).');
 if(S.c['11f']) warns.push('Item 11f: Ensure Item 13 identifies U.S. activity, city, and country of overseas performance');
 if(S.c['11f']&&!ck('dist18d')?.checked) warns.push('Item 18d: Should be checked for overseas access (11f)');
 if(S.c['10g']) warns.push('10g NATO: Item 13 must note NATO access briefing/debriefing is required');
@@ -4045,7 +4045,7 @@ const TPL_DEFAULTS = {
 '10d': {label:'Ref. 10d — Formerly Restricted Data', text:'Reference 10d:\n\nAccess to FORMERLY RESTRICTED DATA (FRD) requires a final U.S. Government clearance at the appropriate level. FRD is classified nuclear information that has been jointly determined by the Department of Energy and the Department of Defense to be transmittable or deliverable to allies. Further disclosure of FRD, to include subcontracting, requires prior approval of the GCA. Contractor shall handle FRD in accordance with applicable DoE/DoD joint guidance.'},
 '10e1': {label:'Ref. 10e(1) — SCI Access', text:'Reference 10e(1):\n\nAccess to Sensitive Compartmented Information (SCI) requires a final U.S. Government Top Secret clearance and SCI access eligibility as determined by the Intelligence Community. SCI access must be approved by the cognizant Intelligence Community element prior to access. Contractor personnel requiring SCI access shall be processed through [IDENTIFY COGNIZANT SCI AUTHORITY]. Access to SCI programs/caveats is authorized only for the specific programs identified in Item 14 or by separate SCI contract authority. This DD Form 254 does not grant SCI access — a separate SCI administrative agreement (SAA) or contract action is required. Reference Item 15 — the Senior Intelligence Officer (SIO) of the requiring activity may have CSO responsibility for SCI elements of this contract.'},
 '10e2': {label:'Ref. 10e(2) — Non-SCI Intelligence', text:'Reference 10e(2):\n\nAccess to Non-SCI National Intelligence Information requires a final U.S. Government clearance at the appropriate level. Contractor personnel shall be authorized to access only those categories of non-SCI intelligence information specifically required for performance of this contract. Categories of non-SCI intelligence information authorized under this contract include: [LIST SPECIFIC CATEGORIES — e.g., TALENT KEYHOLE imagery products, SIGINT-derived finished intelligence, etc.]. Further disclosure, to include subcontracting, requires prior GCA approval.'},
-'10f': {label:'Ref. 10f — SAP Access', text:'Reference 10f:\n\nAccess to Special Access Program (SAP) information requires a final U.S. Government clearance at the appropriate level AND specific SAP access approval from the cognizant Program Security Officer (PSO). This DD Form 254 does not grant SAP access — a separate SAP contract action or Program Access Request (PAR) is required. SAP security requirements for this contract are established in Item 14 and/or under separate contract authority from the cognizant SAP authority.\n\nSAP ADDENDUM: A classified SAP addendum accompanies this DD Form 254 and identifies the applicable Program Identifier(s) (PIDs), period of performance, and SAP-specific security requirements. Contractors will not be granted access to SAPs — whether by individual PID or by portfolio — that are not identified on the SAP addendum. Refer to the addendum for all SAP-specific access controls. (Ref: DoDM 5205.07 §10.1.c)\n\nCOLLATERAL INFORMATION: Any collateral (non-SAP) classified contract information incorporated into an acknowledged SAP, including accountable non-SAP material, must be listed on this DD Form 254 or approved by the PSM or PSO before entry into the SAP environment. (Ref: DoDM 5205.07 §4.4.d)\n\nSUBCONTRACTING: Prior GCA approval is required before imposing SAP requirements on any subcontractor. The contractor shall not disclose the existence of, or any information about, any SAP to any person not authorized access to that specific SAP. Subcontractor DD Form 254s must be signed by the subcontractor before access is granted. (Ref: DoDM 5205.07 §10.1.d, §10.3)\n\nCONTRACT CLOSEOUT: Upon contract completion or closeout, a final DD Form 254 will be issued by the GCA for the continuation of SAP security requirements. The contractor shall not retain any SAP information unless specifically authorized in writing by the GCA. The contractor shall develop a termination plan for PSM/PSO approval covering disposition of all residual hardware, software, documentation, SAPF accreditation, and personnel accesses. (Ref: DoDM 5205.07 §10.5)'},
+'10f': {label:'Ref. 10f — SAP Access', text:'Reference 10f:\n\nAccess to Special Access Program (SAP) information requires a final U.S. Government clearance at the appropriate level AND specific SAP access approval from the cognizant Program Security Officer (PSO). This DD Form 254 does not grant SAP access — a separate SAP contract action or Program Access Request (PAR) is required. SAP security requirements for this contract are established in Item 14 and/or under separate contract authority from the cognizant SAP authority.\n\nSAP ADDENDUM: A SAP addendum accompanies this DD Form 254 and identifies the applicable Program Identifier(s) (PIDs), period of performance, and SAP-specific security requirements. Contractors will not be granted access to SAPs — whether by individual PID or by portfolio — that are not identified on the SAP addendum. Refer to the addendum for all SAP-specific access controls. (Ref: DoDM 5205.07 §10.1.a.(1), §10.1.c)\n\nCOLLATERAL INFORMATION: Any collateral (non-SAP) classified contract information incorporated into an acknowledged SAP, including accountable non-SAP material, must be listed on this DD Form 254 or approved by the PSM or PSO before entry into the SAP environment. (Ref: DoDM 5205.07 §4.4.d)\n\nSUBCONTRACTING: Prior GCA approval is required before imposing SAP requirements on any subcontractor. The contractor shall not disclose the existence of, or any information about, any SAP to any person not authorized access to that specific SAP. Subcontractor DD Form 254s must be signed by the subcontractor, and a contractor nominee for SAP access must have a valid and current DD Form 254. (Ref: DoDM 5205.07 §10.1.d, §10.3, §13.2.a.(4))\n\nCONTRACT CLOSEOUT: Upon contract completion or closeout, a final DD Form 254 will be issued by the GCA for the continuation of SAP security requirements. The contractor shall not retain any SAP information unless specifically authorized in writing by the GCA. The contractor shall develop a termination plan for PSM/PSO approval covering disposition of all residual hardware, software, documentation, SAPF accreditation, and personnel accesses. (Ref: DoDM 5205.07 §10.5)'},
 '10g': {label:'Ref. 10g — NATO', text:'Reference 10g:\n\nAccess to NATO information requires a final U.S. Government clearance at the appropriate level and a NATO access briefing/debriefing. Prior GCA approval is required before imposing NATO requirements on a subcontractor. Contractor personnel requiring SIPRNET access for contract performance shall receive a NATO awareness briefing even if actual knowledge of NATO information is not required.'},
 '10h': {label:'Ref. 10h — Foreign Government Information', text:'Reference 10h:\n\nAccess to Foreign Government Information (FGI) requires a final U.S. Government clearance at the appropriate level. FGI shall be protected at the equivalent U.S. classification level or as required by applicable bilateral or multilateral security agreements. Contractor personnel may not further disclose FGI to any person not authorized access, including to other employees or subcontractors, without GCA approval. The specific foreign government(s) whose information may be accessed under this contract: [LIST COUNTRIES/INTERNATIONAL ORGANIZATIONS]. Contractor shall handle FGI in accordance with applicable Status of Forces Agreements (SOFAs), Technical Security Cooperation Agreements (TSCAs), and NISPOM Chapter 10 or equivalent authority.'},
 '10i': {label:'Ref. 10i — ACCM', text:'Reference 10i:\n\nAccess to Alternative Compensatory Control Measures (ACCM) information requires a final U.S. Government clearance at the appropriate level and specific ACCM access approval. ACCM are additional security measures used to protect classified information that are not SAPs but require controls beyond normal NISPOM requirements. ACCM security requirements for this contract are identified in Item 14 and/or under separate security guidance provided by the GCA. The contractor shall not disclose the existence of any ACCM or ACCM-protected information to any person not specifically authorized access. Prior GCA approval is required before imposing ACCM requirements on a subcontractor.'},
@@ -10508,7 +10508,7 @@ async function dashSetStatus(id,val){
          not pass silently either, because the thing that is easy to forget is
          exactly that access stays closed until the signature comes back. */
       if(dashSapSub(rec)&&!(rec.countersign&&rec.countersign.received)){
-        await uiAlert('✋ SAP subcontract — subcontractor signature outstanding.\n\nThis DD Form 254 is not complete until the subcontractor’s authorized representative signs it. DoDM 5205.07 §10.1.d does not name a block, and the form provides no subcontractor signature field — capture the signature by whatever method your programme accepts (a signed copy, an addendum, or a separate written acknowledgement) and record where it is held, on the card.\n\nDo not grant access to SAP or classified information under this form until you hold that signature.');
+        await uiAlert('✋ SAP subcontract — subcontractor signature outstanding.\n\nThis DD Form 254 is not complete until the subcontractor’s authorized representative signs it. DoDM 5205.07 §10.1.d does not name a block, and the form provides no subcontractor signature field — capture the signature by whatever method your programme accepts (a signed copy, an addendum, or a separate written acknowledgement) and record where it is held, on the card.\n\nHold SAP access until you have the signature: a contractor nominee needs a valid and current DD Form 254 (DoDM 5205.07 §13.2.a.(4)).');
         audLog(id,rec.title,'issued-sap-signature-owed','access withheld until the subcontractor signature is held');
       }
       if(!(rec.niss&&rec.niss.on)){
@@ -11716,7 +11716,7 @@ async function dashRenderCards(openId){
     const _csGot=!!(r.countersign&&r.countersign.received);
     const csB=_sapSub?(_csGot
       ?'<span class="dash-badge ok" title="Signed — '+dashEsc((r.countersign&&r.countersign.how)||'location not recorded')+' — click to clear" onclick="dashCsToggle(\''+r.id+'\')">countersigned ✓ '+dashEsc(r.countersign.date||'')+'</span>'
-      :'<span class="dash-badge err" title="SAP subcontract — this DD Form 254 is not complete until the subcontractor’s authorized representative signs it. The form provides no subcontractor signature block, so capture it by the method your programme accepts. Do not grant access until you hold it. Click to record it. (DoDM 5205.07 §10.1.d)" onclick="dashCsToggle(\''+r.id+'\')">✋ SAP countersignature owed</span>'):'';
+      :'<span class="dash-badge err" title="SAP subcontract — this DD Form 254 is not complete until the subcontractor’s authorized representative signs it. The form provides no subcontractor signature block, so capture it by the method your programme accepts. Hold SAP access until you have the signature. Click to record it. (DoDM 5205.07 §10.1.d, §13.2.a.(4))" onclick="dashCsToggle(\''+r.id+'\')">✋ SAP countersignature owed</span>'):'';
     /* v2.25.1 (P0.3): the flow-down chip that stood here compared a card with its
        parentId record, which is always an earlier issuance of the same contract,
        so it never showed. Removed until a subcontract can name its prime. */
@@ -19663,7 +19663,7 @@ function exportPrep254() {
   // Subcontract-specific
   const isSAPflag = gc('sapFlag');
   if(isSAPflag && (isSub || gv('i7a'))) {
-    must.push('SAP SUBCONTRACT: Subcontractor authorized representative must sign this DD Form 254 before any classified access is granted. No signature block is provided on the form — record how the signature was obtained. (DoDM 5205.07 §10.1.d)');
+    must.push('SAP SUBCONTRACT: Subcontractor authorized representative must sign this DD Form 254. No signature block is provided on the form — record how the signature was obtained. (DoDM 5205.07 §10.1.d) Hold SAP access until you have the signature: a contractor nominee needs a valid and current DD Form 254 (DoDM 5205.07 §13.2.a.(4)).');
   }
   if(isSub) {
     must.push('Item 17e: Enter the prime contractor CAGE code (subcontract forms only).');
@@ -19674,9 +19674,9 @@ function exportPrep254() {
   // SAP-specific
   if(hasSAP) {
     must.push('Item 14: MUST be YES when 10f (SAP) is checked.');
-    must.push('Item 15: MUST be completed when 10f (SAP) is checked — identify the inspecting CSO/SAP CSO.');
-    must.push('SAP ADDENDUM: Prepare a classified SAP addendum identifying all PIDs and the period of performance. Route through PSM/PSO. (DoDM 5205.07 §10.1.c)');
-    must.push('COLLATERAL INFO: List any non-SAP classified material incorporated into this SAP contract on this DD Form 254 or obtain PSM/PSO approval before entry. (DoDM 5205.07 §4.4.d)');
+    if(!i15yes) must.push('Item 15: Confirm who inspects the SAP work. If DCSA has been relieved of security cognizance (a carve-out), mark Item 15 YES and identify the CSO for the SAP. If DCSA keeps cognizance, note that in Item 13. (DD Form 254 Instructions, Item 10f(4)–(5))');
+    must.push('SAP ADDENDUM: Prepare a SAP addendum listing the specific PIDs and the period of performance (DoDM 5205.07 §10.1.a.(1), §10.1.c.(1)). CONFLICT on whether it is classified: DoDM 5205.07 §10.1.c says a classified addendum may supplement the form; DoDI 5205.11 §5.5.b says a standardized classified addendum will detail all SAP protocols. Ask the PSM or PSO which applies, and route through them.');
+    must.push('COLLATERAL INFO: If this is an acknowledged SAP, list any collateral contract information incorporated into it, including accountable non-SAP information, on this DD Form 254 or obtain PSM/PSO approval before entry. (DoDM 5205.07 §4.4.d)');
     notes.push('SAP CLOSEOUT: A final DD Form 254 is required at contract closeout. Contractor may not retain SAP information without written GCA authorization. (DoDM 5205.07 §10.5)');
     const irdYesPrep=document.querySelector('input[name="ird10f"]:checked')?.value==='yes';
     if(irdYesPrep){
@@ -19941,12 +19941,12 @@ function coPackageModel(audience){
     coMust.push('SUBCONTRACT: Verify Item 17e contains the prime contractor CAGE code.');
     coMust.push('SUBCONTRACT: Confirm Item 18b (Subcontractor FSO) distribution is checked.');
   }
-  if(sapSub && gc('sapFlag')) coMust.push('SAP SUBCONTRACT: This DD Form 254 is not effective until signed by the subcontractor’s authorized representative. The form provides no subcontractor signature block. (DoDM 5205.07 §10.1.d)');
+  if(sapSub && gc('sapFlag')) coMust.push('SAP SUBCONTRACT: This DD Form 254 must be signed by the subcontractor’s authorized representative. The form provides no subcontractor signature block. (DoDM 5205.07 §10.1.d)');
 
   if(hasSAP) {
     coMust.push('SAP: Coordinate with the Program Security Officer (PSO) and Program Security Manager (PSM) before issuing this DD Form 254.');
-    coMust.push('SAP: Ensure a classified SAP addendum is prepared identifying all Program Identifiers (PIDs) and period of performance. Route the addendum through PSM/PSO-approved secure channels — not with this form. (DoDM 5205.07 §10.1.c)');
-    coMust.push('SAP: Item 14 must be YES. Item 15 must identify the cognizant SAP CSO or PSO responsible for inspection.');
+    coMust.push('SAP: Ensure a SAP addendum is prepared listing the specific Program Identifiers (PIDs) and the period of performance. (DoDM 5205.07 §10.1.a.(1), §10.1.c.(1)) Whether it must be classified is in conflict (DoDM 5205.07 §10.1.c; DoDI 5205.11 §5.5.b): ask the PSM or PSO. If it is classified, route it separately through PSM/PSO-approved secure channels — not with this form.');
+    coMust.push('SAP: Item 14 must be YES. For a carve-out, Item 15 must identify the CSO for the SAP. If DCSA keeps cognizance of the SAP, Item 13 must say so.');
     coMust.push('SAP: Contractors will not be granted access to SAPs not identified on the SAP addendum. (DoDM 5205.07 §10.1.c(2))');
     coMust.push('SAP CLOSEOUT: A final DD Form 254 must be issued at contract closeout. The contractor may not retain any SAP information without written GCA authorization. (DoDM 5205.07 §10.5)');
     if(P) coMust.push('SAP + SUBCONTRACT: The PSM or PSO must be notified if the prime contractor imposes SAP security requirements on a subcontractor that exceed those in this form. (DoDM 5205.07 §10.1.b)');
@@ -20031,7 +20031,7 @@ function coPackageModel(audience){
 
   const banners=[];
   if(hasSAP) banners.push({cls:'sap-banner',text:'🔐 SPECIAL ACCESS PROGRAM (SAP) CONTRACT — Coordinate with PSM/PSO before routing'});
-  if(sapSub && gc('sapFlag')) banners.push({cls:'sub-banner',text:'📋 SAP SUBCONTRACT — subcontractor signature required before access is granted; the form provides no block for it (DoDM 5205.07 §10.1.d)'});
+  if(sapSub && gc('sapFlag')) banners.push({cls:'sub-banner',text:'📋 SAP SUBCONTRACT — subcontractor signature required; the form provides no block for it (DoDM 5205.07 §10.1.d)'});
   else if(P) banners.push({cls:'sub-banner',text:'📋 SUBCONTRACT FORM'});
 
   const summary=[
@@ -20162,7 +20162,7 @@ ${m.sapSub?`
     <tr><th scope="row">Subcontractor (7a)</th><td>${cell(m.sapSub.name)}</td></tr>
     <tr><th scope="row">Subcontractor CAGE (7b)</th><td>${cell(m.sapSub.cage)}</td></tr>
   </table>
-  <div style="font-size:10px;color:#566573;margin-top:6px;">The subcontractor's authorized representative must sign before access is granted. The DD Form 254 has no subcontractor signature block and this package is not one: capture the signature however the program accepts it, then record where it is held with Countersigned on the dashboard card.</div>
+  <div style="font-size:10px;color:#566573;margin-top:6px;">The subcontractor's authorized representative must sign this DD Form 254. Hold SAP access until you have the signature: a contractor nominee needs a valid and current DD Form 254 (DoDM 5205.07 §13.2.a.(4)). The DD Form 254 has no subcontractor signature block and this package is not one: capture the signature however the program accepts it, then record where it is held with Countersigned on the dashboard card.</div>
 </div>`:''}
 </div>
 
@@ -20242,7 +20242,7 @@ async function coPackagePdfBytes(m){
   if(m.sapSub){
     y-=6; lines('SAP SUBCONTRACT — SUBCONTRACTOR SIGNATURE REQUIRED (DoDM 5205.07 §10.1.d)',bold,9.5,rgb(0.75,0.22,0.17));
     pair('Subcontractor (7a)',m.sapSub.name); pair('Subcontractor CAGE (7b)',m.sapSub.cage);
-    lines("The subcontractor's authorized representative must sign before access is granted. The DD Form 254 has no subcontractor signature block and this package is not one: capture the signature however the program accepts it, then record where it is held with Countersigned on the dashboard card.",regular,8.5,rgb(0.34,0.4,0.45));
+    lines("The subcontractor's authorized representative must sign this DD Form 254. Hold SAP access until you have the signature: a contractor nominee needs a valid and current DD Form 254 (DoDM 5205.07 §13.2.a.(4)). The DD Form 254 has no subcontractor signature block and this package is not one: capture the signature however the program accepts it, then record where it is held with Countersigned on the dashboard card.",regular,8.5,rgb(0.34,0.4,0.45));
   }
   y-=8; lines(m.footer,regular,8,rgb(0.53,0.53,0.53));
   const pages=doc.getPages(), n=pages.length, mark=plain(m.id.marking), mw=bold.widthOfTextAtSize(mark,9);
