@@ -20,7 +20,7 @@
 -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DD254 Interactive v3.6.2</title>
+<title>DD254 Interactive v3.6.3</title>
 <style id="sf328Design">
 /* ── THE STYLESHEET ── v3.0.0
    Every rule the page uses, in one place: SF-328's tokens, the base and form
@@ -2198,14 +2198,14 @@ function i13PastePlain(e){
 /* The single version of record. Section banners used to carry the release they
    were written in, which read like competing version declarations; they were
    only ever history and have been removed. */
-const TOOL_VERSION='2.198';
+const TOOL_VERSION='2.199';
 /* The release name had a second, hand-typed copy in the header markup and it
    drifted: v1.14.0 shipped announcing itself as v1.12.0 on the one line a
    reviewer compares against the download. The header now renders from this
    constant, and make_build_facts.py refuses a build whose title, filename or any
    literal release string disagrees with it. The OMB expiry belongs to the
    form's information collection, so it sits beside the OMB number instead. */
-const RELEASE_VERSION='3.6.2';
+const RELEASE_VERSION='3.6.3';
 function releaseLabel(){ return 'DD254 Interactive v'+RELEASE_VERSION; }
 document.getElementById('toolVer').textContent='Tool v'+TOOL_VERSION;
 document.getElementById('releaseVer').textContent=releaseLabel();
@@ -2453,9 +2453,9 @@ function sanitizePdfText(t){return String(t==null?'':t).replace(/[\u2018\u2019\u
 <div class="rp-section" id="emailDistSection">
 <h4>Distribution email checklist</h4>
 <div class="dist">
-  <div class="dist-h"><strong>1 · CC — facility FSOs, CSOs and managers</strong><span class="dist-src">(auto + selected managers)</span><button class="dash-btn" onclick="emailDistCopy('cc',this)">⧉ copy</button></div>
+  <div class="dist-h"><strong>1 · CC — added FSOs, managers and your office’s copies</strong><span class="dist-src">(this DD-254 + Settings)</span><button class="dash-btn" onclick="emailDistCopy('cc',this)">⧉ copy</button></div>
   <div id="csoEmailList" class="dist-list">—</div>
-  <div class="dist-h"><strong>2 · To — requestor and performance / sub FSOs</strong><span class="dist-src">(auto — Items 7, 8 + requestor)</span><button class="dash-btn" onclick="emailDistCopy('to',this)">⧉ copy</button></div>
+  <div class="dist-h"><strong>2 · To — requestor, Item 7 and 8 FSOs, security office and 18f</strong><span class="dist-src">(auto — Items 6, 7, 8, 18f + requestor)</span><button class="dash-btn" onclick="emailDistCopy('to',this)">⧉ copy</button></div>
   <div id="fsoEmailList" class="dist-list">—</div><textarea id="fsoEmails" placeholder="Additional FSO addresses — CC" oninput="if(typeof run==='function')run();"></textarea>
   <div class="dist-h"><strong>3 · Additional contacts in the DD-254</strong><span class="dist-src">(auto — Items 13 &amp; 18f)</span><button class="dash-btn" onclick="emailDistCopy('req',this)">⧉ copy</button></div>
   <div id="reqEmailList" class="dist-list">—</div>
@@ -7854,7 +7854,7 @@ function dashDistDialog(rec){
           +'</div>'; })()
       +'<datalist id="ddOpts">'+((dashDistEmails(rec).all)||[]).map(function(e){return '<option value="'+dashEsc(e)+'">';}).join('')+'</datalist>'
       +(parties.length?'<div class="u-fs115 u-muted u-mt8 u-lh">Addresses pulled from 6c / 7c / 8c, the FSO list, Item 13, Block 18f and the requestor field. Every box is a free-text field with a picker — edit anything that is wrong.</div>':'')
-      +'<div class="u-fs115 u-info u-bg-info u-bd u-r u-py8 u-px10 u-mt10 u-lh"><b>Open e-mail</b> uses the saved DD-254 to place everyone this form has to reach on <b>To</b>: the requestor, the Item 7 FSO of the receiving facility, every Item 8 performance-location FSO, the cognizant security office, and any Block 18f address, wherever one is recorded. <b>CC</b> carries whoever your office has chosen to copy \u2014 '+(distCcNames()||'nobody yet, which you can change under Manage \u2192 Settings')+'. Duplicate addresses are removed across both lines, and each address is separated by a semicolon and space for the mail application. It is a direct e-mail link to your computer\u2019s registered mail application; the tool does not open a web window or send automatically. <span class="u-nowrap">To: '+issueMail.to.length+' · CC: '+issueMail.cc.length+'</span></div>'
+      +'<div class="u-fs115 u-info u-bg-info u-bd u-r u-py8 u-px10 u-mt10 u-lh"><b>Open e-mail</b> uses the saved DD-254 to place everyone this form has to reach on <b>To</b>: the requestor, the Item 7 FSO of the receiving facility, every Item 8 performance-location FSO, the cognizant security office, and anyone in a ticked Block 18f, wherever an address is recorded. <b>CC</b> carries the people set on this DD-254 \u2014 FSOs typed in by hand, the manager its template supplied, and managers added with Add to CC \u2014 and whoever your office has chosen to copy under Manage \u2192 Settings ('+(distCcNames()||'nobody yet')+'). Duplicate addresses are removed across both lines, and each address is separated by a semicolon and space for the mail application. It is a direct e-mail link to your computer\u2019s registered mail application; the tool does not open a web window or send automatically. <span class="u-nowrap">To: '+issueMail.to.length+' · CC: '+issueMail.cc.length+'</span></div>'
       +((!dashMailHrefTooLong(issueMail)&&issueMail.atts&&issueMail.atts.length&&!issueMail.bodyInHref)
         ?'<div class="u-fs115 u-warn u-bg-warn u-bd u-r u-py6 u-px8 u-mt8 u-lh">'
           +'<b>The attachment list did not fit in the e-mail link.</b> It was left out rather than cut in half, because half a list looks like a whole one. '
@@ -7993,7 +7993,7 @@ function dashBulkDistDialog(records){
       +groupPanels
       +sections
       +'<datalist id="bddOpts">'+known.map(function(e){return '<option value="'+dashEsc(e)+'">';}).join('')+'</datalist>'
-      +'<div class="u-fs115 u-info u-bg-info u-bd u-r u-py8 u-px10 u-mt10 u-lh">Within each e-mail, everyone that DD-254 has to reach is on <b>To</b>: the requestor, the Item 7 FSO of the receiving facility, every Item 8 performance-location FSO, the cognizant security office, and any Block 18f address, wherever one is recorded. <b>CC</b> carries whoever your office has chosen to copy \u2014 '+(distCcNames()||'nobody yet, which you can change under Manage \u2192 Settings')+'. Duplicate addresses are removed across both lines. Each address is separated by a semicolon and space.</div>'
+      +'<div class="u-fs115 u-info u-bg-info u-bd u-r u-py8 u-px10 u-mt10 u-lh">Within each e-mail, everyone that DD-254 has to reach is on <b>To</b>: the requestor, the Item 7 FSO of the receiving facility, every Item 8 performance-location FSO, the cognizant security office, and anyone in a ticked Block 18f, wherever an address is recorded. <b>CC</b> carries the people set on this DD-254 \u2014 FSOs typed in by hand, the manager its template supplied, and managers added with Add to CC \u2014 and whoever your office has chosen to copy under Manage \u2192 Settings ('+(distCcNames()||'nobody yet')+'). Duplicate addresses are removed across both lines. Each address is separated by a semicolon and space.</div>'
       +'<div id="bddBlank" role="alert" class="u-fs12 u-err u-bg-err u-r u-py6 u-px8 u-mt10" style="display:none;"></div>'
       +'<div class="u-flex u-g8 u-mt16 u-wrap">'
       +'<button id="bddSave" class="btn primary">Issue all and record distribution</button>'
@@ -10381,10 +10381,10 @@ async function dashBulkIssue(ids){
   const distResult=await dashBulkDistDialog(records);
   if(distResult&&distResult.abort){ await dashRenderCards(); return false; }
   const now=new Date().toISOString(), audit=[];
+  const firstOut=records.filter(function(rec){ return !rec.issuedAt; });
   records.forEach(function(rec){
     const prev=rec.status||'Draft', ownHolds=dashHoldsOpen(rec), hadNiss=!!(rec.niss&&rec.niss.on);
     rec.status='Issued'; if(!rec.issuedAt) rec.issuedAt=now;
-    if(typeof reqRecordCompletion==='function') reqRecordCompletion(rec);
     if(ownHolds.length) audit.push([rec.id,rec.title,'issued-with-open-holds',ownHolds.length+' hold(s) — bulk issuance']);
     if(!hadNiss) audit.push([rec.id,rec.title,'issued-without-niss','bulk issuance']);
     audit.push([rec.id,rec.title,'status',prev+' → Issued (bulk issuance)']);
@@ -10411,6 +10411,9 @@ async function dashBulkIssue(ids){
   audit.forEach(function(a){ audLog(a[0],a[1],a[2],a[3]); });
   DASH.selected.clear();
   await dashRenderCards();
+  /* Counted once the issue is saved, and one at a time: each count reads the
+     one before it. */
+  for(const rec of firstOut) await reqRecordCompletion(rec);
   if(typeof uiAlert==='function') await uiAlert(records.length+' DD-254s were issued together. Each record keeps its own distribution and audit history.');
   return true;
 }
@@ -10421,6 +10424,7 @@ async function dashSetStatus(id,val){
   }
   const rec=await draftGet(id); if(!rec) return;
   const prev=rec.status||'Draft';
+  let firstOut=false;
   rec.status=val;
   /* Cancelling or skipping must work on an incomplete form — that is precisely
      when you do it — so the validation gate does not apply to them. */
@@ -10470,6 +10474,14 @@ async function dashSetStatus(id,val){
       audLog(id,rec.title,'skipped','solicitation not issued — went straight to Original');
     }
     if(prev==='Cancelled'&&rec.status!=='Cancelled'){
+      const _tk=await dashRevNumberTaken(rec);
+      if(_tk){
+        const _n=dashRevNumberOf(rec), _stop=rec.status==='Issued';
+        await uiAlert('\u26a0 Revision number '+_n+' is already used by \u201c'+(_tk.title||'Untitled DD-254')+'\u201d.\n\n'
+          +(_stop?'This DD-254 stays Cancelled. Set it to Draft first, give it its own number in Item 3b, then issue it.'
+                 :'Give this DD-254 its own number in Item 3b before you issue it.'));
+        if(_stop){ rec.status=prev; await dashRenderCards(); return; }
+      }
       audLog(id,rec.title,'un-cancelled',(rec.cancel&&rec.cancel.reason)||'');
     }
     if(rec.status==='Blocked'){
@@ -10531,6 +10543,7 @@ async function dashSetStatus(id,val){
         audLog(id,rec.title,'issue-cancelled','backed out at the distribution screen');
         await draftPut(rec); await dashRenderCards(); return;
       }
+      firstOut=!_hadIssuedAt;
       if(_dd&&_dd.length){
         rec.dist=(rec.dist||[]).concat(_dd);
         audLog(id,rec.title,'distributed',_dd.map(function(x){return (x.party||'')+(x.to?' ('+x.to+')':'');}).join('; '));
@@ -10594,6 +10607,7 @@ async function dashSetStatus(id,val){
   }
   rec.updatedAt=new Date().toISOString();
   await draftPut(rec); dashRenderCards();
+  if(firstOut) await reqRecordCompletion(rec);
 }
 async function dashSetStatusOverride(id,on){ const rec=await draftGet(id); if(!rec) return; rec.statusOverride=!!on; audLog(id,rec.title,'draft-override',on?'enabled':'disabled'); if(!on && rec.meta && rec.meta.errors>0) rec.status='Draft'; rec.updatedAt=new Date().toISOString(); await draftPut(rec); dashRenderCards(); }
 async function dashSetRequestedBy(id,val){ const rec=await draftGet(id); if(!rec) return; rec.requestedBy=(val||'').trim(); rec.updatedAt=new Date().toISOString(); if(DASH.current===id) window.CURRENT_REQUESTOR_EMAIL=rec.requestedBy; await draftPut(rec); dashRenderCards(); }
@@ -11595,6 +11609,30 @@ function dashRevNumberOf(r){
   const t=String((((r||{}).workspace||{}).texts||{}).i3b_rev||'').trim();
   if(/^[1-9]\d*$/.test(t)) return parseInt(t,10);
   return (r&&r.revN>0)?r.revN:0;
+}
+/* Whether a DD-254 ever went out. Its number is then on a form somebody holds,
+   and cancelling the record here does not take that form back. */
+function dashWasSent(r){
+  return !!(r&&(r.status==='Issued'||r.issuedAt||(r.dist||[]).length||(r.cancel&&r.cancel.from==='Issued')));
+}
+/* The Revisions of one issuance that hold their number: every one that is not
+   cancelled, and a cancelled one that was sent. One cancelled before it went
+   anywhere gives its number back, so the sequence has no gap. */
+function dashRevHolders(start,all,byId){
+  return (all||[]).filter(function(x){
+    if(dashStageOf(x)!=='rev'||(x.status==='Cancelled'&&!dashWasSent(x))) return false;
+    const xs=dashIssuanceStartIn(x,byId);
+    return (xs&&xs.id)===(start&&start.id);
+  });
+}
+/* The Revision that already holds this one's number, if there is one: asked when
+   a cancelled Revision is brought back after its number was given to another. */
+async function dashRevNumberTaken(rec){
+  if(dashStageOf(rec)!=='rev') return null;
+  const n=dashRevNumberOf(rec); if(!n) return null;
+  const all=await draftAll(), byId={}; all.forEach(function(x){ byId[x.id]=x; });
+  return dashRevHolders(dashIssuanceStartIn(rec,byId),all,byId)
+    .filter(function(x){ return x.id!==rec.id&&dashRevNumberOf(x)===n; })[0]||null;
 }
 /* What the open draft's issuance says Item 3a must be: read from the records,
    so a change made in an intermediate Revision is not inherited as the rule. */
@@ -12647,15 +12685,11 @@ async function dashSpawn(id,kind){
   }
   if(kind==='rev'){
     /* Sequential within the issuance: one more than the highest number held by a
-       Revision of it that is not cancelled, and never below this branch's depth. */
+       Revision of it (dashRevHolders), and never below this branch's depth. */
     let depth=0, cur=src, guard=0;
     while(cur&&guard++<60&&cur!==start){ if(dashStageOf(cur)==='rev') depth++; cur=cur.parentId?byId[cur.parentId]:null; }
     let used=0;
-    all.forEach(function(x){
-      if(x.status==='Cancelled'||dashStageOf(x)!=='rev') return;
-      const xs=dashIssuanceStartIn(x,byId);
-      if((xs&&xs.id)===(start&&start.id)) used=Math.max(used,dashRevNumberOf(x));
-    });
+    dashRevHolders(start,all,byId).forEach(function(x){ used=Math.max(used,dashRevNumberOf(x)); });
     const n=Math.max(used,depth)+1;
     rec.revN=n;
     rec.rsumPending=true;
@@ -16771,8 +16805,9 @@ async function reqRemember(first,last,email){
   await reqSave(arr);
   return rec;
 }
-/* Called when a DD-254 reaches Issued. The count is of DD-254s that went out,
-   which is the only thing it is ever read for. */
+/* Called the first time a DD-254 reaches Issued, alone or in bulk, after the
+   issue is saved. The count is of DD-254s that went out, which is the only thing
+   it is ever read for, so one set back and issued again is not counted twice. */
 async function reqRecordCompletion(rec){
   if(window.DD254_READONLY) return null;
   const who=(rec&&rec.requester)||null;
@@ -20359,8 +20394,8 @@ function updateEmailDist(){
     const el=document.getElementById(id); if(!el) return;
     el.innerHTML=list.length?list.map(function(e){return '<div>☐ '+e.replace(/</g,'&lt;')+'</div>';}).join(''):'<span class="muted small">'+emptyMsg+'</span>';
   };
-  rend('csoEmailList',s.cc,'no CC recipients yet — add facility FSO, CSO or security manager contacts');
-  rend('fsoEmailList',s.to,'no To recipients yet — add a requestor, a security manager, or an Item 6, 7 or 8 FSO');
+  rend('csoEmailList',s.cc,'no CC recipients yet — type an FSO address below, add a manager in Item 18, or choose who is copied under Manage → Settings');
+  rend('fsoEmailList',s.to,'no To recipients yet — add a requestor, an Item 7 or 8 FSO, a security office address, or a ticked Item 18f address');
   rend('reqEmailList',s.req,'no emails found in Item 13 or Item 18f');
   distSmRender();
 }
@@ -21354,7 +21389,7 @@ const SETTINGS_DEFS=[
     help:'A DD-254 can\u2019t be issued, alone or in bulk, until every contact ticked here has an e-mail address recorded. One you leave unticked never stops an issue; the issuance window just notes that it has no address. Every address that is recorded still goes on the To line. Applies to every DD-254, and each change is written to the audit log.',
     read:reqContactsGet, write:reqContactsSet },
   { key:'distCc', label:'Who is copied on an issuance', type:'roles',
-    help:'The requestor, the receiving facility\u2019s FSO, every performance-location FSO, the cognizant security office and anyone listed in Block 18f always receive the DD-254, so they are not listed here. Nor are FSOs you type in by hand, or managers you add with Add to CC: you already chose those on the form itself, and they are always copied. Below are the two the tool works out on its own. Applies to every DD-254.',
+    help:'The requestor, the receiving facility\u2019s FSO, every performance-location FSO, the cognizant security office and anyone in a ticked Block 18f always receive the DD-254, so they are not listed here. Nor are FSOs you type in by hand, the manager a template supplied, or managers you add with Add to CC: those are set on the DD-254 itself, and they are always copied. Below are the two the tool works out on its own. Applies to every DD-254.',
     read:distRolesGet, write:distRolesSet },
   { key:'issueMail', label:'Issuance e-mail wording', type:'mail',
     help:'The subject and message that Open e-mail puts into Outlook. Leave a box blank to keep the built-in wording. Fields in braces are filled from the DD-254s being issued, so a subject of “XYZ — {template} - {stage}” reads “XYZ — Prime A - Solicitation”. When one e-mail covers several DD-254s, each different value is listed once. The (CUI) marking is still added automatically, and the list of required attachments is added to the end of a message that leaves out {attachments}.',
@@ -21557,9 +21592,9 @@ function settingsRender(){
       h+='<div class="set-note">'
         +'<b>Always on the To line, never optional:</b> the requestor, the Item 7 FSO of the receiving '
         +'facility, every Item 8 performance-location FSO, the cognizant security office, and anyone '
-        +'listed in Block 18f, wherever an address is recorded. Which of them must have one is set above, '
-        +'under <b>Contacts required before issuing</b>. <b>Always on CC:</b> FSOs you type in by hand, and Item 18 managers you add '
-        +'with <b>Add to CC</b> \u2014 you chose those on the form itself.</div>';
+        +'in a ticked Block 18f, wherever an address is recorded. Which of them must have one is set above, '
+        +'under <b>Contacts required before issuing</b>. <b>Always on CC:</b> FSOs you type in by hand, the manager a template supplied, and Item 18 managers you add '
+        +'with <b>Add to CC</b> \u2014 those are set on the DD-254 itself.</div>';
       DIST_ROLES.forEach(function(r){
         const is=on.indexOf(r.key)>=0;
         h+='<label class="set-check">'
@@ -21570,7 +21605,7 @@ function settingsRender(){
           +'<span class="muted small set-check-help">'
           +settingsEsc(r.help)+'</span></span></label>';
       });
-      if(!on.length) h+='<div class="set-note warn">Nobody is copied. Issuance e-mails will carry a To line and no CC.</div>';
+      if(!on.length) h+='<div class="set-note warn">Neither is ticked. Only people set on the DD-254 itself go on CC.</div>';
     } else if(d.type==='i13rules'){
       h+=i13RulesHtml();
     } else if(d.type==='mail'){
