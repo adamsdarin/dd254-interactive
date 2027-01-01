@@ -20,7 +20,7 @@
 -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DD254 Interactive v3.6.3</title>
+<title>DD254 Interactive v3.6.4</title>
 <style id="sf328Design">
 /* ── THE STYLESHEET ── v3.0.0
    Every rule the page uses, in one place: SF-328's tokens, the base and form
@@ -2198,14 +2198,14 @@ function i13PastePlain(e){
 /* The single version of record. Section banners used to carry the release they
    were written in, which read like competing version declarations; they were
    only ever history and have been removed. */
-const TOOL_VERSION='2.199';
+const TOOL_VERSION='2.200';
 /* The release name had a second, hand-typed copy in the header markup and it
    drifted: v1.14.0 shipped announcing itself as v1.12.0 on the one line a
    reviewer compares against the download. The header now renders from this
    constant, and make_build_facts.py refuses a build whose title, filename or any
    literal release string disagrees with it. The OMB expiry belongs to the
    form's information collection, so it sits beside the OMB number instead. */
-const RELEASE_VERSION='3.6.3';
+const RELEASE_VERSION='3.6.4';
 function releaseLabel(){ return 'DD254 Interactive v'+RELEASE_VERSION; }
 document.getElementById('toolVer').textContent='Tool v'+TOOL_VERSION;
 document.getElementById('releaseVer').textContent=releaseLabel();
@@ -15373,8 +15373,11 @@ async function rcv254ExtractDatasets(bytes){
       }
     } else {
       const whole=text(rcv254Decode(L,xfa));
-      const m=whole.match(/<xfa:datasets[\s\S]*?<\/xfa:datasets>/);
+      /* The form breaks the line inside its tags: "</xfa:datasets\n>". The prefix
+         may be declared on the element around this one, which is cut away here. */
+      const m=whole.match(/<xfa:datasets(?=[\s>])[\s\S]*?<\/xfa:datasets\s*>/);
       xml=m?m[0]:'';
+      if(xml&&!/^<xfa:datasets[^>]*\sxmlns:xfa\s*=/.test(xml)) xml=xml.replace('<xfa:datasets','<xfa:datasets xmlns:xfa="http://www.xfa.org/schema/xfa-data/1.0/"');
     }
   }catch(e){
     if(e&&e.message===RCV254_NO_DATA) throw e;
@@ -15450,16 +15453,20 @@ function rcv254Prime(v){
   const type=CT_ORDER_TYPES.filter(function(x){ return x.toLowerCase()===m[2].toLowerCase(); })[0]||'Task Order';
   return {prime:m[1].trim(), order:m[3].trim(), type:type};
 }
-/* The form writes levels as words (dd254Level); the tool keeps codes. An
-   unrecognised value is kept as written rather than dropped. */
+/* The official form saves a level as its place in the drop-down list: 0 blank,
+   1 Top Secret, 2 Secret, 3 Confidential, 4 None (1b only). This tool's own
+   export writes the word (dd254Level). The tool keeps codes. An unrecognised
+   value is kept as written rather than dropped. */
 function rcv254Level(v){
-  const s=String(v||'').trim(); if(!s) return '';
-  return ({'TOP SECRET':'TS','SECRET':'S','CONFIDENTIAL':'C','NONE':'NONE','N/A':'NA','NA':'NA','TS':'TS','S':'S','C':'C'})[s.toUpperCase()]||s;
+  const s=String(v||'').trim(); if(!s||s==='0') return '';
+  return ({'1':'TS','2':'S','3':'C','4':'NONE','TOP SECRET':'TS','SECRET':'S','CONFIDENTIAL':'C','NONE':'NONE','N/A':'NA','NA':'NA','TS':'TS','S':'S','C':'C'})[s.toUpperCase()]||s;
 }
-/* "Items 1a/1b as received: Secret / None", or '' when the source had neither. */
+/* "Items 1a/1b as received: Secret / None", or '' when the source had neither.
+   Templates imported before v3.6.4 can hold the form's number: read it here too. */
 function tplSrcLevels(t){
-  if(!t||!(t.srcFcl||t.srcSfg)) return '';
-  return 'Items 1a/1b as received: '+(t.srcFcl?dd254Level(t.srcFcl):'not marked')+' / '+(t.srcSfg?dd254Level(t.srcSfg):'not marked');
+  const a=t?rcv254Level(t.srcFcl):'', s=t?rcv254Level(t.srcSfg):'';
+  if(!a&&!s) return '';
+  return 'Items 1a/1b as received: '+(a?dd254Level(a):'not marked')+' / '+(s?dd254Level(s):'not marked');
 }
 function rcv254Summary(r){
   const d=r.data, lines=[];
